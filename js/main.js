@@ -563,21 +563,27 @@
       // A grid of clusters (3 columns on desktop, 2 on phones). Each hub sits on the left of its
       // cell and its skills fan out to the right, one per evenly spaced row, so labels never collide.
       const small = canvas.parentElement.clientWidth < 640;
-      const COLS = small ? 2 : 3, CELL_H = small ? 230 : 250, PAD = small ? 8 : 24;
-      canvas.style.height = Math.ceil(GROUPS.length / COLS) * CELL_H + PAD * 2 + "px";
+      const COLS = small ? 2 : 3, CELL_H = small ? 230 : 250, PAD = small ? 8 : 24, GAP = small ? 17 : 19;
+      // Each row is as tall as its biggest cluster needs, so long lists never squash together.
+      const rows = Math.ceil(GROUPS.length / COLS), rowH = [], rowY = [];
+      for (let r = 0, y = PAD; r < rows; r++) {
+        const most = Math.max(...GROUPS.slice(r * COLS, r * COLS + COLS).map(g => g.items.length));
+        rowH.push(Math.max(CELL_H, (most - 1) * GAP + 70)); rowY.push(y); y += rowH[r];
+      }
+      canvas.style.height = rowY[rows - 1] + rowH[rows - 1] + PAD + "px";
       ({ ctx, w, h } = fitCanvas(canvas));
       const cw = (w - PAD * 2) / COLS;
       hubs = GROUPS.map((g, i) => {
-        const x0 = PAD + (i % COLS) * cw, y0 = PAD + Math.floor(i / COLS) * CELL_H;
-        const bx = x0 + (small ? 10 : 34), by = y0 + CELL_H / 2 + 10;
-        return { ...g, i, bx, by, x: bx, y: by, lx: x0 + (small ? 8 : 14), ly: y0 + 16, la: "left" };
+        const r = Math.floor(i / COLS), x0 = PAD + (i % COLS) * cw, y0 = rowY[r];
+        const bx = x0 + (small ? 10 : 34), by = y0 + rowH[r] / 2 + 10;
+        return { ...g, i, bx, by, x: bx, y: by, ch: rowH[r], lx: x0 + (small ? 8 : 14), ly: y0 + 16, la: "left" };
       });
       const old = nodes;
       nodes = [];
       hubs.forEach(hb => hb.items.forEach((label, j) => {
         const prev = old.find(n => n.label === label);
         const n = hb.items.length;
-        const span = Math.min(CELL_H - 64, (n - 1) * (small ? 17 : 19));
+        const span = Math.min(hb.ch - 64, (n - 1) * GAP);
         const oy = n === 1 ? 0 : -span / 2 + (j / (n - 1)) * span;
         const reach = small ? 30 : 70;
         const ox = reach + (small ? 10 : 30) * Math.cos((oy / (span / 2 || 1)) * 1.1);
@@ -701,10 +707,11 @@ modern developer workflows, and integrating AI into modern engineering practices
       stack: () => CMDS.skills(),
       impact: () => `<pre><span class="t-ok">~$250K/yr</span>  observability costs reduced (self-hosted Grafana OSS on EKS)
 <span class="t-ok">1,200+</span>     Lambda functions with centralized log ingestion (+ 50+ Batch/ECS workloads)
-<span class="t-ok">2,100+</span>     projects migrated from GitLab to GitHub, reducing user seat costs
+<span class="t-ok">2,100+</span>     projects migrated from GitLab to GitHub
 <span class="t-ok">80%</span>        reduction in CI/CD runner costs (GitHub ARC runners on EKS)
 <span class="t-ok">150+ / 300+</span> dashboards / alerts migrated by a custom Kiro AI agent</pre>`,
       contact: () => `<pre>email     <a href="mailto:matheenroy@gmail.com">matheenroy@gmail.com</a>
+phone     <a href="tel:+919345623212">+91 93456 23212</a>
 linkedin  <a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener">linkedin.com/in/abumatheen</a>
 github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopener">github.com/matheen-aiops</a></pre>`,
       neofetch: () => `<pre><span class="t-acc">    ▄▄▄▄▄▄▄     </span> <span class="t-ok">matheen</span>@<span class="t-ok">platform</span>
