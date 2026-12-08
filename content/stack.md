@@ -1,32 +1,32 @@
 # Stack Graph
 
 <!-- Edit this file to update the Stack graph section. See content/USAGE.md for the format. -->
-<!-- Colours: orange, blue, green, amber, purple, pink, grey. -->
+<!-- Colours: orange, blue, green, amber, purple, pink, grey, cyan, lime, red. -->
 
-## AWS Compute
+## Cloud Platform
 color: cyan
-- AWS Batch
-- Lambda
+- AWS
 - EKS
 - ECS
-- EC2
-
-## AWS Data, Integration & Network
-color: green
-- DataSync
 - S3
+- Lambda
+- EC2
+- RDS
+- Opensearch
+- AWS Network
+- Docker
+- Containers
+- AWS Batch
+- Aurora
 - EFS
+- DataSync
 - Kinesis
 - Firehose
 - CloudFront
-- Opensearch
 - EventBridge
 - AWS VPC
 - API Gateway
 - ECR
-
-## Governance & Security
-color: pink
 - AWS IAM Identity Center
 - Control Tower
 - AWS Organizations
@@ -34,48 +34,46 @@ color: pink
 - SCPs
 - AWS WAF
 
-## Databases & Search
-color: blue
-- RDS
-- Aurora
+## Infrastructure as Code
+color: purple
+- Terraform
 
 ## Observability
 color: orange
 - Grafana OSS
 - Grafana Loki
-- Grafana Alloy
-- Logz.io
 - Grafana Mimir
+- Logz.io
+- Grafana Alloy
 - Grafana Tempo
-- Grafana GitSync
 - OTEL
 
-## CI/CD & GitOps
-color: amber
+## GitOps
+color: green
 - Argo Cron Workflow
-- GitHub Actions
-- GitLab
-- JFrog
-- GitHub
-- CodeCommit
 - Argo CD
-- ServiceNow
-- GitHub ARC
+- Grafana GitSync
+
+## CI/CD Platforms
+color: amber
+- GitLab
+- GitHub
+- GitHub Actions
+- Action Runner Controller
+- JFrog
 - Nexus
+- CodeCommit
+- ServiceNow
 
-## IaC & Containers
-color: purple
-- Terraform
-- Docker
-
-## AI Agents
-color: grey
-- Kiro
+## AI Harness
+color: pink
 - GitHub Copilot
+- Kiro
+- Claude
 - Claude Code
 - Codex Agents
 
-## Scripting
+## Scripting and Automation
 color: lime
-- Python
 - Shell Scripting
+- Python

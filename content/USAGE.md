@@ -37,7 +37,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | `- when: May 2026 – Present` | Date on the left of the role |
 | `- where: Chennai, India` | Location under the date. The terminal uses the part before the comma. |
 | `- badge: current` | Green "● current" pill. Any other word (e.g. `intern`) shows a plain pill. Leave the line out for no pill. |
-| `### Grafana OTEL` | One project card. The name is the card title; the first bullet (shortened) is its description. |
+| `### DevOps & Platform Engineering` | One project card. The name is the card title; the first bullet (shortened) is its description. |
 | `- domain: Retail` | The "Domain:" part of the project line |
 | `- stack: AWS, Amazon EKS, Terraform` | Tech-stack chips in the "Read more" panel (and some of the card screen). Separate with commas (or `·`). |
 | `- [OBSERVABILITY] Designed and …` | One bullet in the "Read more" panel. The word in `[ ]` is the small tag on the left. Tags also decorate the card screen. |

@@ -140,7 +140,7 @@
         return `
           <article class="pcard reveal" style="--i:${pi}">
             <div class="pcard-frame">
-              <div class="pcard-screen"><canvas class="pcard-canvas" data-seed="${esc(p.name)}" data-scene="${(n - 1) % SCENES}" aria-hidden="true"></canvas><div class="pcard-ovl ovl-${kind}" aria-hidden="true">${overlay(kind, p, j)}</div></div>
+              <div class="pcard-screen"><canvas class="pcard-canvas" data-seed="${esc(p.name + " " + n)}" data-scene="${(n - 1) % SCENES}" aria-hidden="true"></canvas><div class="pcard-ovl ovl-${kind}" aria-hidden="true">${overlay(kind, p, j)}</div></div>
               <h3>${esc(p.name)}</h3>
               <p class="pcard-meta">${esc(j.company)} · ${esc(p.domain)}</p>
               <p class="pcard-desc">${esc(clip(first, 150))}</p>
