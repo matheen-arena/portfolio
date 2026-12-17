@@ -49,27 +49,31 @@
 
 ### DevOps & Platform Engineering
 - domain: Retail
-- stack: AWS, Amazon EKS, Argo Cron Workflows, ETL, CI/CD, Container, Docker, DevOps, Terraform
+- stack: AWS, Amazon EKS, Lambda, Argo Cron Workflows, ETL, CI/CD, Container, Docker, DevOps, Terraform
 
 - [ARGO] Architected and deployed **Argo Cron Workflows on Amazon EKS** to eliminate always-on EC2 instances, enabling on-demand compute for the data engineering team to run Argo Cron ETL jobs and reducing infrastructure costs.
 - [ENGINEERING] Engineered a cost-optimized AWS architecture to reduce **AWS data transfer costs** by keeping traffic from AWS to **Salesforce** within the AWS network, while maintaining customer data security and compliance requirements.
 - [COLLABORATION] Collaborated with data engineers and stakeholders to gather requirements and design Argo Cron Workflows for scheduled and automated ETL processing.
 - [CI/CD & DEVSECOPS] Implemented **GitHub Actions** workflows to securely build and publish Docker images to **Amazon ECR** with DevSecOps practices and to automate Argo Cron Workflow deployments, eliminating manual deployment steps and reducing click-ops.
+- [AWS LAMBDA] Modernized approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, validating runtime compatibility, updating configurations, and coordinating **production deployment support** to ensure consistent runtime versions and application reliability.
+- [DEVOPS SUPPORT] Supported multiple development teams by **handling DevOps tickets**, provisioning AWS infrastructure, troubleshooting deployment and environment issues, and resolving CI/CD pipeline blockers to maintain uninterrupted developer workflows.
 
 ### DevOps & Platform Engineering
 - domain: Retail
-- stack: AWS, Amazon EKS, Grafana OSS, AWS Elasticsearch, Amazon Kinesis, Logz.io, Kiro AI, GitSync, Terraform, DevOps, CI/CD
+- stack: AWS, Amazon EKS, Grafana OSS, AWS Elasticsearch, Amazon Kinesis, Logz.io, Kiro AI, GitSync, Terraform, DevOps, Cost Optimization, Automation, CI/CD
 
 - [OBSERVABILITY & COST] Designed and deployed a self-hosted open-source **Grafana observability platform on Amazon EKS**, reducing observability costs by approximately **$250K annually** by migrating from Logz.io.
 - [ENGINEERING] Centralized log ingestion for **1,200+ AWS Lambda functions** and **50+ AWS Batch and Amazon ECS workloads** using Amazon Kinesis, routing logs from Logz.io to Grafana OSS.
 - [AI AGENTS] Developed a custom **Kiro AI agent** that automated the migration of 150+ dashboards and 300+ alerts from Logz.io to self-hosted Grafana, significantly reducing manual migration effort.
 - [GITOPS] Implemented a GitOps-based **GitSync** to manage version-controlled production Grafana dashboards in a centralized Git repository for multiple domain services.
+- [COST] Implemented **AWS infrastructure cost optimization initiatives** by right-sizing underutilized instances, identifying and removing idle resources, optimizing EBS volume types and provisioned capacity based on workload utilization, and cleaning up unattached volumes to reduce unnecessary compute and storage expenditure.
+- [AUTOMATION] **Automated AWS cost optimization** through a scheduled Lambda-based cleanup solution using EventBridge and SNS to identify and delete outdated manual RDS and Aurora snapshots based on retention policies, reducing unnecessary backup storage costs and providing automated email notifications and deletion reports.
 
 ### DevOps & Platform Engineering
 - domain: Retail
 - stack: GitLab, GitHub, GitHub Actions, Terraform, AWS, Amazon EKS, GitHub ARC, DevOps, CI/CD, ServiceNow
 
-- [SCM] Migrated **2,100+ projects** from GitLab to GitHub and established standardized multi-environment deployment workflows across Development, QA, UAT, and Production, with approval gates and code quality controls.
+- [SCM] Analysed and migrated **2,100+ projects** from GitLab to GitHub and established standardized multi-environment deployment workflows across Development, QA, UAT, and Production, with approval gates and code quality controls.
 - [CI/CD & DEVSECOPS] Built centralized **GitHub Actions** pipelines integrating AWS and **ServiceNow**, embedding security and quality checks, automated deployment controls, and environment-specific release automation to streamline software delivery.
 - [AWS] Deployed and managed self-hosted **GitHub Actions Runner Controller (ARC)** on EKS with event-driven autoscaling, efficiently handling peak build workloads, reducing job wait times, and ensuring reliable CI/CD execution across multiple development teams.
 - [COST] Reduced CI/CD runner infrastructure costs by **80%** by migrating from GitLab EC2 runners to self-hosted GitHub Actions Runner Controller (ARC) on Amazon EKS, while maintaining runner reliability, scalability, and production operations.
