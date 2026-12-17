@@ -2,19 +2,25 @@
 
 Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 
-Plain HTML, CSS and JavaScript with no build step and no frameworks:
+Plain HTML, CSS and JavaScript with no build step and no frameworks, styled after a cloud management console:
 
-- **Sound toggle**: a small live oscilloscope in the top-right corner. Sound is on by default and starts on the visitor's first click, tap or key press (browsers block audio before that). Turn it off and the line goes flat.
-- **Hero (cockpit flight)**: a first-person cockpit (beveled pillars with light tubes, dashboard hoods) looking down over a 3D night city built with three.js (bundled in `js/vendor/`): moon-lit bluish buildings with sparse pink window slits, a dense downtown with a pyramid tower and a lattice radio mast, and sprawl that fades into a black skyline against a deep-blue horizon. Scrolling flies the camera forward through three stages: the intro, "Want to build and maintain secure cloud solutions in the age of AI?", and "Need modern ~~DevOps~~ AIOps / Platform Engineering for your team?". After that the page scrolls normally. Without WebGL, a static sky shows behind the cockpit.
-- **Stack graph**: an interactive force graph of skills grouped by domain.
-- **Terminal**: a working shell. Try `help`, `kubectl get pods`, `terraform plan` or `sudo hire-me`.
-- **Sound**: an original dark cinematic tech theme, "Core Breach" (120 BPM half-time, D minor), composed for this site and generated live with the Web Audio API: a growling reese sub-bass, power-fifth "braam" hits, half-time drums with a big hall snare, metallic hats, a gated synth pulse, sonar pings, data blips and glitch stutters, with kick-driven ducking. Plus UI blips and key clicks. No audio files. Toggle it from the top-right corner or press `M`.
+- **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; sound toggle; settings (visual mode: browser default, light or dark); region (ap-south-2) and account menus. A favorites bar pins key skills.
+- **Console Home**: flash banners with the two headline questions, a welcome widget, *Recently visited* skills, an *Impact summary* and *Experience health* (every role with its state).
+- **Profile**: the summary and profile details.
+- **Work log**: a projects table (filterable) with a details panel showing each project's activity and tech stack.
+- **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
+- **CloudShell**: a working shell. Try `help`, `kubectl get pods`, `terraform plan` or `sudo hire-me`.
+- **Sound**: an original dark cinematic tech theme, "Core Breach" (120 BPM half-time, D minor), composed for this site and generated live with the Web Audio API: a growling reese sub-bass, power-fifth "braam" hits, half-time drums with a big hall snare, metallic hats, a gated synth pulse, sonar pings, data blips and glitch stutters, with kick-driven ducking. Plus UI clicks and key clicks. No audio files. Toggle it from the speaker icon or press `M`.
 
-Respects `prefers-reduced-motion`, and works on phones.
+Respects `prefers-reduced-motion` and `prefers-color-scheme`, and works on phones (the side navigation becomes a drawer and the table becomes cards).
+
+The previous cockpit / red-alert theme is preserved on the `backup/cockpit-theme` branch.
+
+Not affiliated with Amazon Web Services. AWS service icons © Amazon Web Services; other marks belong to their owners.
 
 ## Run locally
 
-Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Either one starts a local server and opens http://localhost:8000. Opening `index.html` directly won't load the work log, stack graph or 3D cockpit, because browsers block that for local files.
+Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Either one starts a local server and opens http://localhost:8000. Opening `index.html` directly won't load the work log or skills, because browsers block that for local files.
 
 ## Publish on GitHub Pages
 
@@ -25,10 +31,11 @@ Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Eith
 
 ## Editing content
 
-- **Work log** and **Stack graph** content lives in `content/worklog.md` and `content/stack.md`. See [`content/USAGE.md`](content/USAGE.md) for the format.
-- Other text (about, contact) is in `index.html`.
-- Terminal commands are in `js/main.js` (search for `CMDS`).
-- Colours and fonts are CSS variables at the top of `styles.css`.
+- **Work log** and **Skills** content lives in `content/worklog.md` and `content/stack.md`. See [`content/USAGE.md`](content/USAGE.md) for the format.
+- Other text (home widgets, profile, contact) is in `index.html`.
+- Skill icons are mapped in `js/icons.js`.
+- CloudShell commands are in `js/main.js` (search for `CMDS`).
+- Colours and fonts are CSS variables at the top of `styles.css` (light and dark).
 
 ## Deploying changes
 

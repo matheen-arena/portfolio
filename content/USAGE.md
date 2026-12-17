@@ -1,11 +1,11 @@
 # Editing the portfolio content
 
-The **Work log** and **Stack graph** sections are generated from Markdown files. Edit those files and commit. You don't need to touch any HTML or JavaScript.
+The **Work log** and **Skills** sections are generated from Markdown files. Edit those files and commit. You don't need to touch any HTML or JavaScript.
 
 | File | Controls | Also feeds |
 | --- | --- | --- |
-| `content/worklog.md` | The **Work log** section: one card per project, grouped by role. "Read more" shows the full details. | Terminal command `experience` |
-| `content/stack.md` | The **Stack graph** section (clusters and skills) | Terminal command `skills` |
+| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget and the role links in the side navigation. | CloudShell command `experience`, search |
+| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) and the favorites bar | CloudShell command `skills`, search |
 
 Order matters: things appear on the site in the same order as in the file (top to bottom).
 
@@ -33,14 +33,14 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 | Line in the file | Where it shows on the site |
 | --- | --- |
-| `## Cloud and Platform Engineer \| zeb` | Role heading: "Cloud and Platform Engineer **at zeb**". The `\|` separates title from company. |
-| `- when: May 2026 – Present` | Date on the left of the role |
-| `- where: Chennai, India` | Location under the date. The terminal uses the part before the comma. |
-| `- badge: current` | Green "● current" pill. Any other word (e.g. `intern`) shows a plain pill. Leave the line out for no pill. |
-| `### DevOps & Platform Engineering` | One project card. The name is the card title; the first bullet (shortened) is its description. |
-| `- domain: Retail` | The "Domain:" part of the project line |
-| `- stack: AWS, Amazon EKS, Terraform` | Tech-stack chips in the "Read more" panel (and some of the card screen). Separate with commas (or `·`). |
-| `- [OBSERVABILITY] Designed and …` | One bullet in the "Read more" panel. The word in `[ ]` is the small tag on the left. Tags also decorate the card screen. |
+| `## Cloud and Platform Engineer \| zeb` | The Role and Company columns. The `\|` separates title from company. |
+| `- when: May 2026 – Present` | The Period column |
+| `- where: Chennai, India` | "Where" in the project details. The terminal uses the part before the comma. |
+| `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
+| `### DevOps & Platform Engineering` | One row in the Projects table. Projects are numbered in file order (#1, #2, …). |
+| `- domain: Retail` | The Domain column |
+| `- stack: AWS, Amazon EKS, Terraform` | The **Tech stack** tab in the project details, as chips with icons where one exists. Separate with commas (or `·`). |
+| `- [OBSERVABILITY] Designed and …` | One entry in the **Activity** tab of the project details. The word in `[ ]` is the small tag on the left. |
 | `**Grafana Alloy**` inside a bullet | Bold text |
 
 ### Rules
@@ -48,11 +48,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 - `when`, `where` and `badge` belong to the role, so put them right under the `##` line, before the first `###`.
 - `domain` and `stack` belong to a project, so put them right under its `###` line.
 - A role can have any number of projects; a project can have any number of bullets.
-- Each card's screen art is generated automatically from the project name, so there are no images to add. Cards are numbered in file order.
-- Tags are shown in capitals. These tags have their own colour, and any other tag is green:
-  - amber: `COST`, `OBSERVABILITY & COST`
-  - orange: `SECURITY`, `AI`, `AI AGENTS`
-  - blue: `DEPLOY`, `MIGRATE`, `ARGO`, `SCM`, `AWS`, `AWS NETWORKING`
+- Tags are shown in capitals. Tags containing `COST` are amber, `SECURITY` or `WAFR` red, `AI` or `AI AGENTS` purple, and any other tag blue.
 - Blank lines are optional. `<!-- comments -->` are ignored.
 
 ### Common edits
@@ -81,7 +77,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 ```markdown
 ## <Cluster name>
-color: <orange | blue | green | amber | purple | pink | grey | cyan | lime | red>
+color: <colour>                ← optional, kept for compatibility (not used by the current theme)
 - <Skill>
 - <Skill>
 ```
@@ -90,21 +86,22 @@ color: <orange | blue | green | amber | purple | pink | grey | cyan | lime | red
 
 | Line in the file | Where it shows on the site |
 | --- | --- |
-| `## Observability` | A cluster (hub) on the graph, its caption, and a button in the legend below it |
-| `color: green` | Colour of the hub, its lines, dots and legend button. You can also use a hex code like `#7cf7c1`. |
-| `- Grafana Loki` | One skill (dot and label) in that cluster |
+| `## Observability` | One group box in the Skills section, with a matching category icon |
+| `color: green` | Not used by the current theme; safe to keep or remove |
+| `- Grafana Loki` | One skill tile (icon + name) in that group |
 
 ### Rules
 
-- Clusters appear in file order (left to right, top to bottom), and skills fan out in file order.
-- The graph lays itself out automatically, so there are no positions to set. Clusters of up to about 11 skills look best. Split a bigger one into two clusters.
-- A cluster with no skills is skipped.
+- Groups appear in file order, and skills in file order inside each group. A group with more than 12 skills spans the full width.
+- **Icons are picked automatically from the skill name** (`js/icons.js`): AWS services use the official AWS Architecture Icons, other tools use brand marks. "Amazon EKS", "AWS EKS" and "EKS" all find the same icon. A skill with no known icon gets a lettered tile, so nothing breaks.
+- To give a new skill an icon, add its SVG to `assets/icons/aws/` or `assets/icons/brand/` and a line for it in the `MAP` in `js/icons.js`.
+- A group with no skills is skipped.
 
 ### Common edits
 
 **Add a skill:** add a `- Skill` line under the right cluster. **Remove** one by deleting its line.
 
-**Add a cluster:**
+**Add a group:**
 
 ```markdown
 ## Messaging

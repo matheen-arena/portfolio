@@ -1,6 +1,6 @@
 # Stack Graph
 
-<!-- Edit this file to update the Stack graph section. See content/USAGE.md for the format. -->
+<!-- Edit this file to update the Skills section. See content/USAGE.md for the format. -->
 <!-- Colours: orange, blue, green, amber, purple, pink, grey, cyan, lime, red. -->
 
 ## Cloud Platform
