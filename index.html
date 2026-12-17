@@ -5,289 +5,309 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Abdul ~ Cloud &amp; Platform Engineer</title>
   <meta name="description" content="Abdul Matheen — AI-first Cloud and Platform Engineer. AWS, Terraform, Argo CD, GitHub Actions and Grafana OSS observability." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#0f141a" />
   <meta property="og:title" content="Abdul Matheen — Cloud & Platform Engineer" />
   <meta property="og:description" content="AI-first Cloud and Platform Engineer: Cloud, DevOps, Observability and AI automation." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ff5b2e'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%237cf7c1' stroke-width='3' stroke-dasharray='8 6'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f141a'/%3E%3Cpath d='M32 12 50 22v20L32 52 14 42V22z' fill='none' stroke='%23ff9900' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M14 22l18 10 18-10M32 32v20' fill='none' stroke='%23ff9900' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7534014" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Visual mode (light / dark / browser default) is applied before paint to avoid a flash.
+    try { const m = localStorage.getItem("visual-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=7534825" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ CHROME ============ -->
-  <div class="cursor" aria-hidden="true"><div class="cursor-ring"></div></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="rail" aria-hidden="true"><div class="rail-track"><i class="rail-thumb"></i></div></div>
-
-  <header class="nav">
-    <a href="#top" class="brand" data-sfx>
-      <span class="brand-mark"></span>
-      <span class="brand-text"><span>matheen<span class="muted">.cloud</span></span><span class="brand-region"><i></i>region · ap-south-2</span></span>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#about" data-sfx>about</a>
-      <a href="#work" data-sfx>work</a>
-      <a href="#stack" data-sfx>stack</a>
-      <a href="#terminal" data-sfx>terminal</a>
-      <a href="#contact" data-sfx>contact</a>
-    </nav>
-    <button id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="Sound on. Turn sound off" title="Sound (M)" data-sfx>
-      <canvas class="scope" aria-hidden="true"></canvas>
-      <span class="sound-state" aria-hidden="true">on</span>
+  <!-- ============ TOP NAVIGATION ============ -->
+  <header class="topnav">
+    <button type="button" class="tn-btn tn-menu" id="nav-open" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
     </button>
+    <a href="#home" class="tn-brand" aria-label="matheen.cloud console home">
+      <svg class="tn-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 26 9.5v13L16 28 6 22.5v-13z" /><path d="M6 9.5 16 15l10-5.5M16 15v13" /></svg>
+      <span>matheen<b>.cloud</b></span>
+    </a>
+    <a href="#stack" class="tn-btn tn-services" data-sfx>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3v3H2zM6.5 2h3v3h-3zM11 2h3v3h-3zM2 6.5h3v3H2zM6.5 6.5h3v3h-3zM11 6.5h3v3h-3zM2 11h3v3H2zM6.5 11h3v3h-3zM11 11h3v3h-3z" /></svg>
+      <span>Services</span>
+    </a>
+    <div class="tn-search" role="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
+      <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search projects, skills and sections" aria-controls="search-pop" aria-expanded="false" />
+      <kbd>[Alt+S]</kbd>
+      <div class="pop search-pop" id="search-pop" role="listbox" hidden></div>
+    </div>
+    <div class="tn-right">
+      <a href="#terminal" class="tn-btn tn-icon" id="tn-shell" title="CloudShell" aria-label="Open CloudShell" data-sfx>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" /><path d="m4.5 6 2 2-2 2M8.5 10.5h3" /></svg>
+      </a>
+      <div class="dd">
+        <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Notifications (2)" title="Notifications" data-sfx>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4 4 0 0 0-4 4v3L2.5 11h11L12 8.5v-3a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0" /></svg>
+          <span class="badge-dot">2</span>
+        </button>
+        <div class="pop dd-menu dd-notes" hidden>
+          <p class="dd-title">Notifications</p>
+          <a href="mailto:matheenroy@gmail.com" class="note" data-sfx>
+            <span class="note-ico info" aria-hidden="true">i</span>
+            <span>Want to build and maintain <b>secure cloud solutions</b> in the age of AI?<small>AWS · Terraform · EKS · Observability · AI agents</small></span>
+          </a>
+          <a href="#about" class="note" data-sfx>
+            <span class="note-ico ok" aria-hidden="true">✓</span>
+            <span>Need modern <s>DevOps</s> <b>AIOps / Platform Engineering</b> for your team?<small>Want to know more?</small></span>
+          </a>
+        </div>
+      </div>
+      <button type="button" class="tn-btn tn-icon" id="sound-toggle" aria-pressed="true" aria-label="Sound on. Turn sound off" title="Sound (M)" data-sfx>
+        <svg class="snd-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" /></svg>
+        <svg class="snd-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 6l4 4M15 6l-4 4" /></svg>
+      </button>
+      <div class="dd">
+        <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Settings" title="Settings" data-sfx>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" /></svg>
+        </button>
+        <div class="pop dd-menu" hidden>
+          <p class="dd-title">Visual mode</p>
+          <div class="seg" role="radiogroup" aria-label="Visual mode">
+            <button type="button" role="radio" data-mode="auto">Browser default</button>
+            <button type="button" role="radio" data-mode="light">Light</button>
+            <button type="button" role="radio" data-mode="dark">Dark</button>
+          </div>
+          <p class="dd-title">Sound</p>
+          <p class="dd-text">Original soundtrack "Core Breach", synthesised live. Toggle with the speaker icon or press <kbd>M</kbd>.</p>
+        </div>
+      </div>
+      <div class="dd dd-region">
+        <button type="button" class="tn-btn tn-text" aria-haspopup="true" aria-expanded="false" data-sfx>
+          <span class="hide-sm">Asia Pacific (Hyderabad)</span><span class="show-sm">ap-south-2</span>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+        <div class="pop dd-menu" hidden>
+          <p class="dd-title">Region</p>
+          <p class="dd-item is-on">Asia Pacific (Hyderabad) <code>ap-south-2</code></p>
+          <p class="dd-text">Based in Chennai, India. Available for work across regions.</p>
+        </div>
+      </div>
+      <div class="dd">
+        <button type="button" class="tn-btn tn-text" aria-haspopup="true" aria-expanded="false" data-sfx>
+          <span class="hide-sm">Abdul Matheen</span><svg class="show-sm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="3" /><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0" /></svg>
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+        <div class="pop dd-menu dd-right" hidden>
+          <p class="dd-title">Abdul Matheen</p>
+          <p class="dd-text">AI-first Cloud &amp; Platform Engineer · Chennai, India</p>
+          <a class="dd-item" href="#about" data-sfx>Profile</a>
+          <a class="dd-item" href="#work" data-sfx>Work log</a>
+          <a class="dd-item" href="#contact" data-sfx>Contact</a>
+          <a class="dd-item" href="mailto:matheenroy@gmail.com" data-sfx>matheenroy@gmail.com</a>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main id="top">
-    <div class="theme-bg" aria-hidden="true"><i class="tb-grid"></i><i class="tb-glow"></i></div>
+  <!-- Favorites bar: pinned skills, filled from content/stack.md -->
+  <nav class="favbar" aria-label="Favorite skills"><span class="fav-star" aria-hidden="true">★</span><div class="fav-list" id="fav-list"></div></nav>
 
-    <!-- ============ HERO: COCKPIT FLIGHT (scroll-driven) ============ -->
-    <section class="flight" id="flight" aria-label="Intro">
-      <div class="flight-sticky">
-        <canvas id="flight-canvas" aria-hidden="true"></canvas>
-        <div class="flight-sky" aria-hidden="true"></div>
+  <div class="layout">
+    <!-- ============ SIDE NAVIGATION ============ -->
+    <nav class="sidenav" id="sidenav" aria-label="Portfolio">
+      <div class="sn-head">
+        <a href="#home">Portfolio Console</a>
+        <button type="button" class="sn-close" id="nav-close" aria-label="Close navigation">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <ul class="sn-list">
+        <li><a href="#home" data-sec="home">Console Home</a></li>
+        <li><a href="#about" data-sec="about">Profile</a></li>
+        <li><a href="#work" data-sec="work">Work log</a><ul class="sn-sub" id="sn-jobs"></ul></li>
+        <li><a href="#stack" data-sec="stack">Skills</a></li>
+        <li><a href="#terminal" data-sec="terminal">CloudShell</a></li>
+        <li><a href="#contact" data-sec="contact">Contact</a></li>
+      </ul>
+      <hr />
+      <ul class="sn-list sn-ext">
+        <li><a href="mailto:matheenroy@gmail.com">Email</a></li>
+        <li><a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener">LinkedIn <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/matheen-aiops" target="_blank" rel="noopener">GitHub <span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+    <div class="scrim" id="scrim" hidden></div>
 
-        <svg class="cockpit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="cpFace" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#16181e" /><stop offset=".55" stop-color="#23262e" /><stop offset="1" stop-color="#191b21" />
-            </linearGradient>
-            <linearGradient id="cpWall" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0d0e12" /><stop offset="1" stop-color="#060709" />
-            </linearGradient>
-            <linearGradient id="cpDash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#1c1e24" /><stop offset="1" stop-color="#07080a" />
-            </linearGradient>
-            <linearGradient id="cpHood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a1416" /><stop offset=".35" stop-color="#151619" /><stop offset="1" stop-color="#0b0c0f" />
-            </linearGradient>
-            <filter id="cpGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <!-- canopy frame and top hatch -->
-          <polygon class="cp-wall" points="0,0 1600,0 1600,26 0,26" />
-          <polygon class="cp-face" points="600,0 1000,0 985,48 615,48" />
-          <line class="cp-seam" x1="640" y1="38" x2="960" y2="38" />
-          <rect class="cp-red" x="786" y="0" width="28" height="30" rx="2" />
-          <polygon class="cp-face" points="400,0 470,0 452,20 410,20" /><polygon class="cp-face" points="1130,0 1200,0 1190,20 1148,20" />
-          <!-- left pillar: outer wall, beveled front face, inner lip -->
-          <polygon class="cp-glass" points="0,26 28,26 313,900 0,900" /><line class="cp-glint" x1="40" y1="330" x2="150" y2="900" /><line class="cp-glint thin" x1="10" y1="420" x2="96" y2="900" />
-          <polygon class="cp-face" points="20,0 110,0 416,900 313,900" />
-          <polygon class="cp-lip" points="110,0 128,0 436,900 416,900" />
-          <line class="cp-seam" x1="55" y1="40" x2="290" y2="728" />
-          <line class="cp-seam" x1="38" y1="0" x2="276" y2="736" />
-          <polygon class="cp-recess" points="142,300 170,290 282,590 254,602" />
-          <line class="cp-tube" x1="156" y1="300" x2="268" y2="596" />
-          <polygon class="cp-red" points="48,60 58,60 90,160 80,160" />
-          <polygon class="cp-red" points="86,180 96,180 128,280 118,280" />
-          <circle class="cp-bolt" cx="80" cy="140" r="3" /><circle class="cp-bolt" cx="220" cy="520" r="3" /><circle class="cp-bolt" cx="310" cy="690" r="3" />
-          <!-- right pillar: outer wall, beveled front face, inner lip -->
-          <polygon class="cp-glass" points="1600,26 1572,26 1287,900 1600,900" /><line class="cp-glint" x1="1560" y1="330" x2="1450" y2="900" /><line class="cp-glint thin" x1="1590" y1="420" x2="1504" y2="900" />
-          <polygon class="cp-face" points="1580,0 1490,0 1184,900 1287,900" />
-          <polygon class="cp-lip" points="1490,0 1472,0 1164,900 1184,900" />
-          <line class="cp-seam" x1="1545" y1="40" x2="1310" y2="728" />
-          <line class="cp-seam" x1="1562" y1="0" x2="1324" y2="736" />
-          <polygon class="cp-recess" points="1458,300 1430,290 1318,590 1346,602" />
-          <line class="cp-tube" x1="1444" y1="300" x2="1332" y2="596" />
-          <polygon class="cp-red" points="1552,60 1542,60 1510,160 1520,160" />
-          <polygon class="cp-red" points="1514,180 1504,180 1472,280 1482,280" />
-          <circle class="cp-bolt" cx="1520" cy="140" r="3" /><circle class="cp-bolt" cx="1380" cy="520" r="3" /><circle class="cp-bolt" cx="1290" cy="690" r="3" />
-        </svg>
-        <div class="crt" aria-hidden="true"></div>
+    <main id="main">
+      <p class="crumbs"><a href="#home">matheen.cloud</a><span aria-hidden="true">›</span><span id="crumb">Console Home</span></p>
 
-        <div class="stages">
-          <div class="stage is-on" data-stage="0">
-            <p class="stage-kicker"><span class="live-dot"></span> matheen.cloud</p>
-            <h1 class="stage-title">Abdul Matheen</h1>
-            <p class="stage-sub">AI-first Cloud &amp; Platform Engineer · Chennai, India</p>
-            <div class="hero-cta">
-              <a href="#work" class="btn btn-primary" data-sfx>See the work <span aria-hidden="true">↘</span></a>
-              <a href="mailto:matheenroy@gmail.com" class="btn btn-primary" data-sfx>matheenroy@gmail.com</a>
-            </div>
+      <!-- ============ CONSOLE HOME ============ -->
+      <section id="home" class="page" aria-labelledby="home-h">
+        <div class="flashbar" id="flashbar">
+          <div class="flash info">
+            <span class="flash-ico" aria-hidden="true">i</span>
+            <p>Want to build and maintain <b>secure cloud solutions</b> in the age of AI? <span class="flash-sub">AWS · Terraform · EKS · Observability · AI agents</span></p>
+            <a class="flash-act" href="mailto:matheenroy@gmail.com" data-sfx>Let's talk</a>
+            <button type="button" class="flash-x" aria-label="Dismiss">×</button>
           </div>
-          <div class="stage" data-stage="1">
-            <h2 class="stage-title stage-q">Want to build and maintain <span class="hl">secure cloud solutions</span> in the age of AI?</h2>
-            <p class="stage-sub">AWS · Terraform · EKS · Observability · AI agents</p>
-          </div>
-          <div class="stage" data-stage="2">
-            <h2 class="stage-title stage-q">Need modern <s class="strike">DevOps</s> <span class="hl">AIOps / Platform Engineering</span> for your team?</h2>
-            <div class="hero-cta">
-              <a href="mailto:matheenroy@gmail.com" class="btn btn-primary" data-sfx>Let's talk <span aria-hidden="true">↗</span></a>
-              <a href="#about" class="btn btn-ghost" data-sfx>Want to know more? ↓</a>
-            </div>
+          <div class="flash ok">
+            <span class="flash-ico" aria-hidden="true">✓</span>
+            <p>Need modern <s>DevOps</s> <b>AIOps / Platform Engineering</b> for your team?</p>
+            <a class="flash-act" href="#about" data-sfx>Want to know more?</a>
+            <button type="button" class="flash-x" aria-label="Dismiss">×</button>
           </div>
         </div>
 
-        <div class="dash" aria-hidden="true">
-          <div class="deck">
-            <div class="console">
-              <div class="hood hood-l">
-                <div class="bezel">
-                  <div class="glow-bar"></div>
-                  <div class="dash-screen dash-left">
-                    <div class="dash-title"><span>scan // stack</span><span>07 contacts</span></div>
-                    <div class="scr-body">
-                      <ul class="scr-list"><li><span>AWS</span><i style="--d:0.00s"></i></li><li><span>OBSERV</span><i style="--d:-0.37s"></i></li><li><span>CI/CD</span><i style="--d:-0.74s"></i></li><li><span>DATA</span><i style="--d:-1.11s"></i></li><li><span>IAC</span><i style="--d:-1.48s"></i></li><li><span>AI</span><i style="--d:-1.85s"></i></li></ul>
-                      <canvas id="radar"></canvas>
-                      <div class="scr-bars"><i style="--d:0.00s"></i><i style="--d:-0.23s"></i><i style="--d:-0.46s"></i><i style="--d:-0.69s"></i><i style="--d:-0.92s"></i><i style="--d:-1.15s"></i></div>
-                    </div>
-                    <div class="scr-foot"><span>sweep 360°</span><span class="tick">range 4 km</span><span>● track</span></div>
-                  </div>
-                </div>
-              </div>
-              <a href="#about" class="hood hood-c" aria-label="Scroll down" data-sfx>
-                <div class="bezel">
-                  <div class="glow-bar"></div>
-                  <div class="dash-screen dash-mid">
-                    <div class="dash-title"><span>nav // att</span><span id="nav-stage">stage 1/3</span></div>
-                    <div class="scr-body"><canvas id="horizon"></canvas></div>
-                    <div class="scr-foot"><span>hdg <b id="nav-hdg">000</b>°</span><span class="nav-scroll">scroll ↓</span><span class="nav-dots"><i class="is-on"></i><i></i><i></i></span></div>
-                  </div>
-                </div>
-              </a>
-              <div class="hood hood-r">
-                <div class="bezel">
-                  <div class="glow-bar"></div>
-                  <div class="dash-screen dash-right">
-                    <div class="dash-title"><span>telemetry // log</span><span><i class="live-rec"></i>live</span></div>
-                    <div class="scr-body scr-body-log">
-                      <div class="dash-log" id="dash-log"></div>
-                      <canvas id="log-chart"></canvas>
-                    </div>
-                    <div class="scr-foot"><span>uplink</span><span class="seg"><i></i><i></i><i></i><i></i><i></i></span><span>ok<b class="cur">_</b></span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="page-head">
+          <h1 id="home-h">Console Home <a class="info-link" href="#about">Info</a></h1>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>AWS</span><i>✦</i><span>EKS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Argo CD</span><i>✦</i>
-        <span>Grafana</span><i>✦</i><span>Grafana Loki</span><i>✦</i><span>Grafana Mimir</span><i>✦</i><span>Tempo</span><i>✦</i>
-        <span>Alloy</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>Aurora</span><i>✦</i><span>Kiro AI</span><i>✦</i>
-        <span>AWS</span><i>✦</i><span>EKS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Argo CD</span><i>✦</i>
-        <span>Grafana</span><i>✦</i><span>Grafana Loki</span><i>✦</i><span>Grafana Mimir</span><i>✦</i><span>Tempo</span><i>✦</i>
-        <span>Alloy</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>Aurora</span><i>✦</i><span>Kiro AI</span><i>✦</i>
-      </div>
-    </div>
+        <div class="widgets">
+          <article class="box w-welcome">
+            <p class="kicker"><span class="dot ok"></span> matheen.cloud</p>
+            <h2 class="hero-name">Abdul Matheen</h2>
+            <p class="hero-role">AI-first Cloud &amp; Platform Engineer · Chennai, India</p>
+            <p class="hero-sum">AI-first Cloud and Platform Engineer with expertise in Cloud, DevOps, Observability and AI automation.</p>
+            <div class="actions">
+              <a href="#work" class="btn btn-primary" data-sfx>See the work</a>
+              <a href="mailto:matheenroy@gmail.com" class="btn" data-sfx>matheenroy@gmail.com</a>
+            </div>
+          </article>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="section about">
-      <div class="section-head reveal">
-        <span class="idx">01</span><h2>About</h2>
-      </div>
-      <div class="about-grid">
-        <p class="about-lead reveal">
-          <em class="serif">AI-first</em> Cloud and Platform Engineer with expertise in Cloud, DevOps, Observability
-          and AI automation. Focused on building reliable cloud platforms, modern developer workflows, and
-          integrating AI into modern engineering practices.
-        </p>
-        <div class="about-side reveal">
+          <article class="box w-recent">
+            <header class="box-head"><h2>Recently visited</h2><a href="#stack">View all skills</a></header>
+            <ul class="recent" id="recent"></ul>
+          </article>
+
+          <article class="box w-impact">
+            <header class="box-head"><h2>Impact summary</h2><span class="hint">numbers that matter</span></header>
+            <ul class="metrics">
+              <li><b>~$250K/yr</b><span>observability costs reduced (self-hosted Grafana OSS on EKS)</span></li>
+              <li><b>80%</b><span>reduction in CI/CD runner costs (GitHub ARC runners on EKS)</span></li>
+              <li><b>2,100+</b><span>projects migrated from GitLab to GitHub</span></li>
+              <li><b>1,200+</b><span>Lambda functions with centralized log ingestion (+ 50+ Batch/ECS workloads)</span></li>
+              <li><b>150+ / 300+</b><span>dashboards / alerts migrated by a custom Kiro AI agent</span></li>
+            </ul>
+          </article>
+
+          <article class="box w-health">
+            <header class="box-head"><h2>Experience health</h2><a href="#work">View work log</a></header>
+            <ul class="health" id="health"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PROFILE (ABOUT) ============ -->
+      <section id="about" class="page" aria-labelledby="about-h">
+        <div class="page-head"><h1 id="about-h">Profile</h1></div>
+        <article class="box">
+          <header class="box-head"><h2>Summary</h2></header>
+          <p class="lead"><em>AI-first</em> Cloud and Platform Engineer with expertise in Cloud, DevOps, Observability
+            and AI automation. Focused on building reliable cloud platforms, modern developer workflows, and
+            integrating AI into modern engineering practices.</p>
+        </article>
+        <article class="box">
+          <header class="box-head"><h2>Profile details</h2></header>
           <dl class="kv">
-            <div><dt>now</dt><dd>Cloud and Platform Engineer at zeb, Chennai</dd></div>
-            <div><dt>based</dt><dd>Chennai, India</dd></div>
-            <div><dt>focus</dt><dd>Cloud · DevOps · AIOps · Platform Engineering · Observability · AI automation</dd></div>
-            <div><dt>study</dt><dd>Bachelor of Engineering</dd></div>
+            <div><dt>Name</dt><dd>Abdul Matheen</dd></div>
+            <div><dt>Now</dt><dd>Cloud and Platform Engineer at zeb, Chennai</dd></div>
+            <div><dt>Based</dt><dd>Chennai, India</dd></div>
+            <div><dt>Region</dt><dd>ap-south-2</dd></div>
+            <div><dt>Focus</dt><dd>Cloud · DevOps · AIOps · Platform Engineering · Observability · AI automation</dd></div>
+            <div><dt>Study</dt><dd>Bachelor of Engineering</dd></div>
           </dl>
+        </article>
+      </section>
+
+      <!-- ============ WORK LOG ============ -->
+      <section id="work" class="page" aria-labelledby="work-h">
+        <div class="page-head"><h1 id="work-h">Work log</h1></div>
+        <article class="box box-table">
+          <header class="box-head">
+            <h2>Projects <span class="count" id="proj-count"></span></h2>
+            <span class="hint">Select a project to see its details</span>
+          </header>
+          <div class="filter">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
+            <input id="proj-filter" type="search" placeholder="Find projects by name, company, domain or tech" aria-label="Filter projects" />
+          </div>
+          <div class="table-wrap">
+            <table class="tbl" id="proj-table">
+              <thead><tr><th scope="col" class="c-sel"><span class="sr-only">Select</span></th><th scope="col">Project</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Domain</th><th scope="col">State</th><th scope="col">Period</th></tr></thead>
+              <tbody id="proj-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="proj-empty" hidden>No matching projects.</p>
+        </article>
+        <article class="box split" id="split" aria-live="polite"></article>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section id="stack" class="page" aria-labelledby="stack-h">
+        <div class="page-head">
+          <h1 id="stack-h">Skills <span class="count" id="skill-count"></span></h1>
+          <p class="page-sub">The services and tools I work with, grouped like the console's service menu.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ IMPACT ============ -->
-
-    <!-- ============ WORK ============ -->
-    <section id="work" class="section work">
-      <div class="section-head reveal">
-        <span class="idx">02</span><h2>Work log</h2>
-      </div>
-
-      <div class="jobs" id="jobs">
-        <!-- Filled from content/worklog.md by js/content.js -->
-      </div>
-    </section>
-
-    <!-- ============ STACK ============ -->
-    <section id="stack" class="section stack">
-      <div class="section-head reveal">
-        <span class="idx">03</span><h2>Stack graph</h2>
-      </div>
-      <p class="section-intro reveal">Each cluster is a domain I work in. <span class="muted">Move your cursor through it, or tap a domain below to highlight it.</span></p>
-      <div class="stack-wrap reveal">
-        <canvas id="stack-canvas" aria-hidden="true"></canvas>
-        <div class="stack-legend" id="stack-legend"></div>
-      </div>
-      <ul class="sr-only" id="stack-list"></ul>
-    </section>
-
-    <!-- ============ TERMINAL ============ -->
-    <section id="terminal" class="section term-section">
-      <div class="section-head reveal">
-        <span class="idx">04</span><h2>Terminal</h2>
-      </div>
-      <p class="section-intro reveal">Prefer a shell? Type <code>help</code> to see the commands.</p>
-      <div class="term reveal" id="term">
-        <div class="term-bar">
-          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
-          <span class="term-title">matheen@platform: ~</span>
+        <div class="filter filter-wide">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
+          <input id="skill-filter" type="search" placeholder="Find skills" aria-label="Filter skills" />
         </div>
-        <div class="term-body" id="term-body">
-          <div id="term-out"></div>
-          <form class="term-line" id="term-form" autocomplete="off">
-            <label for="term-input" class="prompt">matheen@platform:~$</label>
-            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
-          </form>
+        <div class="skill-groups" id="skill-groups"></div>
+        <p class="empty" id="skill-empty" hidden>No matching skills.</p>
+      </section>
+
+      <!-- ============ CLOUDSHELL (TERMINAL) ============ -->
+      <section id="terminal" class="page" aria-labelledby="term-h">
+        <div class="page-head">
+          <h1 id="term-h">CloudShell</h1>
+          <p class="page-sub">Prefer a shell? Type <code>help</code> to see the commands.</p>
         </div>
-      </div>
-    </section>
+        <div class="shell" id="term">
+          <div class="shell-bar">
+            <span class="shell-title"><img src="assets/icons/aws/cloudshell.svg" alt="" width="18" height="18" /> CloudShell</span>
+            <span class="shell-tab">ap-south-2</span>
+            <span class="shell-actions" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="term-body" id="term-body">
+            <div id="term-out"></div>
+            <form class="term-line" id="term-form" autocomplete="off">
+              <label for="term-input" class="prompt">[matheen@ap-south-2 ~]$</label>
+              <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+            </form>
+          </div>
+        </div>
+      </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section contact">
-      <div class="contact-bg" aria-hidden="true"><canvas id="contact-city"></canvas></div>
-      <div class="section-head reveal">
-        <span class="idx">05</span><h2>Contact</h2>
-      </div>
-      <h2 class="contact-title reveal">Let's build something <span>reliable.</span></h2>
-      <p class="contact-sub reveal">Cloud, DevOps, AIOps and Platform Engineering. Open to conversations.</p>
-      <div class="contact-links reveal">
-        <a class="big-link" href="mailto:matheenroy@gmail.com" data-sfx>
-          <span class="muted">email</span><span>matheenroy@gmail.com</span><span class="arr">↗</span>
-        </a>
-        <a class="big-link" href="tel:+919345623212" data-sfx>
-          <span class="muted">phone</span><span>+91 93456 23212</span><span class="arr">↗</span>
-        </a>
-        <a class="big-link" href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener" data-sfx>
-          <span class="muted">linkedin</span><span>in/abumatheen</span><span class="arr">↗</span>
-        </a>
-        <a class="big-link" href="https://github.com/matheen-aiops" target="_blank" rel="noopener" data-sfx>
-          <span class="muted">github</span><span>matheen-aiops</span><span class="arr">↗</span>
-        </a>
-      </div>
-    </section>
-  </main>
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="page" aria-labelledby="contact-h">
+        <div class="page-head"><h1 id="contact-h">Contact</h1></div>
+        <article class="box contact-box">
+          <h2 class="contact-title">Let's build something <span>reliable.</span></h2>
+          <p class="contact-sub">Cloud, DevOps, AIOps and Platform Engineering. Open to conversations.</p>
+          <dl class="kv kv-contact">
+            <div><dt>Email</dt><dd><a href="mailto:matheenroy@gmail.com" data-sfx>matheenroy@gmail.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+919345623212" data-sfx>+91 93456 23212</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener" data-sfx>in/abumatheen ↗</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/matheen-aiops" target="_blank" rel="noopener" data-sfx>matheen-aiops ↗</a></dd></div>
+          </dl>
+          <div class="actions">
+            <a href="mailto:matheenroy@gmail.com?subject=Let%27s%20talk" class="btn btn-primary" data-sfx>Send email</a>
+            <a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener" class="btn" data-sfx>Connect on LinkedIn</a>
+          </div>
+        </article>
+      </section>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Abdul Matheen</span>
-    <a href="#top" data-sfx>back to top ↑</a>
-  </footer>
+      <footer class="footer">
+        <span>© <span id="year"></span> Abdul Matheen</span>
+        <span class="foot-note">Styled after a cloud console. Not affiliated with Amazon Web Services. AWS service icons © Amazon Web Services; other marks belong to their owners.</span>
+        <a href="#home" data-sfx>Back to top ↑</a>
+      </footer>
+    </main>
+  </div>
 
-  <dialog class="pdlg" id="pdlg" aria-labelledby="pdlg-title">
-    <div class="pdlg-bezel">
-      <button type="button" class="pdlg-close" aria-label="Close" data-sfx>✕</button>
-      <div class="pdlg-body" id="pdlg-body"></div>
-    </div>
-  </dialog>
-
-  <script src="js/audio.js?v=7534014"></script>
-  <script src="js/content.js?v=7534014"></script>
-  <script src="js/main.js?v=7534014"></script>
-  <script type="module" src="js/flight.js?v=7534014"></script>
+  <script src="js/audio.js?v=7534825"></script>
+  <script src="js/icons.js?v=7534825"></script>
+  <script src="js/content.js?v=7534825"></script>
+  <script src="js/main.js?v=7534825"></script>
 </body>
 </html>
