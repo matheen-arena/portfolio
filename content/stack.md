@@ -65,7 +65,6 @@ color: amber
 - JFrog
 - Nexus
 - CodeCommit
-- ServiceNow
 
 ## AI Harness
 color: pink
