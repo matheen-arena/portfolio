@@ -17,9 +17,11 @@ The previous cockpit / red-alert theme is preserved on the `backup/cockpit-theme
 
 AWS service icons are the AWS Architecture Icons; other logos come from Iconify, Devicon, LobeHub, thesvg, Simple Icons, Google Cloud's icon set and Grafana's own repositories. All marks belong to their owners.
 
+Sections have clean URLs with no `#`: `/profile`, `/work-log`, `/skills`, `/cloudshell` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
+
 ## Run locally
 
-Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Either one starts a local server and opens http://localhost:8000. Opening `index.html` directly won't load the work log or skills, because browsers block that for local files.
+Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Either one starts a local server and opens http://localhost:8000. Opening `index.html` directly won't load the work log or skills, because browsers block that for local files. The local server doesn't use `404.html`, so refreshing on a path like `/skills` only works on the live site; locally, start from `/`.
 
 ## Publish on GitHub Pages
 

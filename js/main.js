@@ -164,12 +164,12 @@
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-skill]");
-    if (a) { e.preventDefault(); highlightSkill(a.dataset.skill); }
+    if (a) { e.preventDefault(); highlightSkill(a.dataset.skill); routedAt = 0; setPath("stack", { push: true, force: true }); routedAt = Date.now(); }
     const jobLink = e.target.closest("a[data-job]");
     if (jobLink) {
       e.preventDefault();
       const first = PROJECTS.find(x => x.ji === +jobLink.dataset.job);
-      if (first) { select(first.n); $("#work").scrollIntoView(scrollOpts); }
+      if (first) { select(first.n); goTo("work"); }
     }
   });
 
@@ -212,11 +212,48 @@
   side.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
 
   const NAMES = { home: "Console Home", about: "Profile", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
+
+  /* ================= CLEAN URLS: /skills instead of /#stack ================= */
+  // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
+  // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
+  const PATHS = { home: "/", about: "/profile", work: "/work-log", stack: "/skills", terminal: "/cloudshell", contact: "/contact" };
+  const ALIAS = { "": "home", home: "home", profile: "about", about: "about", "work-log": "work", work: "work", worklog: "work",
+    skills: "stack", stack: "stack", cloudshell: "terminal", terminal: "terminal", shell: "terminal", contact: "contact" };
+  const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
+  let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL alone
+  function setPath(id, { push = false, force = false } = {}) {
+    const p = PATHS[id];
+    if (!p || (!force && Date.now() - routedAt < 1200)) return;
+    if (location.pathname === p && !location.search && !location.hash) return;
+    history[push ? "pushState" : "replaceState"](null, "", p);
+  }
+  function goTo(id, { push = true, smooth = true } = {}) {
+    const el = $("#" + id); if (!el) return;
+    el.scrollIntoView(smooth ? scrollOpts : { behavior: "auto", block: "start" });
+    setPath(id, { push, force: true });
+    routedAt = Date.now();
+  }
+  // Every in-page link gets its real path (so hovering and copying a link shows it), and clicks scroll without a "#".
+  const linkify = root => $$('a[href^="#"]', root).forEach(a => {
+    const id = a.getAttribute("href").slice(1);
+    if (PATHS[id]) { a.setAttribute("href", PATHS[id]); a.dataset.go = id; }
+  });
+  linkify(document);
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-go]");
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); goTo(a.dataset.go);
+  });
+  // Skip link: move focus without touching the URL.
+  $(".skip").addEventListener("click", e => { e.preventDefault(); const m = $("#main"); m.tabIndex = -1; m.focus(); });
+  addEventListener("popstate", () => goTo(idFor(location.pathname) || "home", { push: false }));
   const spy = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
-    const id = en.target.id;
+    // At the very bottom the last section wins, even if an earlier one still crosses the trigger line.
+    const id = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? "contact" : en.target.id;
     $("#crumb").textContent = NAMES[id] || "";
     $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === id));
+    setPath(id);
   }), { rootMargin: "-35% 0px -60% 0px" });
   $$("main .page").forEach(s => spy.observe(s));
   // The last section can't reach the trigger line, so mark it once the page is scrolled to the bottom.
@@ -224,6 +261,7 @@
     if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
     $("#crumb").textContent = NAMES.contact;
     $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === "contact"));
+    setPath("contact");
   }, { passive: true });
 
   /* ================= SEARCH (Alt+S) ================= */
@@ -280,7 +318,16 @@
   });
 
   // CloudShell button: jump to the shell and put the cursor in it.
-  $("#tn-shell").addEventListener("click", e => { e.preventDefault(); $("#terminal").scrollIntoView(scrollOpts); setTimeout(() => $("#term-input").focus({ preventScroll: true }), reduceMotion ? 0 : 450); });
+  $("#tn-shell").addEventListener("click", e => { e.preventDefault(); goTo("terminal"); setTimeout(() => $("#term-input").focus({ preventScroll: true }), reduceMotion ? 0 : 450); });
+
+  /* initial route */
+  {
+    const q = new URLSearchParams(location.search).get("p");
+    const want = q !== null ? idFor(q) : location.hash ? idFor(location.hash) : idFor(location.pathname);
+    const known = want !== undefined;
+    if (known && want !== "home") requestAnimationFrame(() => goTo(want, { push: false, smooth: false }));
+    else history.replaceState(null, "", "/");
+  }
 
   /* ================= CLOUDSHELL (terminal) ================= */
   (function terminal() {
@@ -345,7 +392,7 @@ stellar-innovations-python-dev-intern    Completed   Bangalore   August 2024 –
       date: () => new Date().toString(),
       pwd: () => "/home/matheen/portfolio",
       history: () => history.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join("<br>"),
-      exit: () => { document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); return "logout. taking you to contact →"; }
+      exit: () => { goTo("contact"); return "logout. taking you to contact →"; }
     };
     const NAMES = Object.keys(CMDS);
 
