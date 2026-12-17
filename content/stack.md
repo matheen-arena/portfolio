@@ -12,10 +12,12 @@ color: cyan
 - Lambda
 - EC2
 - RDS
-- Opensearch
-- AWS Network
+- OpenSearch
+- Networking
 - Docker
 - Containers
+- GCP
+- Cloud Run
 - AWS Batch
 - Aurora
 - EFS
@@ -46,7 +48,7 @@ color: orange
 - Logz.io
 - Grafana Alloy
 - Grafana Tempo
-- OTEL
+- OpenTelemetry
 
 ## GitOps
 color: green
