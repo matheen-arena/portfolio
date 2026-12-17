@@ -17,7 +17,7 @@
     // Visual mode (light / dark / browser default) is applied before paint to avoid a flash.
     try { const m = localStorage.getItem("visual-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=7534825" />
+  <link rel="stylesheet" href="styles.css?v=7536035" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +46,9 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" /><path d="m4.5 6 2 2-2 2M8.5 10.5h3" /></svg>
       </a>
       <div class="dd">
-        <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Notifications (2)" title="Notifications" data-sfx>
+        <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Notifications (1)" title="Notifications" data-sfx>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4 4 0 0 0-4 4v3L2.5 11h11L12 8.5v-3a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0" /></svg>
-          <span class="badge-dot">2</span>
+          <span class="badge-dot">1</span>
         </button>
         <div class="pop dd-menu dd-notes" hidden>
           <p class="dd-title">Notifications</p>
@@ -56,16 +56,8 @@
             <span class="note-ico info" aria-hidden="true">i</span>
             <span>Want to build and maintain <b>secure cloud solutions</b> in the age of AI?<small>AWS · Terraform · EKS · Observability · AI agents</small></span>
           </a>
-          <a href="#about" class="note" data-sfx>
-            <span class="note-ico ok" aria-hidden="true">✓</span>
-            <span>Need modern <s>DevOps</s> <b>AIOps / Platform Engineering</b> for your team?<small>Want to know more?</small></span>
-          </a>
         </div>
       </div>
-      <button type="button" class="tn-btn tn-icon" id="sound-toggle" aria-pressed="true" aria-label="Sound on. Turn sound off" title="Sound (M)" data-sfx>
-        <svg class="snd-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" /></svg>
-        <svg class="snd-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 6l4 4M15 6l-4 4" /></svg>
-      </button>
       <div class="dd">
         <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Settings" title="Settings" data-sfx>
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" /></svg>
@@ -77,19 +69,20 @@
             <button type="button" role="radio" data-mode="light">Light</button>
             <button type="button" role="radio" data-mode="dark">Dark</button>
           </div>
-          <p class="dd-title">Sound</p>
-          <p class="dd-text">Original soundtrack "Core Breach", synthesised live. Toggle with the speaker icon or press <kbd>M</kbd>.</p>
         </div>
       </div>
       <div class="dd dd-region">
         <button type="button" class="tn-btn tn-text" aria-haspopup="true" aria-expanded="false" data-sfx>
-          <span class="hide-sm">Asia Pacific (Hyderabad)</span><span class="show-sm">ap-south-2</span>
+          <span class="hide-sm">Asia Pacific (Chennai)</span><span class="show-sm">Chennai</span>
           <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
         </button>
         <div class="pop dd-menu" hidden>
-          <p class="dd-title">Region</p>
-          <p class="dd-item is-on">Asia Pacific (Hyderabad) <code>ap-south-2</code></p>
-          <p class="dd-text">Based in Chennai, India. Available for work across regions.</p>
+          <p class="dd-title">Availability</p>
+          <p class="dd-item is-on">Available</p>
+          <p class="dd-item is-on">Onsite</p>
+          <p class="dd-item is-on">Remote</p>
+          <p class="dd-item is-on">Hybrid</p>
+          <p class="dd-item is-on">Relocation</p>
         </div>
       </div>
       <div class="dd">
@@ -110,7 +103,7 @@
   </header>
 
   <!-- Favorites bar: pinned skills, filled from content/stack.md -->
-  <nav class="favbar" aria-label="Favorite skills"><span class="fav-star" aria-hidden="true">★</span><div class="fav-list" id="fav-list"></div></nav>
+  <nav class="favbar" aria-label="Favorite skills"><div class="fav-list" id="fav-list"></div></nav>
 
   <div class="layout">
     <!-- ============ SIDE NAVIGATION ============ -->
@@ -148,12 +141,6 @@
             <span class="flash-ico" aria-hidden="true">i</span>
             <p>Want to build and maintain <b>secure cloud solutions</b> in the age of AI? <span class="flash-sub">AWS · Terraform · EKS · Observability · AI agents</span></p>
             <a class="flash-act" href="mailto:matheenroy@gmail.com" data-sfx>Let's talk</a>
-            <button type="button" class="flash-x" aria-label="Dismiss">×</button>
-          </div>
-          <div class="flash ok">
-            <span class="flash-ico" aria-hidden="true">✓</span>
-            <p>Need modern <s>DevOps</s> <b>AIOps / Platform Engineering</b> for your team?</p>
-            <a class="flash-act" href="#about" data-sfx>Want to know more?</a>
             <button type="button" class="flash-x" aria-label="Dismiss">×</button>
           </div>
         </div>
@@ -212,7 +199,7 @@
             <div><dt>Name</dt><dd>Abdul Matheen</dd></div>
             <div><dt>Now</dt><dd>Cloud and Platform Engineer at zeb, Chennai</dd></div>
             <div><dt>Based</dt><dd>Chennai, India</dd></div>
-            <div><dt>Region</dt><dd>ap-south-2</dd></div>
+            <div><dt>Region</dt><dd>Asia Pacific (Chennai)</dd></div>
             <div><dt>Focus</dt><dd>Cloud · DevOps · AIOps · Platform Engineering · Observability · AI automation</dd></div>
             <div><dt>Study</dt><dd>Bachelor of Engineering</dd></div>
           </dl>
@@ -233,7 +220,7 @@
           </div>
           <div class="table-wrap">
             <table class="tbl" id="proj-table">
-              <thead><tr><th scope="col" class="c-sel"><span class="sr-only">Select</span></th><th scope="col">Project</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Domain</th><th scope="col">State</th><th scope="col">Period</th></tr></thead>
+              <thead><tr><th scope="col" class="c-sel"><span class="sr-only">Select</span></th><th scope="col">Project</th><th scope="col">Domain</th><th scope="col">Tech stack</th><th scope="col">State</th></tr></thead>
               <tbody id="proj-rows"></tbody>
             </table>
           </div>
@@ -299,15 +286,13 @@
 
       <footer class="footer">
         <span>© <span id="year"></span> Abdul Matheen</span>
-        <span class="foot-note">Styled after a cloud console. Not affiliated with Amazon Web Services. AWS service icons © Amazon Web Services; other marks belong to their owners.</span>
         <a href="#home" data-sfx>Back to top ↑</a>
       </footer>
     </main>
   </div>
 
-  <script src="js/audio.js?v=7534825"></script>
-  <script src="js/icons.js?v=7534825"></script>
-  <script src="js/content.js?v=7534825"></script>
-  <script src="js/main.js?v=7534825"></script>
+  <script src="js/icons.js?v=7536035"></script>
+  <script src="js/content.js?v=7536035"></script>
+  <script src="js/main.js?v=7536035"></script>
 </body>
 </html>

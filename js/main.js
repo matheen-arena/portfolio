@@ -8,7 +8,6 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (name, o) => window.SkillIcon.icon(name, o);
-  const SFX = window.SFX;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollOpts = { behavior: reduceMotion ? "auto" : "smooth", block: "start" };
 
@@ -26,7 +25,9 @@
   const PROJECTS = [];
   CONTENT.jobs.forEach((j, ji) => j.projects.forEach((p, pi) => PROJECTS.push({ j, p, ji, pi, n: PROJECTS.length + 1 })));
   const isCurrent = j => j.badge.toLowerCase() === "current";
-  const stateHTML = j => isCurrent(j)
+  // A project is running while its role is current, unless worklog.md marks it `status: completed`.
+  const isRunning = (j, p) => p ? (p.status ? p.status.toLowerCase() !== "completed" : isCurrent(j)) : isCurrent(j);
+  const stateHTML = (j, p) => isRunning(j, p)
     ? `<span class="status ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" /><path d="m4.8 8.2 2.1 2.1 4.3-4.4" fill="none" stroke="#fff" stroke-width="1.8" /></svg>Running</span>`
     : `<span class="status stop"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="5.6" y="5.6" width="4.8" height="4.8" fill="currentColor" /></svg>Completed</span>`;
   const badgeHTML = j => !j.badge ? "" : isCurrent(j) ? `<span class="pill live">current</span>` : `<span class="pill">${esc(j.badge)}</span>`;
@@ -42,24 +43,30 @@
       <span class="h-state">${stateHTML(j)}</span></li>`).join("");
 
   // Favorites bar: pinned skills that exist in stack.md.
-  const FAVS = ["AWS", "EKS", "Lambda", "ECS", "Terraform", "Grafana OSS", "Argo CD", "GitHub Actions", "OpenTelemetry", "Python"];
+  const FAVS = ["AWS", "EKS", "Lambda", "ECS", "Terraform", "Grafana OSS", "Argo CD", "GitHub Actions", "OpenTelemetry", "Python", "Linux"];
   const allSkills = CONTENT.groups.flatMap(g => g.items);
-  $("#fav-list").innerHTML = FAVS.filter(f => allSkills.includes(f))
+  $("#fav-list").innerHTML = FAVS.filter(f => allSkills.includes(f) || window.SkillIcon.has(f))
     .map(n => `<a href="#stack" data-skill="${esc(n)}" title="${esc(n)}">${icon(n)}<span>${esc(n)}</span></a>`).join("");
 
   /* ================= WORK LOG: projects table + split panel ================= */
   const rows = $("#proj-rows"), split = $("#split");
   $("#proj-count").textContent = `(${PROJECTS.length})`;
-  rows.innerHTML = PROJECTS.map(({ j, p, n }) => `
-    <tr data-n="${n}" tabindex="0" aria-selected="false">
+  const stackCell = p => {
+    const ic = p.stack.filter(s => window.SkillIcon.has(s));
+    return ic.slice(0, 5).map(s => icon(s, { strict: true }).replace("<img ", `<img title="${esc(s)}" `)).join("") + (p.stack.length > 5 ? `<span class="more">+${p.stack.length - Math.min(5, ic.length)}</span>` : "");
+  };
+  rows.innerHTML = CONTENT.jobs.map((j, ji) => `
+    <tr class="grp" data-job="${ji}"><td colspan="5">
+      <span class="grp-company">${esc(j.company)}</span><span class="grp-role">${esc(j.title)}${badgeHTML(j)}</span>
+      <span class="grp-meta">${esc(j.when)} · ${esc(j.where)}</span></td></tr>` +
+    PROJECTS.filter(x => x.ji === ji).map(({ j, p, n }) => `
+    <tr data-n="${n}" data-job="${ji}" tabindex="0" aria-selected="false">
       <td class="c-sel"><span class="radio" aria-hidden="true"></span></td>
       <td class="c-name"><span class="p-name">${esc(p.name)}</span> <span class="count">#${n}</span></td>
-      <td data-label="Company">${esc(j.company)}</td>
-      <td data-label="Role">${esc(j.title)}${badgeHTML(j)}</td>
       <td data-label="Domain">${esc(p.domain)}</td>
-      <td data-label="State">${stateHTML(j)}</td>
-      <td data-label="Period">${esc(j.when)}</td>
-    </tr>`).join("");
+      <td class="c-stack" data-label="Tech stack">${stackCell(p)}</td>
+      <td data-label="State">${stateHTML(j, p)}</td>
+    </tr>`).join("")).join("");
   $("#sn-jobs").innerHTML = CONTENT.jobs.map((j, ji) => `<li><a href="#work" data-job="${ji}">${esc(j.company)}</a></li>`).join("");
 
   let selected = 0, tab = "activity";
@@ -69,7 +76,7 @@
     const { j, p, n } = it;
     split.hidden = false;
     split.innerHTML = `
-      <div class="split-head"><h2>${esc(p.name)}</h2><span class="count">Project ${n} · ${esc(j.company)}</span>${stateHTML(j)}</div>
+      <div class="split-head"><h2>${esc(p.name)}</h2><span class="count">Project ${n} · ${esc(j.company)}</span>${stateHTML(j, p)}</div>
       <p class="split-sub">${esc(j.title)} at ${esc(j.company)}</p>
       <dl class="kv">
         <div><dt>Role</dt><dd>${esc(j.title)}</dd></div>
@@ -90,17 +97,17 @@
   }
   function select(n, { scroll = false } = {}) {
     selected = n;
-    $$("tr", rows).forEach(tr => { const on = +tr.dataset.n === n; tr.classList.toggle("is-sel", on); tr.setAttribute("aria-selected", on); });
+    $$("tr[data-n]", rows).forEach(tr => { const on = +tr.dataset.n === n; tr.classList.toggle("is-sel", on); tr.setAttribute("aria-selected", on); });
     renderSplit();
     if (scroll) split.scrollIntoView(scrollOpts);
   }
-  rows.addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) { select(+tr.dataset.n, { scroll: matchMedia("(max-width: 720px)").matches }); SFX.click(); } });
+  rows.addEventListener("click", e => { const tr = e.target.closest("tr[data-n]"); if (tr) { select(+tr.dataset.n, { scroll: matchMedia("(max-width: 720px)").matches }); } });
   rows.addEventListener("keydown", e => {
-    const tr = e.target.closest("tr"); if (!tr) return;
+    const tr = e.target.closest("tr[data-n]"); if (!tr) return;
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(+tr.dataset.n); }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      const vis = $$("tr", rows).filter(r => !r.hidden), i = vis.indexOf(tr), next = vis[i + (e.key === "ArrowDown" ? 1 : -1)];
+      const vis = $$("tr[data-n]", rows).filter(r => !r.hidden), i = vis.indexOf(tr), next = vis[i + (e.key === "ArrowDown" ? 1 : -1)];
       if (next) { next.focus(); select(+next.dataset.n); }
     }
   });
@@ -108,12 +115,13 @@
   $("#proj-filter").addEventListener("input", e => {
     const q = e.target.value.trim().toLowerCase();
     let shown = 0;
-    $$("tr", rows).forEach(tr => {
+    $$("tr[data-n]", rows).forEach(tr => {
       const { j, p } = PROJECTS.find(x => x.n === +tr.dataset.n);
       const hay = [p.name, j.company, j.title, p.domain, j.when, ...p.stack, ...p.items.map(i => i.tag + " " + i.text)].join(" ").toLowerCase();
       tr.hidden = !!q && !q.split(/\s+/).every(w => hay.includes(w));
       if (!tr.hidden) shown++;
     });
+    $$("tr.grp", rows).forEach(g => { g.hidden = !$$(`tr[data-n][data-job="${g.dataset.job}"]`, rows).some(r => !r.hidden); });
     $("#proj-empty").hidden = shown > 0;
   });
   if (PROJECTS.length) select(1);
@@ -126,11 +134,14 @@
     : /security|govern/i.test(name) ? "assets/icons/aws/cat-security.svg"
     : "assets/icons/aws/cat-dev.svg";
   $("#skill-count").textContent = `(${allSkills.length})`;
-  $("#skill-groups").innerHTML = CONTENT.groups.map(g => `
-    <article class="box${g.items.length > 12 ? " sg-wide" : ""}" data-group>
+  const groupBox = g => `
+    <article class="box" data-group>
       <header class="sg-head"><img class="ico" src="${groupIcon(g.name)}" alt="" /><h2>${esc(g.name)} <span class="count">(${g.items.length})</span></h2></header>
       <ul class="services">${g.items.map(s => `<li data-skill="${esc(s)}">${icon(s)}<span>${esc(s)}</span></li>`).join("")}</ul>
-    </article>`).join("");
+    </article>`;
+  const wide = CONTENT.groups.filter(g => g.items.length > 12), rest = CONTENT.groups.filter(g => g.items.length <= 12);
+  $("#skill-groups").innerHTML = (wide.length ? `<div class="sg-wide-wrap">${wide.map(groupBox).join("")}</div>` : "") +
+    `<div class="sg-cols">${rest.map(groupBox).join("")}</div>`;
   $("#skill-filter").addEventListener("input", e => {
     const q = e.target.value.trim().toLowerCase();
     let shown = 0;
@@ -184,7 +195,7 @@
     $$(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
   };
   setMode(document.documentElement.dataset.theme || "auto");
-  $$(".seg [data-mode]").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.mode); SFX.click(); }));
+  $$(".seg [data-mode]").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.mode); }));
 
   /* flashbar */
   $$(".flash-x").forEach(x => x.addEventListener("click", () => {
@@ -245,7 +256,7 @@
     }).join("") : `<p class="sr-none">No results for “${esc(search.value)}”</p>`;
     pop.hidden = false; search.setAttribute("aria-expanded", "true");
   }
-  const pick = i => { const h = hits[i]; if (!h) return; closeSearch(); search.value = ""; search.blur(); h.go(); SFX.click(); };
+  const pick = i => { const h = hits[i]; if (!h) return; closeSearch(); search.value = ""; search.blur(); h.go(); };
   search.addEventListener("input", renderSearch);
   search.addEventListener("focus", () => { closeAll(); if (search.value) renderSearch(); });
   search.addEventListener("keydown", e => {
@@ -260,21 +271,11 @@
   pop.addEventListener("mousedown", e => { const a = e.target.closest(".sr-item"); if (a) { e.preventDefault(); pick(+a.dataset.i); } });
   document.addEventListener("click", e => { if (!e.target.closest(".tn-search")) closeSearch(); });
 
-  /* ================= SOUND TOGGLE + UI SFX ================= */
-  const toggle = $("#sound-toggle");
-  if (!SFX.supported) toggle.hidden = true;
-  toggle.addEventListener("click", () => { SFX.toggle(); if (SFX.enabled) SFX.toggleOn(); });
-  SFX.onChange(on => {
-    toggle.setAttribute("aria-pressed", on ? "true" : "false");
-    toggle.setAttribute("aria-label", on ? "Sound on. Turn sound off" : "Sound off. Turn sound on");
-  });
-  document.addEventListener("click", e => { if (e.target.closest("[data-sfx]:not(#sound-toggle), .btn")) SFX.click(); });
 
-  /* keyboard shortcuts: Alt+S or / for search, M for sound, Escape closes menus */
+  /* keyboard shortcuts: Alt+S or / for search, Escape closes menus */
   document.addEventListener("keydown", e => {
     const typing = /input|textarea/i.test(e.target.tagName);
     if ((e.altKey && e.key.toLowerCase() === "s") || (e.key === "/" && !typing)) { e.preventDefault(); search.focus(); search.select(); }
-    else if (e.key.toLowerCase() === "m" && !typing && !e.altKey && !e.ctrlKey && !e.metaKey) toggle.click();
     else if (e.key === "Escape") { closeAll(); setNav(false); }
   });
 
@@ -293,10 +294,8 @@
   <span class="t-ok">whoami</span>        who is this
   <span class="t-ok">experience</span>    work history
   <span class="t-ok">skills</span>        the stack
-  <span class="t-ok">impact</span>        numbers that matter
   <span class="t-ok">contact</span>       get in touch
   <span class="t-ok">neofetch</span>      system info
-  <span class="t-ok">sound</span> on|off  toggle audio
   <span class="t-ok">clear</span>         clear screen
 <span class="t-dim">also try: kubectl get pods, terraform plan, sudo hire-me
 tip: ↑/↓ for history, tab to autocomplete</span></pre>`,
@@ -311,11 +310,6 @@ modern developer workflows, and integrating AI into modern engineering practices
       skills: () => "<pre>" + CONTENT.groups.map((g, i) =>
         `<span class="${["t-acc", "t-ok", "t-blue"][i % 3]}">${esc(g.name.toLowerCase().padEnd(24))}</span> ${esc(g.items.join(", "))}`).join("\n") + "</pre>",
       stack: () => CMDS.skills(),
-      impact: () => `<pre><span class="t-ok">~$250K/yr</span>  observability costs reduced (self-hosted Grafana OSS on EKS)
-<span class="t-ok">1,200+</span>     Lambda functions with centralized log ingestion (+ 50+ Batch/ECS workloads)
-<span class="t-ok">2,100+</span>     projects migrated from GitLab to GitHub
-<span class="t-ok">80%</span>        reduction in CI/CD runner costs (GitHub ARC runners on EKS)
-<span class="t-ok">150+ / 300+</span> dashboards / alerts migrated by a custom Kiro AI agent</pre>`,
       contact: () => `<pre>email     <a href="mailto:matheenroy@gmail.com">matheenroy@gmail.com</a>
 phone     <a href="tel:+919345623212">+91 93456 23212</a>
 linkedin  <a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener">linkedin.com/in/abumatheen</a>
@@ -330,7 +324,7 @@ github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopen
                   <span class="t-acc">Observe</span>   Grafana OSS
                   <span class="t-acc">AI</span>        Kiro AI Agent, GitHub Copilot Agent
                   <span class="t-acc">Study</span>     Bachelor of Engineering</pre>`,
-      ls: () => `about/  experience/  skills/  impact/  contact/  <span class="t-ok">hire-me.sh</span>`,
+      ls: () => `about/  experience/  skills/  contact/  <span class="t-ok">hire-me.sh</span>`,
       "./hire-me.sh": () => CMDS["sudo hire-me"](),
       "kubectl get pods": () => `<pre><span class="t-dim">NAMESPACE: career</span>
 <span class="t-dim">NAME                                     STATUS      LOCATION    AGE</span>
@@ -351,10 +345,7 @@ stellar-innovations-python-dev-intern    Completed   Bangalore   August 2024 –
       date: () => new Date().toString(),
       pwd: () => "/home/matheen/portfolio",
       history: () => history.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join("<br>"),
-      exit: () => { document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); return "logout. taking you to contact →"; },
-      "sound on": () => { if (!SFX.enabled) toggle.click(); return "audio: <span class='t-ok'>on</span>"; },
-      "sound off": () => { if (SFX.enabled) toggle.click(); return "audio: <span class='t-dim'>off</span>"; },
-      sound: () => `audio is ${SFX.enabled ? "<span class='t-ok'>on</span>" : "<span class='t-dim'>off</span>"}. use: sound on | sound off`
+      exit: () => { document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); return "logout. taking you to contact →"; }
     };
     const NAMES = Object.keys(CMDS);
 
@@ -369,10 +360,10 @@ stellar-innovations-python-dev-intern    Completed   Bangalore   August 2024 –
       const lower = cmd.toLowerCase();
       if (lower === "clear") { out.innerHTML = ""; return; }
       if (lower.startsWith("echo ")) { print(esc(cmd.slice(5))); return; }
-      if (lower.startsWith("sudo ") && !CMDS[lower]) { print(`<span class="t-acc">matheen is not in the sudoers file.</span> nice try though. <span class="t-dim">(try 'sudo hire-me')</span>`); SFX.error(); return; }
+      if (lower.startsWith("sudo ") && !CMDS[lower]) { print(`<span class="t-acc">matheen is not in the sudoers file.</span> nice try though. <span class="t-dim">(try 'sudo hire-me')</span>`); return; }
       const fn = CMDS[lower];
-      if (fn) { print(fn()); SFX.enter(); }
-      else { print(`<span class="t-acc">command not found:</span> ${esc(cmd.split(" ")[0])}. type <span class="t-ok">help</span>`); SFX.error(); }
+      if (fn) { print(fn()); }
+      else { print(`<span class="t-acc">command not found:</span> ${esc(cmd.split(" ")[0])}. type <span class="t-ok">help</span>`); }
     }
 
     form.addEventListener("submit", e => { e.preventDefault(); run(input.value); input.value = ""; });
@@ -384,7 +375,7 @@ stellar-innovations-python-dev-intern    Completed   Bangalore   August 2024 –
         const v = input.value.toLowerCase(), hit = NAMES.filter(n => n.startsWith(v));
         if (v && hit.length === 1) input.value = hit[0];
         else if (v && hit.length > 1) print(hit.join("  "), "t-dim");
-      } else if (e.key.length === 1 || e.key === "Backspace") SFX.key();
+      }
     });
     body.addEventListener("click", () => { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
   })();

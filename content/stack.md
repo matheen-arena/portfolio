@@ -72,7 +72,6 @@ color: pink
 - GitHub Copilot
 - Kiro
 - Claude
-- Claude Code
 - Codex Agents
 
 ## Scripting and Automation

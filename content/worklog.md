@@ -21,6 +21,7 @@
 
 ### AWS Enterprise Cloud Modernization
 - domain: Finance
+- status: completed
 - stack: AWS, AWS Control Tower, AWS Organizations, AWS Config, AWS IAM Identity Center (SSO), Service Control Policies (SCPs), Amazon ECS, Amazon Aurora, Amazon ElastiCache for Redis, AWS Lambda, Amazon EFS, AWS WAF, Amazon CloudFront, AWS DataSync, Terraform, DevOps, CI/CD
 
 - [WAFR] Conducted a **Well-Architected Framework Review (WAFR)** to assess the existing AWS environment, identify infrastructure and governance gaps, and define remediation requirements in collaboration with business stakeholders.
@@ -33,6 +34,7 @@
 
 ### AWS Enterprise Cloud Implementation
 - domain: Education
+- status: completed
 - stack: AWS, ECS, Aurora, CDN, AWS Control Tower, DevSecOps, Blue/Green Deployment, API Gateway, Terraform, DevOps, CI/CD
 
 - [ENGINEERING] Designed and implemented a production-ready **cloud-native AWS platform** from the ground up for a university athletics product, modernizing a local environment hosting MySQL databases and two applications: **Coach Dashboard** and **Athlete Portal**.
@@ -81,7 +83,6 @@
 ## Python Developer – Intern | Stellar Innovations
 - when: August 2024 – November 2024
 - where: Bangalore, India
-- badge: intern
 
 ### AWS Implementation
 - domain: Healthcare

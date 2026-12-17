@@ -20,13 +20,14 @@
         job = { title: m[1], company: m[2], when: "", where: "", badge: "", projects: [] };
         jobs.push(job); project = null;
       } else if ((m = line.match(/^###\s+(.+)$/)) && job) {
-        project = { name: m[1], domain: "", stack: [], items: [] };
+        project = { name: m[1], domain: "", status: "", stack: [], items: [] };
         job.projects.push(project);
       } else if ((m = line.match(/^-\s*\[(.+?)\]\s*(.+)$/)) && project) {
         project.items.push({ tag: m[1].trim().toUpperCase(), text: m[2] });
       } else if ((m = meta(line))) {
         const [k, v] = m;
         if (project && k === "domain") project.domain = v;
+        else if (project && k === "status") project.status = v;
         else if (project && k === "stack") project.stack = v.split(/\s*[,·]\s*/).filter(Boolean);
         else if (job && !project && ["when", "where", "badge"].includes(k)) job[k] = v;
       }
