@@ -33,12 +33,13 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 | Line in the file | Where it shows on the site |
 | --- | --- |
-| `## Cloud and Platform Engineer \| zeb` | The Role and Company columns. The `\|` separates title from company. |
-| `- when: May 2026 – Present` | The Period column |
+| `## Cloud and Platform Engineer \| zeb` | The company row in the Projects table (company, role, dates, location). The `\|` separates title from company. |
+| `- when: May 2026 – Present` | The company's dates, shown once in its row of the Projects table |
 | `- where: Chennai, India` | "Where" in the project details. The terminal uses the part before the comma. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
 | `### DevOps & Platform Engineering` | One row in the Projects table. Projects are numbered in file order (#1, #2, …). |
 | `- domain: Retail` | The Domain column |
+| `- status: completed` | Optional. Shows the project as **Completed** even while its role is current. Leave it out and a project follows its role (Running for the current role). |
 | `- stack: AWS, Amazon EKS, Terraform` | The **Tech stack** tab in the project details, as chips with icons where one exists. Separate with commas (or `·`). |
 | `- [OBSERVABILITY] Designed and …` | One entry in the **Activity** tab of the project details. The word in `[ ]` is the small tag on the left. |
 | `**Grafana Alloy**` inside a bullet | Bold text |
@@ -46,7 +47,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 ### Rules
 
 - `when`, `where` and `badge` belong to the role, so put them right under the `##` line, before the first `###`.
-- `domain` and `stack` belong to a project, so put them right under its `###` line.
+- `domain`, `status` and `stack` belong to a project, so put them right under its `###` line.
 - A role can have any number of projects; a project can have any number of bullets.
 - Tags are shown in capitals. Tags containing `COST` are amber, `SECURITY` or `WAFR` red, `AI` or `AI AGENTS` purple, and any other tag blue.
 - Blank lines are optional. `<!-- comments -->` are ignored.

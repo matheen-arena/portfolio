@@ -4,13 +4,12 @@ Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 
 Plain HTML, CSS and JavaScript with no build step and no frameworks, styled after a cloud management console:
 
-- **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; sound toggle; settings (visual mode: browser default, light or dark); region (ap-south-2) and account menus. A favorites bar pins key skills.
+- **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability; account menu. A favorites bar pins key skills.
 - **Console Home**: flash banners with the two headline questions, a welcome widget, *Recently visited* skills, an *Impact summary* and *Experience health* (every role with its state).
 - **Profile**: the summary and profile details.
-- **Work log**: a projects table (filterable) with a details panel showing each project's activity and tech stack.
+- **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
 - **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
 - **CloudShell**: a working shell. Try `help`, `kubectl get pods`, `terraform plan` or `sudo hire-me`.
-- **Sound**: an original dark cinematic tech theme, "Core Breach" (120 BPM half-time, D minor), composed for this site and generated live with the Web Audio API: a growling reese sub-bass, power-fifth "braam" hits, half-time drums with a big hall snare, metallic hats, a gated synth pulse, sonar pings, data blips and glitch stutters, with kick-driven ducking. Plus UI clicks and key clicks. No audio files. Toggle it from the speaker icon or press `M`.
 
 Respects `prefers-reduced-motion` and `prefers-color-scheme`, and works on phones (the side navigation becomes a drawer and the table becomes cards).
 
