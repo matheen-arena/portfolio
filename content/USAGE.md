@@ -94,7 +94,7 @@ color: <colour>                ← optional, kept for compatibility (not used by
 ### Rules
 
 - Groups appear in file order, and skills in file order inside each group. A group with more than 12 skills spans the full width.
-- **Icons are picked automatically from the skill name** (`js/icons.js`): AWS services use the official AWS Architecture Icons, other tools use brand marks. "Amazon EKS", "AWS EKS" and "EKS" all find the same icon. A skill with no known icon gets a lettered tile, so nothing breaks.
+- **Icons are picked automatically from the skill name** (`js/icons.js`): AWS services use the official AWS Architecture Icons, other tools use their own logos. "Amazon EKS", "AWS EKS" and "EKS" all find the same icon. A skill with no known icon gets a lettered tile, so nothing breaks.
 - To give a new skill an icon, add its SVG to `assets/icons/aws/` or `assets/icons/brand/` and a line for it in the `MAP` in `js/icons.js`.
 - A group with no skills is skipped.
 

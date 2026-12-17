@@ -9,7 +9,7 @@
   // "amazon " / "aws " removed. So "Amazon EKS", "EKS" and "AWS EKS" all find "eks".
   const MAP = {
     aws: AWS + "aws.svg", eks: AWS + "eks.svg", ecs: AWS + "ecs.svg", s3: AWS + "s3.svg", lambda: AWS + "lambda.svg",
-    ec2: AWS + "ec2.svg", rds: AWS + "rds.svg", opensearch: AWS + "opensearch.svg", elasticsearch: AWS + "opensearch.svg",
+    ec2: AWS + "ec2.svg", rds: AWS + "rds.svg", opensearch: AWS + "opensearch.svg", elasticsearch: BRAND + "elasticsearch.svg",
     networking: AWS + "networking.svg", network: AWS + "networking.svg", containers: AWS + "containers.svg", container: AWS + "containers.svg",
     batch: AWS + "batch.svg", aurora: AWS + "aurora.svg", efs: AWS + "efs.svg", datasync: AWS + "datasync.svg",
     kinesis: AWS + "kinesis.svg", firehose: AWS + "firehose.svg", datafirehose: AWS + "firehose.svg", cloudfront: AWS + "cloudfront.svg",
@@ -18,22 +18,21 @@
     scps: AWS + "organizations.svg", servicecontrolpolicies: AWS + "organizations.svg", config: AWS + "config.svg", waf: AWS + "waf.svg",
     codecommit: AWS + "codecommit.svg", elasticache: AWS + "elasticache.svg", elasticacheforredis: AWS + "elasticache.svg",
     cloudwatch: AWS + "cloudwatch.svg", yace: AWS + "cloudwatch.svg", sns: AWS + "sns.svg", ebs: AWS + "ebs.svg",
-    docker: BRAND + "docker.svg", gcp: BRAND + "googlecloud.svg", googlecloud: BRAND + "googlecloud.svg", cloudrun: BRAND + "googlecloud.svg",
-    terraform: BRAND + "terraform.svg", grafana: BRAND + "grafana.svg", grafanaoss: BRAND + "grafana.svg", grafanaloki: BRAND + "grafana.svg",
-    grafanamimir: BRAND + "grafana.svg", grafanaalloy: BRAND + "grafana.svg", grafanaalloyproxy: BRAND + "grafana.svg",
-    grafanatempo: BRAND + "grafana.svg", grafanagitsync: BRAND + "grafana.svg", gitsync: BRAND + "grafana.svg",
+    docker: BRAND + "docker.svg", gcp: BRAND + "googlecloud.svg", googlecloud: BRAND + "googlecloud.svg", cloudrun: BRAND + "cloudrun.svg",
+    terraform: BRAND + "terraform.svg", grafana: BRAND + "grafana.svg", grafanaoss: BRAND + "grafana.svg", grafanaloki: BRAND + "grafanaloki.svg", loki: BRAND + "grafanaloki.svg",
+    grafanamimir: BRAND + "mimir.png", mimir: BRAND + "mimir.png", grafanaalloy: BRAND + "alloy.svg", alloy: BRAND + "alloy.svg", grafanaalloyproxy: BRAND + "alloy.svg",
+    grafanatempo: BRAND + "tempo.png", tempo: BRAND + "tempo.png", grafanagitsync: BRAND + "grafana.svg", gitsync: BRAND + "grafana.svg",
     opentelemetry: BRAND + "opentelemetry.svg", otel: BRAND + "opentelemetry.svg", prometheus: BRAND + "prometheus.svg",
-    argo: BRAND + "argo.svg", argocd: BRAND + "argo.svg", argocronworkflow: BRAND + "argo.svg", argocronworkflows: BRAND + "argo.svg",
+    argo: BRAND + "argo.svg", argocd: BRAND + "argocd.svg", argocronworkflow: BRAND + "argo.svg", argocronworkflows: BRAND + "argo.svg",
     gitlab: BRAND + "gitlab.svg", github: BRAND + "github.svg", githubactions: BRAND + "githubactions.svg",
     actionrunnercontroller: BRAND + "githubactions.svg", githubarc: BRAND + "githubactions.svg", jfrog: BRAND + "jfrog.svg",
-    nexus: BRAND + "sonatype.svg", githubcopilot: BRAND + "githubcopilot.svg", claude: BRAND + "claude.svg", claudecode: BRAND + "claude.svg",
+    nexus: BRAND + "nexus.svg", servicenow: BRAND + "servicenow.svg", kiro: BRAND + "kiro.svg", kiroai: BRAND + "kiro.svg", codexagents: BRAND + "codex.svg", codex: BRAND + "codex.svg", githubcopilot: BRAND + "githubcopilot.svg", claude: BRAND + "claude.svg", claudecode: BRAND + "claude.svg",
     shellscripting: BRAND + "gnubash.svg", bash: BRAND + "gnubash.svg", python: BRAND + "python.svg", mysql: BRAND + "mysql.svg",
     linux: BRAND + "linux.svg", kubernetes: BRAND + "kubernetes.svg"
   };
   // Tools with no published icon in either set get a lettered tile in a fitting colour.
   const TILES = {
-    kiro: ["K", "#7b3fe4"], kiroai: ["K", "#7b3fe4"], logzio: ["Lz", "#0a8fdc"], servicenow: ["SN", "#1d7a54"],
-    codexagents: ["Cx", "#1f2328"]
+    logzio: ["Lz", "#0a8fdc"]
   };
 
   const norm = name => name.toLowerCase().replace(/\(.*?\)/g, "").trim().replace(/^(amazon|aws)\s+(?=\S)/, "").replace(/[^a-z0-9]/g, "");

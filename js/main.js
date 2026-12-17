@@ -294,7 +294,6 @@
   <span class="t-ok">whoami</span>        who is this
   <span class="t-ok">experience</span>    work history
   <span class="t-ok">skills</span>        the stack
-  <span class="t-ok">impact</span>        numbers that matter
   <span class="t-ok">contact</span>       get in touch
   <span class="t-ok">neofetch</span>      system info
   <span class="t-ok">clear</span>         clear screen
@@ -311,11 +310,6 @@ modern developer workflows, and integrating AI into modern engineering practices
       skills: () => "<pre>" + CONTENT.groups.map((g, i) =>
         `<span class="${["t-acc", "t-ok", "t-blue"][i % 3]}">${esc(g.name.toLowerCase().padEnd(24))}</span> ${esc(g.items.join(", "))}`).join("\n") + "</pre>",
       stack: () => CMDS.skills(),
-      impact: () => `<pre><span class="t-ok">~$250K/yr</span>  observability costs reduced (self-hosted Grafana OSS on EKS)
-<span class="t-ok">1,200+</span>     Lambda functions with centralized log ingestion (+ 50+ Batch/ECS workloads)
-<span class="t-ok">2,100+</span>     projects migrated from GitLab to GitHub
-<span class="t-ok">80%</span>        reduction in CI/CD runner costs (GitHub ARC runners on EKS)
-<span class="t-ok">150+ / 300+</span> dashboards / alerts migrated by a custom Kiro AI agent</pre>`,
       contact: () => `<pre>email     <a href="mailto:matheenroy@gmail.com">matheenroy@gmail.com</a>
 phone     <a href="tel:+919345623212">+91 93456 23212</a>
 linkedin  <a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener">linkedin.com/in/abumatheen</a>
@@ -330,7 +324,7 @@ github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopen
                   <span class="t-acc">Observe</span>   Grafana OSS
                   <span class="t-acc">AI</span>        Kiro AI Agent, GitHub Copilot Agent
                   <span class="t-acc">Study</span>     Bachelor of Engineering</pre>`,
-      ls: () => `about/  experience/  skills/  impact/  contact/  <span class="t-ok">hire-me.sh</span>`,
+      ls: () => `about/  experience/  skills/  contact/  <span class="t-ok">hire-me.sh</span>`,
       "./hire-me.sh": () => CMDS["sudo hire-me"](),
       "kubectl get pods": () => `<pre><span class="t-dim">NAMESPACE: career</span>
 <span class="t-dim">NAME                                     STATUS      LOCATION    AGE</span>

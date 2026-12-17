@@ -83,7 +83,6 @@
 ## Python Developer – Intern | Stellar Innovations
 - when: August 2024 – November 2024
 - where: Bangalore, India
-- badge: intern
 
 ### AWS Implementation
 - domain: Healthcare

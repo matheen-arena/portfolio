@@ -15,7 +15,7 @@ Respects `prefers-reduced-motion` and `prefers-color-scheme`, and works on phone
 
 The previous cockpit / red-alert theme is preserved on the `backup/cockpit-theme` branch.
 
-Not affiliated with Amazon Web Services. AWS service icons © Amazon Web Services; other marks belong to their owners.
+AWS service icons are the AWS Architecture Icons; other logos come from Iconify, Devicon, LobeHub, thesvg, Simple Icons, Google Cloud's icon set and Grafana's own repositories. All marks belong to their owners.
 
 ## Run locally
 
