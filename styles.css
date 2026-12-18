@@ -153,7 +153,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .box-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .box-head h2 { font-size: 18px; line-height: 22px; font-weight: 700; }
 .hint { color: var(--muted); font-size: 12px; }
-.lead { font-size: 16px; line-height: 26px; }
 
 /* buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }

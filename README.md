@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript with no build step and no frameworks, styled afte
 
 - **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability; account menu. A favorites bar pins key skills.
 - **Console Home**: flash banners with the two headline questions, a welcome widget and *Experience health* (every role with its state).
-- **Profile**: the summary and profile details.
+- **Profile**: profile details.
 - **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
 - **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
 - **Cheat sheets**: links in the side navigation (and in search) to eks.matheenaiops.com, docker.matheenaiops.com, argocd.matheenaiops.com and terraform.matheenaiops.com.
