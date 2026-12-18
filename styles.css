@@ -197,7 +197,7 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .status svg { width: 14px; height: 14px; }
 
 /* key-value pairs */
-.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+.kv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
 .kv div { min-width: 0; }
 .kv dt { color: var(--muted); font-size: 14px; margin-bottom: 2px; }
 .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
