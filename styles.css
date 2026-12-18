@@ -240,10 +240,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .chips .ico-brand { padding: 3px; }
 
 /* ================= SKILLS ================= */
-.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.sk { padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); transition: border-color .2s, transform .25s; }
+/* masonry: cards keep their own height and stack in columns */
+.skills { columns: 3 300px; column-gap: 16px; }
+.sk { display: block; break-inside: avoid; margin-bottom: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); transition: border-color .2s, transform .25s; }
 .sk:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); transform: translateY(-3px); }
-.sk-wide { grid-column: 1 / -1; }
+.sk-wide { column-span: all; }
 .sk header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .sk-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); box-shadow: 0 0 14px var(--c); }
 .sk h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
@@ -312,7 +313,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .proj-body { padding: 4px 16px 18px; }
   .proj-icons { display: none; }
   .acts li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .skills { grid-template-columns: minmax(0, 1fr); }
+  .skills { columns: 1; }
   .sk ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .notes { grid-template-columns: minmax(0, 1fr); }
   .note { min-height: 0; }

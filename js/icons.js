@@ -28,7 +28,8 @@
     actionrunnercontroller: BRAND + "githubactions.svg", githubarc: BRAND + "githubactions.svg", jfrog: BRAND + "jfrog.svg",
     nexus: BRAND + "nexus.svg", servicenow: BRAND + "servicenow.svg", kiro: BRAND + "kiro.svg", kiroai: BRAND + "kiro.svg", codexagents: BRAND + "codex.svg", codex: BRAND + "codex.svg", githubcopilot: BRAND + "githubcopilot.svg", claude: BRAND + "claude.svg", claudecode: BRAND + "claude.svg",
     shellscripting: BRAND + "gnubash.svg", bash: BRAND + "gnubash.svg", python: BRAND + "python.svg", mysql: BRAND + "mysql.svg",
-    linux: BRAND + "linux.svg", kubernetes: BRAND + "kubernetes.svg"
+    linux: BRAND + "linux.svg", kubernetes: BRAND + "kubernetes.svg",
+    jira: BRAND + "jira.svg", confluence: BRAND + "confluence.svg"
   };
   // Tools with no published icon in either set get a lettered tile in a fitting colour.
   const TILES = {

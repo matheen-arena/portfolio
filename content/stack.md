@@ -40,6 +40,11 @@ color: cyan
 color: purple
 - Terraform
 
+## Project Management
+color: blue
+- Jira
+- Confluence
+
 ## Observability
 color: orange
 - Grafana OSS
