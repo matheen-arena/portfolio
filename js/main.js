@@ -34,7 +34,7 @@
   /* ================= HERO: platform topology ================= */
   // The tools I work with most, wired to a hub. Packets flow along the edges (skipped with reduced motion).
   (function topology() {
-    const WANT = ["AWS", "EKS", "Terraform", "Argo CD", "Grafana OSS", "OpenTelemetry", "GitHub Actions", "Docker", "Lambda", "Python"];
+    const WANT = ["AWS", "EKS", "ECS", "Terraform", "Argo CD", "Grafana OSS", "OpenTelemetry", "GitHub Actions", "Docker", "Lambda", "Python"];
     const nodes = WANT.filter(n => allSkills.includes(n) && window.SkillIcon.src(n));
     const C = 260, R = 190, N = nodes.length;
     if (!N) return;
