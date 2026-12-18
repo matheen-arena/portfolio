@@ -31,11 +31,6 @@
     : /OBSERV|GRAFANA|PRODUCTION/.test(t) ? "t-obs" : /CI\/CD|SCM|DEPLOY|ARGO/.test(t) ? "t-ci" : "";
   const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
-  /* ================= HERO: stats ================= */
-  $("#stats").innerHTML = [
-    [CONTENT.jobs.length, "roles"], [PROJECTS.length, "projects"], [allSkills.length, "tools"], [CONTENT.groups.length, "skill groups"]
-  ].map(([n, l]) => `<div><dt>${esc(l)}</dt><dd>${n}</dd></div>`).join("");
-
   /* ================= HERO: platform topology ================= */
   // The tools I work with most, wired to a hub. Packets flow along the edges (skipped with reduced motion).
   (function topology() {

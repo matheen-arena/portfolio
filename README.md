@@ -5,7 +5,7 @@ Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 Plain HTML, CSS and JavaScript with no build step and no frameworks. "Platform blueprint" theme: a blueprint grid, Space Grotesk / Inter / JetBrains Mono, light and dark.
 
 - **Dock**: a floating glass dock at the bottom (Home, Work log, Skills, Field notes, Contact, light/dark). It marks the section you're in.
-- **Home**: name, role, summary, location and availability (Available, Onsite, Remote, Hybrid, Relocation), the "secure cloud solutions" call-out, a live **platform topology** (the main tools wired to a hub, with packets flowing along the edges) and counts of roles, projects, tools and skill groups.
+- **Home**: name, role, summary, location and availability (Available, Onsite, Remote, Hybrid), the "secure cloud solutions" call-out styled as a terminal prompt, and a live **platform topology** (the main tools wired to a hub, with packets flowing along the edges).
 - **Work log**: a `git log --graph` style timeline. Each company is a branch with its role, dates and location; each project is a commit card with domain, status (Running / Completed), tech icons, and an expandable list of activities and the full tech stack.
 - **Skills**: one card per group from `content/stack.md`, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use brand marks (`assets/icons/`).
 - **Field notes**: cards linking to the cheat sheets (eks, docker, argocd and terraform .matheenaiops.com) and the daily news page (updates.matheenaiops.com).
