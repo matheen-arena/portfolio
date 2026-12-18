@@ -144,7 +144,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .page-head h1 { font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .page-sub { color: var(--muted); margin-top: 4px; }
 .page-sub code { background: var(--chip); padding: 1px 5px; border-radius: 4px; }
-.info-link { font-size: 12px; font-weight: 700; }
 .count { color: var(--muted); font-weight: 400; }
 
 /* containers */

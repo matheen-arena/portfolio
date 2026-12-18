@@ -208,13 +208,13 @@
   scrim.addEventListener("click", () => setNav(false));
   side.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
 
-  const NAMES = { home: "Console Home", about: "Profile", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
+  const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
 
   /* ================= CLEAN URLS: /skills instead of /#stack ================= */
   // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
   // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
-  const PATHS = { home: "/", about: "/profile", work: "/work-log", stack: "/skills", terminal: "/cloudshell", contact: "/contact" };
-  const ALIAS = { "": "home", home: "home", profile: "about", about: "about", "work-log": "work", work: "work", worklog: "work",
+  const PATHS = { home: "/", work: "/work-log", stack: "/skills", terminal: "/cloudshell", contact: "/contact" };
+  const ALIAS = { "": "home", home: "home", profile: "home", about: "home", "work-log": "work", work: "work", worklog: "work",
     skills: "stack", stack: "stack", cloudshell: "terminal", terminal: "terminal", shell: "terminal", contact: "contact" };
   const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
   let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL alone
@@ -373,7 +373,7 @@ github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopen
                   <span class="t-acc">Observe</span>   Grafana OSS
                   <span class="t-acc">AI</span>        Kiro AI Agent, GitHub Copilot Agent
                   <span class="t-acc">Study</span>     Bachelor of Engineering</pre>`,
-      ls: () => `about/  experience/  skills/  contact/  <span class="t-ok">hire-me.sh</span>`,
+      ls: () => `experience/  skills/  contact/  <span class="t-ok">hire-me.sh</span>`,
       "./hire-me.sh": () => CMDS["sudo hire-me"](),
       "kubectl get pods": () => `<pre><span class="t-dim">NAMESPACE: career</span>
 <span class="t-dim">NAME                                     STATUS      LOCATION    AGE</span>

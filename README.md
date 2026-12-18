@@ -6,7 +6,6 @@ Plain HTML, CSS and JavaScript with no build step and no frameworks, styled afte
 
 - **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability; account menu. A favorites bar pins key skills.
 - **Console Home**: flash banners with the two headline questions, a welcome widget and *Experience health* (every role with its state).
-- **Profile**: profile details.
 - **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
 - **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
 - **Cheat sheets**: links in the side navigation (and in search) to eks.matheenaiops.com, docker.matheenaiops.com, argocd.matheenaiops.com and terraform.matheenaiops.com.
@@ -19,7 +18,7 @@ The previous cockpit / red-alert theme is preserved on the `backup/cockpit-theme
 
 AWS service icons are the AWS Architecture Icons; other logos come from Iconify, Devicon, LobeHub, thesvg, Simple Icons, Google Cloud's icon set and Grafana's own repositories. All marks belong to their owners.
 
-Sections have clean URLs with no `#`: `/profile`, `/work-log`, `/skills`, `/cloudshell` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
+Sections have clean URLs with no `#`: `/work-log`, `/skills`, `/cloudshell` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
 
 ## Run locally
 
@@ -35,7 +34,7 @@ Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Eith
 ## Editing content
 
 - **Work log** and **Skills** content lives in `content/worklog.md` and `content/stack.md`. See [`content/USAGE.md`](content/USAGE.md) for the format.
-- Other text (home widgets, profile, contact) is in `index.html`.
+- Other text (home widgets, contact) is in `index.html`.
 - Skill icons are mapped in `js/icons.js`.
 - CloudShell commands are in `js/main.js` (search for `CMDS`).
 - Colours and fonts are CSS variables at the top of `styles.css` (light and dark).
