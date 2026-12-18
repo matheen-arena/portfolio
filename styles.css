@@ -60,7 +60,6 @@ button { font: inherit; color: inherit; }
 .tn-brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; color: var(--nav-fg); font-weight: 700; font-size: 15px; letter-spacing: .01em; }
 .tn-brand:hover { color: var(--nav-fg); text-decoration: none; }
 .tn-brand b { color: var(--accent); font-weight: 700; }
-.topnav .tn-mark { width: 26px; height: 26px; stroke: var(--accent); stroke-width: 2.4; }
 .tn-search { position: relative; flex: 1 1 0; min-width: 0; max-width: 560px; margin: 0 8px; display: flex; align-items: center; height: 32px;
   border: 1px solid var(--nav-line); border-radius: 8px; background: var(--nav); padding: 0 10px; gap: 8px; }
 .tn-search:focus-within { border-color: #42b4ff; box-shadow: 0 0 0 1px #42b4ff; }
@@ -332,7 +331,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
   .hide-sm { display: none !important; }
   .show-sm { display: inline-block !important; }
   .tn-services, #tn-shell, .dd-region { display: none !important; }
-  .tn-brand span { display: none; }
   .tn-search { margin: 0 4px; }
   .topnav { gap: 2px; padding: 0 6px; }
   .tn-text { padding: 0 6px; }
