@@ -154,6 +154,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .t-hub rect { fill: #0f141a; stroke: color-mix(in srgb, var(--accent) 60%, transparent); stroke-width: 1.5; }
 .t-hub text { fill: #ff9900; font: 700 50px Arial, Helvetica, sans-serif; }
 .t-node circle { fill: var(--tile); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .18)); transition: stroke .2s; }
+.t-node circle.t-ring-full { fill: none; stroke: rgba(255, 255, 255, .18); filter: none; }
+.t-node:has(.t-ring-full) .t-float { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .22)); }
+.t-node:hover circle.t-ring-full { stroke: var(--accent); stroke-width: 2; }
 .t-node text { fill: var(--muted); font: 500 12px var(--mono); opacity: .9; }
 .t-node:hover circle { stroke: var(--accent); stroke-width: 2; }
 .t-node:hover text { fill: var(--fg); }

@@ -53,10 +53,22 @@
       svg += `<circle r="3.2" class="t-packet${i % 2 ? " alt" : ""}"><animateMotion dur="${dur}s" begin="${(i * 0.37).toFixed(2)}s" repeatCount="indefinite"${back ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ""}><mpath href="#e${i}" /></animateMotion></circle>`;
     });
     svg += `<circle cx="${C}" cy="${C}" r="96" fill="url(#hubGlow)" /><g class="t-hub"><rect x="${C - 36}" y="${C - 36}" width="72" height="72" rx="18" /><text x="${C}" y="${C + 16}" text-anchor="middle">a</text></g>`;
+    // AWS architecture icons are a full-bleed coloured square: clip them to the circle so their colour fills it.
+    // Other logos sit on a light disc.
+    const fill = (n, i, x, y) => {
+      const src = window.SkillIcon.src(n);
+      if (src.includes("/icons/aws/")) {
+        const s = 58;
+        return `<clipPath id="nc${i}"><circle cx="${f(x)}" cy="${f(y)}" r="27" /></clipPath>
+        <image href="${src}" x="${f(x - s / 2)}" y="${f(y - s / 2)}" width="${s}" height="${s}" clip-path="url(#nc${i})" preserveAspectRatio="xMidYMid slice" />
+        <circle class="t-ring-full" cx="${f(x)}" cy="${f(y)}" r="27" />`;
+      }
+      return `<circle cx="${f(x)}" cy="${f(y)}" r="27" /><image href="${src}" x="${f(x - 15)}" y="${f(y - 15)}" width="30" height="30" />`;
+    };
     nodes.forEach((n, i) => {
       const [x, y] = pos[i];
       svg += `<g class="t-node" style="--d:${(i * 0.4).toFixed(1)}s"><title>${esc(n)}</title><g class="t-float">
-        <circle cx="${f(x)}" cy="${f(y)}" r="27" /><image href="${window.SkillIcon.src(n)}" x="${f(x - 15)}" y="${f(y - 15)}" width="30" height="30" />
+        ${fill(n, i, x, y)}
         <text x="${f(x)}" y="${f(y + 45)}" text-anchor="middle">${esc(n)}</text></g></g>`;
     });
     $("#topo").innerHTML = svg + "</svg>";
