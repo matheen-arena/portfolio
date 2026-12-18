@@ -60,7 +60,7 @@
       <td class="c-stack" data-label="Tech stack">${stackCell(p)}</td>
       <td data-label="State">${stateHTML(j, p)}</td>
     </tr>`).join("")).join("");
-  $("#sn-jobs").innerHTML = CONTENT.jobs.map((j, ji) => `<li><a href="#work" data-job="${ji}">${esc(j.company)}</a></li>`).join("");
+  $("#sn-jobs").innerHTML = CONTENT.jobs.map((j, ji) => `<li><a href="#work" data-job="${ji}" title="${esc(j.company)}"><span class="sn-ico sn-badge" aria-hidden="true">${esc(j.company.trim().charAt(0).toUpperCase())}</span><span class="sn-label">${esc(j.company)}</span></a></li>`).join("");
 
   let selected = 0, tab = "activity";
   function renderSplit() {
@@ -198,29 +198,21 @@
 
   /* ================= SIDE NAV: mobile drawer + scrollspy ================= */
   const side = $("#sidenav"), scrim = $("#scrim"), opener = $("#nav-open");
-  // Wide screens: the side bar slides in while the page scrolls and hides 3 s after scrolling stops
-  // (not while the pointer or keyboard focus is in it). The menu button shows it, the X hides it.
-  // Narrow screens: the side bar is a drawer that slides over the page.
+  // Wide screens: a slim icon rail that expands on hover or keyboard focus; the menu button pins it open
+  // (remembered per browser). Narrow screens: the side bar is a drawer that slides over the page.
   const navWide = matchMedia("(min-width: 901px)");
-  const HIDE_AFTER = 3000;
-  let hideTimer = 0;
-  const shown = () => document.body.classList.contains("nav-show");
-  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? shown() : side.classList.contains("is-open")));
-  const busy = () => side.matches(":hover") || side.contains(document.activeElement);
-  const armHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => busy() ? armHide() : showSide(false), HIDE_AFTER); };
-  function showSide(on) {
-    document.body.classList.toggle("nav-show", on); syncAria();
-    if (on) armHide(); else clearTimeout(hideTimer);
-  }
+  const store = { get() { try { return localStorage.getItem("nav-pinned") === "1"; } catch { return false; } },
+                  set(v) { try { localStorage.setItem("nav-pinned", v ? "1" : "0"); } catch {} } };
+  const pinned = () => document.body.classList.contains("nav-pinned");
+  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? pinned() : side.classList.contains("is-open")));
+  const setPinned = on => { document.body.classList.toggle("nav-pinned", on); store.set(on); syncAria(); };
   const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; syncAria(); };
-  addEventListener("scroll", () => { if (navWide.matches) showSide(true); }, { passive: true });
-  side.addEventListener("mouseleave", () => { if (navWide.matches && shown()) armHide(); });
-  side.addEventListener("focusout", () => { if (navWide.matches && shown()) armHide(); });
-  opener.addEventListener("click", () => navWide.matches ? showSide(!shown()) : setNav(true));
-  $("#nav-close").addEventListener("click", () => navWide.matches ? showSide(false) : setNav(false));
+  document.body.classList.toggle("nav-pinned", store.get());
+  opener.addEventListener("click", () => navWide.matches ? setPinned(!pinned()) : setNav(true));
+  $("#nav-close").addEventListener("click", () => setNav(false));
   scrim.addEventListener("click", () => setNav(false));
   side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
-  navWide.addEventListener("change", () => { setNav(false); showSide(false); });
+  navWide.addEventListener("change", () => { setNav(false); syncAria(); });
   syncAria();
 
   const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };

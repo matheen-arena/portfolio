@@ -109,27 +109,45 @@ button { font: inherit; color: inherit; }
 
 /* ================= LAYOUT ================= */
 .layout { padding-top: var(--nav-h); }
-.sidenav { position: fixed; z-index: 90; top: var(--nav-h); bottom: 0; left: 0; width: var(--side-w); overflow-y: auto;
-  background: var(--box); border-right: 1px solid var(--line-2); padding: 18px 0 24px; }
-.sn-head { display: flex; align-items: center; justify-content: space-between; padding: 0 24px 14px; }
-.sn-head a { color: var(--fg); font-size: 18px; font-weight: 700; }
+.sidenav { position: fixed; z-index: 90; top: var(--nav-h); bottom: 0; left: 0; width: var(--side-w); overflow: hidden auto;
+  background: var(--box); border-right: 1px solid var(--line-2); padding: 12px 0 20px; scrollbar-width: thin; }
+.sn-head { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 14px 0 22px; margin-bottom: 4px; }
+.sn-title { color: var(--fg); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.sn-title:hover { text-decoration: none; }
 .sn-close { display: inline-flex; color: var(--muted); border: 0; background: none; padding: 6px; cursor: pointer; border-radius: 6px; }
 .sn-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.sn-list { list-style: none; margin: 0; padding: 0 0 0 24px; }
+.sn-list { list-style: none; margin: 0; padding: 0 10px; }
 .sn-list > li { margin: 2px 0; }
-.sn-list a { display: block; padding: 4px 16px 4px 0; color: var(--muted); font-size: 14px; }
-.sn-list a:hover { color: var(--link); text-decoration: none; }
-.sn-list a.is-active { color: var(--link); font-weight: 700; }
-.sn-sub { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line-2); }
-.sn-sub a { font-size: 13px; padding: 3px 12px 3px 0; }
-.sidenav hr { border: 0; border-top: 1px solid var(--line-2); margin: 14px 24px; }
+.sn-list a { position: relative; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 12px; border-radius: 10px;
+  color: var(--muted); font-size: 14px; white-space: nowrap; transition: background .15s, color .15s; }
+.sn-list a:hover { background: var(--hover); color: var(--fg); text-decoration: none; }
+.sn-list a.is-active { background: color-mix(in srgb, var(--link) 12%, transparent); color: var(--link); font-weight: 700; }
+.sn-list a.is-active::before { content: ""; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--link); }
+.sn-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+img.sn-ico { border-radius: 5px; object-fit: contain; }
+.sn-fill { fill: currentColor; stroke: none; padding: 1px; }
+.sn-sub { list-style: none; margin: 0; padding: 0; }
+.sn-sub a { height: 34px; font-size: 13px; }
+.sn-badge { display: inline-grid; place-items: center; border-radius: 6px; background: var(--chip); color: var(--muted); font-size: 11px; font-weight: 700; }
+.sn-sub a:hover .sn-badge { background: var(--line-2); color: var(--fg); }
+.sn-group { position: relative; height: 18px; margin: 16px 22px 4px; color: var(--muted); font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .ext { font-size: 11px; }
-/* wide screens: the side bar slides over the page while scrolling (see main.js) */
+
+/* wide screens: a slim icon rail that expands on hover / keyboard focus, or stays open when pinned (see main.js) */
 @media (min-width: 901px) {
-  .sidenav { transform: translateX(-105%); visibility: hidden; box-shadow: 4px 0 20px rgba(0, 7, 22, .18);
-    transition: transform .25s ease, visibility 0s .25s; }
-  body.nav-show .sidenav { transform: none; visibility: visible; transition: transform .25s ease; }
-  .layout main { margin: 0 auto; max-width: 1360px; }
+  :root { --rail-w: 64px; }
+  .sn-close { display: none; }
+  .sidenav { width: var(--rail-w); transition: width .2s ease, box-shadow .2s ease; }
+  .sidenav:hover, .sidenav:focus-within, body.nav-pinned .sidenav { width: var(--side-w); }
+  body:not(.nav-pinned) .sidenav:hover, body:not(.nav-pinned) .sidenav:focus-within {
+    box-shadow: 10px 0 30px rgba(0, 7, 22, .14); transition-delay: .12s; }
+  .sn-label { opacity: 0; transition: opacity .12s; }
+  .sidenav:hover .sn-label, .sidenav:focus-within .sn-label, body.nav-pinned .sn-label { opacity: 1; transition: opacity .2s .12s; }
+  .sn-group::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; border-top: 1px solid var(--line); transition: opacity .12s; }
+  .sidenav:hover .sn-group::before, .sidenav:focus-within .sn-group::before, body.nav-pinned .sn-group::before { opacity: 0; }
+  .layout main { margin-left: var(--rail-w); max-width: calc(var(--rail-w) + 1320px); transition: margin-left .2s ease; }
+  body.nav-pinned .layout main { margin-left: var(--side-w); max-width: calc(var(--side-w) + 1280px); }
 }
 .scrim { position: fixed; inset: 0; z-index: 89; background: rgba(0, 7, 22, .45); }
 
@@ -352,7 +370,7 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
   .term-body { height: 380px; font-size: 12px; }
   .prompt { white-space: normal; }
 }
-@media (prefers-reduced-motion: reduce) { .sidenav { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sidenav, .sn-label, .layout main { transition: none !important; } }
 
 /* work log: one header row per company (role + period), then its projects */
 .tbl tr.grp { cursor: default; }
@@ -383,7 +401,3 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 /* consistent gap before every section title */
 .widgets, .shell { margin-bottom: 20px; }
 
-/* side navigation: cheat sheet links with their tool logos */
-.sn-group { margin: 16px 24px 4px; color: var(--fg); font-weight: 700; font-size: 14px; }
-.sn-sheets a { display: flex; align-items: center; gap: 8px; }
-.sn-sheets img { width: 18px; height: 18px; flex: none; border-radius: 4px; object-fit: contain; }
