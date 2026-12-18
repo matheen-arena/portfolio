@@ -3,7 +3,7 @@
    Light and dark "visual modes": browser default, or forced via html[data-theme].
    ============================================================ */
 :root {
-  --nav: #0f141a; --nav-2: #1b232d; --nav-fg: #ffffff; --nav-muted: #b4bcc6; --nav-line: #414d5c;
+  --nav: var(--bg); --nav-2: var(--hover); --nav-fg: var(--fg); --nav-muted: var(--muted); --nav-line: var(--line);
   --bg: #f4f4f7; --box: #ffffff; --fg: #000716; --muted: #5f6b7a; --line: #c6c6cd; --line-2: #e9ebed;
   --link: #006ce0; --link-h: #004a9e; --accent: #ff9900; --accent-fg: #0f141a; --accent-h: #fa6f00;
   --ok: #00802f; --ok-bg: #effff1; --info: #006ce0; --info-bg: #f0fbff; --stop: #5f6b7a; --warn: #855900;
@@ -57,14 +57,6 @@ button { font: inherit; color: inherit; }
 .tn-btn:hover { background: var(--nav-2); color: var(--nav-fg); text-decoration: none; }
 .tn-btn[aria-expanded="true"] { background: var(--nav-2); }
 .tn-menu { display: none; }
-.tn-search { position: relative; flex: 1 1 0; min-width: 0; max-width: 560px; margin: 0 8px; display: flex; align-items: center; height: 32px;
-  border: 1px solid var(--nav-line); border-radius: 8px; background: var(--nav); padding: 0 10px; gap: 8px; }
-.tn-search:focus-within { border-color: #42b4ff; box-shadow: 0 0 0 1px #42b4ff; }
-.tn-search svg { color: var(--nav-muted); }
-.tn-search input { flex: 1; min-width: 0; height: 30px; border: 0; background: none; color: var(--nav-fg); font: 14px var(--sans); outline: none; }
-.tn-search input::placeholder { color: var(--nav-muted); font-style: italic; }
-.tn-search input::-webkit-search-cancel-button { filter: invert(1); }
-.tn-search kbd { color: var(--nav-muted); font-family: var(--sans); font-size: 12px; }
 .tn-right { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .tn-icon { width: 34px; justify-content: center; padding: 0; }
 .badge-dot { position: absolute; top: 2px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: #db0000;
@@ -94,15 +86,6 @@ button { font: inherit; color: inherit; }
 .note small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .note-ico { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800; margin-top: 1px; }
 .note-ico.info { background: var(--info); } .note-ico.ok { background: var(--ok); }
-
-/* search results */
-.search-pop { top: calc(100% + 6px); left: -1px; right: -1px; max-height: min(420px, 70vh); overflow: auto; padding: 6px 0; }
-.sr-group { padding: 6px 14px 2px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.sr-item { display: flex; align-items: center; gap: 10px; padding: 6px 14px; color: var(--fg); cursor: pointer; }
-.sr-item small { color: var(--muted); margin-left: auto; font-size: 12px; white-space: nowrap; }
-.sr-item.is-active, .sr-item:hover { background: var(--hover); color: var(--fg); text-decoration: none; }
-.sr-item .ico { width: 22px; height: 22px; }
-.sr-none { padding: 10px 14px; color: var(--muted); }
 
 /* ================= LAYOUT ================= */
 .layout { padding-top: var(--nav-h); }
@@ -280,7 +263,7 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .ico { width: 32px; height: 32px; flex: none; border-radius: 6px; display: inline-block; object-fit: contain; }
 .ico-brand { background: #fff; padding: 4px; box-shadow: inset 0 0 0 1px #e9ebed; }
 .ico-tile { display: inline-grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: -.02em; }
-.chips .ico-tile, .sr-item .ico-tile { font-size: 9px; }
+.chips .ico-tile { font-size: 9px; }
 .ico-brand.ico { padding: 3px; }
 
 /* ================= CONTACT ================= */
@@ -309,14 +292,12 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
   .sidenav.is-open { transform: none; }
   .sn-close { display: inline-flex; }
   main { margin-left: 0; }
-  .tn-search kbd { display: none; }
 }
 @media (max-width: 720px) {
   .hide-sm { display: none !important; }
   .show-sm { display: inline-block !important; }
   .tn-menu { display: inline-flex; }
   .dd-region { display: none !important; }
-  .tn-search { margin: 0 4px; }
   .topnav { gap: 2px; padding: 0 6px; }
   .tn-text { padding: 0 6px; }
   .flash { flex-wrap: wrap; }

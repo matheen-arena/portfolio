@@ -168,7 +168,7 @@
   $$(".dd > button").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     const dd = b.parentElement, m = $(".dd-menu", dd), open = m.hidden;
-    closeAll(dd); closeSearch();
+    closeAll(dd);
     m.hidden = !open; b.setAttribute("aria-expanded", String(open));
   }));
   document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAll(); });
@@ -252,63 +252,8 @@
     setPath("contact");
   }, { passive: true });
 
-  /* ================= SEARCH (Alt+S) ================= */
-  const search = $("#search"), pop = $("#search-pop");
-  const INDEX = [
-    ...Object.entries(NAMES).map(([id, label]) => ({ group: "Sections", label, sub: "", html: "", hay: label, go: () => $("#" + id).scrollIntoView(scrollOpts) })),
-    ...PROJECTS.map(({ j, p, n }) => ({ group: "Projects", label: p.name, sub: `${j.company} · ${p.domain}`, html: "",
-      hay: [p.name, j.company, j.title, p.domain, ...p.stack, ...p.items.map(i => i.tag + " " + i.text.replace(/\*\*/g, ""))].join(" "),
-      go: () => { select(n); split.scrollIntoView(scrollOpts); } })),
-    ...CONTENT.groups.flatMap(g => g.items.map(s => ({ group: "Skills", label: s, sub: g.name, html: icon(s), hay: s + " " + g.name, go: () => highlightSkill(s) }))),
-    { group: "Cheat sheets", label: "EKS cheat sheet", sub: "eks.matheenaiops.com", html: `<img class="ico" src="assets/icons/aws/eks.svg" alt="" />`, hay: "EKS cheat sheet cheatsheet commands kubectl commands for Amazon EKS", go: () => window.open("https://eks.matheenaiops.com", "_blank", "noopener") },
-    { group: "Cheat sheets", label: "Docker cheat sheet", sub: "docker.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/docker.svg" alt="" />`, hay: "Docker cheat sheet cheatsheet commands Docker, Compose and Dockerfile commands", go: () => window.open("https://docker.matheenaiops.com", "_blank", "noopener") },
-    { group: "Cheat sheets", label: "Argo CD cheat sheet", sub: "argocd.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/argocd.svg" alt="" />`, hay: "Argo CD cheat sheet cheatsheet commands argocd CLI and kubectl for GitOps", go: () => window.open("https://argocd.matheenaiops.com", "_blank", "noopener") },
-    { group: "Cheat sheets", label: "Terraform cheat sheet", sub: "terraform.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/terraform.svg" alt="" />`, hay: "Terraform cheat sheet cheatsheet commands iac hcl state plan apply", go: () => window.open("https://terraform.matheenaiops.com", "_blank", "noopener") },
-    { group: "Daily news", label: "Cloud updates", sub: "updates.matheenaiops.com", html: `<img class="ico" src="assets/icons/updates.svg" alt="" />`, hay: "updates news releases blog daily aws kubernetes argo grafana terraform", go: () => window.open("https://updates.matheenaiops.com", "_blank", "noopener") },
-    { group: "Contact", label: "Email", sub: "matheenroy@gmail.com", html: "", hay: "email mail contact", go: () => { location.href = "mailto:matheenroy@gmail.com"; } },
-    { group: "Contact", label: "LinkedIn", sub: "in/abumatheen", html: "", hay: "linkedin contact", go: () => window.open("https://linkedin.com/in/abumatheen", "_blank", "noopener") },
-    { group: "Contact", label: "GitHub", sub: "matheen-aiops", html: "", hay: "github contact code", go: () => window.open("https://github.com/matheen-aiops", "_blank", "noopener") }
-  ];
-  const GROUPS = ["Sections", "Projects", "Skills", "Cheat sheets", "Daily news", "Contact"];
-  let hits = [], active = 0;
-  function closeSearch() { pop.hidden = true; search.setAttribute("aria-expanded", "false"); }
-  function renderSearch() {
-    const q = search.value.trim().toLowerCase();
-    if (!q) { closeSearch(); return; }
-    const words = q.split(/\s+/);
-    hits = INDEX.filter(x => words.every(w => x.hay.toLowerCase().includes(w)))
-      .map((x, i) => ({ x, i, pre: x.label.toLowerCase().startsWith(q) }))
-      .sort((a, b) => GROUPS.indexOf(a.x.group) - GROUPS.indexOf(b.x.group) || b.pre - a.pre || a.i - b.i).map(o => o.x).slice(0, 14);
-    active = 0;
-    let last = "";
-    pop.innerHTML = hits.length ? hits.map((h, i) => {
-      const head = h.group !== last ? `<p class="sr-group">${esc(h.group)}</p>` : ""; last = h.group;
-      return `${head}<a class="sr-item${i === 0 ? " is-active" : ""}" role="option" data-i="${i}" href="#">${h.html}<span>${esc(h.label)}</span><small>${esc(h.sub)}</small></a>`;
-    }).join("") : `<p class="sr-none">No results for “${esc(search.value)}”</p>`;
-    pop.hidden = false; search.setAttribute("aria-expanded", "true");
-  }
-  const pick = i => { const h = hits[i]; if (!h) return; closeSearch(); search.value = ""; search.blur(); h.go(); };
-  search.addEventListener("input", renderSearch);
-  search.addEventListener("focus", () => { closeAll(); if (search.value) renderSearch(); });
-  search.addEventListener("keydown", e => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault(); if (!hits.length) return;
-      active = (active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
-      $$(".sr-item", pop).forEach((a, i) => a.classList.toggle("is-active", i === active));
-      $$(".sr-item", pop)[active].scrollIntoView({ block: "nearest" });
-    } else if (e.key === "Enter") { e.preventDefault(); pick(active); }
-    else if (e.key === "Escape") { closeSearch(); search.blur(); }
-  });
-  pop.addEventListener("mousedown", e => { const a = e.target.closest(".sr-item"); if (a) { e.preventDefault(); pick(+a.dataset.i); } });
-  document.addEventListener("click", e => { if (!e.target.closest(".tn-search")) closeSearch(); });
-
-
-  /* keyboard shortcuts: Alt+S or / for search, Escape closes menus */
-  document.addEventListener("keydown", e => {
-    const typing = /input|textarea/i.test(e.target.tagName);
-    if ((e.altKey && e.key.toLowerCase() === "s") || (e.key === "/" && !typing)) { e.preventDefault(); search.focus(); search.select(); }
-    else if (e.key === "Escape") { closeAll(); setNav(false); }
-  });
+  /* Escape closes menus */
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); setNav(false); } });
 
   /* initial route */
   {

@@ -4,8 +4,8 @@ The **Work log** and **Skills** sections are generated from Markdown files. Edit
 
 | File | Controls | Also feeds |
 | --- | --- | --- |
-| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget. | search |
-| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | search |
+| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget. | — |
+| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | — |
 
 Order matters: things appear on the site in the same order as in the file (top to bottom).
 
