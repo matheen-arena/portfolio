@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (name, o) => window.SkillIcon.icon(name, o);
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollOpts = { behavior: reduceMotion ? "auto" : "smooth", block: "start" };
 
   $("#year").textContent = new Date().getFullYear();
@@ -18,199 +18,127 @@
     const note = location.protocol === "file:"
       ? "This section is loaded from <code>content/*.md</code>, which browsers block when the page is opened as a file. Preview it with <code>preview.bat</code> (Windows) or <code>./preview.sh</code> (macOS / Linux), then open <code>http://localhost:8000</code>."
       : "This section couldn't be loaded. Please refresh the page.";
-    ["proj-empty", "skill-empty"].forEach(id => { const el = $("#" + id); el.innerHTML = `<span class="load-note">${note}</span>`; el.hidden = false; });
+    ["work-note", "stack-note"].forEach(id => { const el = $("#" + id); el.innerHTML = note; el.hidden = false; });
   }
 
   /* ================= DATA ================= */
-  const PROJECTS = [];
-  CONTENT.jobs.forEach((j, ji) => j.projects.forEach((p, pi) => PROJECTS.push({ j, p, ji, pi, n: PROJECTS.length + 1 })));
+  const PROJECTS = CONTENT.jobs.flatMap(j => j.projects.map(p => ({ j, p })));
+  const allSkills = CONTENT.groups.flatMap(g => g.items);
   const isCurrent = j => j.badge.toLowerCase() === "current";
   // A project is running while its role is current, unless worklog.md marks it `status: completed`.
-  const isRunning = (j, p) => p ? (p.status ? p.status.toLowerCase() !== "completed" : isCurrent(j)) : isCurrent(j);
+  const isRunning = (j, p) => p.status ? p.status.toLowerCase() !== "completed" : isCurrent(j);
+  const tagClass = t => /COST/.test(t) ? "t-cost" : /SECURITY|WAFR|DEVSECOPS/.test(t) ? "t-sec" : /\bAI\b|AI AGENT/.test(t) ? "t-ai"
+    : /OBSERV|GRAFANA|PRODUCTION/.test(t) ? "t-obs" : /CI\/CD|SCM|DEPLOY|ARGO/.test(t) ? "t-ci" : "";
+  const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+
+  /* ================= HERO: stats ================= */
+  $("#stats").innerHTML = [
+    [CONTENT.jobs.length, "roles"], [PROJECTS.length, "projects"], [allSkills.length, "tools"], [CONTENT.groups.length, "skill groups"]
+  ].map(([n, l]) => `<div><dt>${esc(l)}</dt><dd>${n}</dd></div>`).join("");
+
+  /* ================= HERO: platform topology ================= */
+  // The tools I work with most, wired to a hub. Packets flow along the edges (skipped with reduced motion).
+  (function topology() {
+    const WANT = ["AWS", "EKS", "Terraform", "Argo CD", "Grafana OSS", "OpenTelemetry", "GitHub Actions", "Docker", "Lambda", "Python"];
+    const nodes = WANT.filter(n => allSkills.includes(n) && window.SkillIcon.src(n));
+    const C = 260, R = 190, N = nodes.length;
+    if (!N) return;
+    const pos = nodes.map((n, i) => { const a = -Math.PI / 2 + (i / N) * Math.PI * 2; return [C + R * Math.cos(a), C + R * Math.sin(a)]; });
+    const f = v => v.toFixed(1);
+    let svg = `<svg viewBox="0 0 520 540" role="img" aria-label="Tools I work with: ${esc(nodes.join(", "))}">
+      <defs><radialGradient id="hubGlow"><stop offset="0" class="hg0" /><stop offset="1" class="hg1" /></radialGradient></defs>
+      <circle cx="${C}" cy="${C}" r="${R}" class="t-orbit" /><circle cx="${C}" cy="${C}" r="${R * 0.55}" class="t-orbit t-orbit-in" />`;
+    pos.forEach(([x, y], i) => {
+      const [nx, ny] = pos[(i + 1) % N];
+      svg += `<path class="t-ring" d="M${f(x)} ${f(y)} L${f(nx)} ${f(ny)}" />`;
+      svg += `<path class="t-edge" id="e${i}" d="M${C} ${C} L${f(x)} ${f(y)}" />`;
+    });
+    if (!reduceMotion) pos.forEach((_, i) => {
+      const dur = (2.6 + (i % 4) * 0.55).toFixed(2), back = i % 3 === 0;
+      svg += `<circle r="3.2" class="t-packet${i % 2 ? " alt" : ""}"><animateMotion dur="${dur}s" begin="${(i * 0.37).toFixed(2)}s" repeatCount="indefinite"${back ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ""}><mpath href="#e${i}" /></animateMotion></circle>`;
+    });
+    svg += `<circle cx="${C}" cy="${C}" r="96" fill="url(#hubGlow)" /><g class="t-hub"><rect x="${C - 36}" y="${C - 36}" width="72" height="72" rx="18" /><text x="${C}" y="${C + 16}" text-anchor="middle">a</text></g>`;
+    nodes.forEach((n, i) => {
+      const [x, y] = pos[i];
+      svg += `<g class="t-node" style="--d:${(i * 0.4).toFixed(1)}s"><title>${esc(n)}</title><g class="t-float">
+        <circle cx="${f(x)}" cy="${f(y)}" r="27" /><image href="${window.SkillIcon.src(n)}" x="${f(x - 15)}" y="${f(y - 15)}" width="30" height="30" />
+        <text x="${f(x)}" y="${f(y + 45)}" text-anchor="middle">${esc(n)}</text></g></g>`;
+    });
+    $("#topo").innerHTML = svg + "</svg>";
+  })();
+
+  /* ================= WORK LOG: git graph ================= */
+  $("#work-sub").textContent = `${plural(CONTENT.jobs.length, "role")} · ${plural(PROJECTS.length, "project")}. Open a project to see what I did.`;
   const stateHTML = (j, p) => isRunning(j, p)
-    ? `<span class="status ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" /><path d="m4.8 8.2 2.1 2.1 4.3-4.4" fill="none" stroke="#fff" stroke-width="1.8" /></svg>Running</span>`
-    : `<span class="status stop"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="5.6" y="5.6" width="4.8" height="4.8" fill="currentColor" /></svg>Completed</span>`;
-  const badgeHTML = j => !j.badge ? "" : isCurrent(j) ? `<span class="pill live">current</span>` : `<span class="pill">${esc(j.badge)}</span>`;
-  const tagClass = t => /COST/.test(t) ? "t-cost" : /SECURITY|WAFR/.test(t) ? "t-sec" : /\bAI\b|AI AGENT/.test(t) ? "t-ai" : "";
+    ? `<span class="state run"><span class="pulse" aria-hidden="true"></span>Running</span>`
+    : `<span class="state done"><span class="sq" aria-hidden="true"></span>Completed</span>`;
+  const chip = s => { const ic = icon(s, { strict: true }); return `<li class="${ic ? "" : "no-ico"}">${ic}${esc(s)}</li>`; };
+  let first = true;
+  $("#timeline").innerHTML = CONTENT.jobs.map(j => `
+    <article class="job${isCurrent(j) ? " is-current" : ""}">
+      <header class="job-head reveal">
+        <span class="branch" aria-hidden="true">${esc(j.company.toLowerCase().replace(/\s+/g, "-"))}</span>
+        <h3>${esc(j.company)}</h3>
+        <p class="job-role">${esc(j.title)}${isCurrent(j) ? ` <span class="tag-now">current</span>` : j.badge ? ` <span class="tag-now">${esc(j.badge)}</span>` : ""}</p>
+        <p class="job-meta">${esc(j.when)} · ${esc(j.where)} · ${plural(j.projects.length, "project")}</p>
+      </header>
+      ${j.projects.map(p => {
+        const open = first; first = false;
+        return `
+      <details class="proj glow reveal"${open ? " open" : ""}>
+        <summary>
+          <span class="proj-top"><span class="proj-name">${esc(p.name)}</span>${stateHTML(j, p)}</span>
+          <span class="proj-meta"><span class="domain">${esc(p.domain)}</span><span class="proj-icons">${p.stack.filter(s => window.SkillIcon.has(s)).slice(0, 6).map(s => icon(s, { strict: true }).replace("<img ", `<img title="${esc(s)}" `)).join("")}</span><span class="proj-more">${plural(p.items.length, "activity", "activities")}<span class="chev" aria-hidden="true"></span></span></span>
+        </summary>
+        <div class="proj-body">
+          <ul class="acts">${p.items.map(it => `<li><span class="act-tag ${tagClass(it.tag)}">${esc(it.tag)}</span><p>${inline(it.text)}</p></li>`).join("")}</ul>
+          <p class="stack-label">Tech stack · ${p.stack.length}</p>
+          <ul class="chips">${p.stack.map(chip).join("")}</ul>
+        </div>
+      </details>`; }).join("")}
+    </article>`).join("");
 
-  /* ================= CONSOLE HOME ================= */
-  $("#health").innerHTML = CONTENT.jobs.map(j => `<li>
-      <span class="h-role">${esc(j.title)} <span class="count">at ${esc(j.company)}</span> ${badgeHTML(j)}</span>
-      <span class="h-meta">${esc(j.when)} · ${esc(j.where)} · ${j.projects.length} project${j.projects.length === 1 ? "" : "s"}</span>
-      <span class="h-state">${stateHTML(j)}</span></li>`).join("");
+  /* ================= SKILLS ================= */
+  $("#stack-sub").textContent = `${allSkills.length} tools across ${plural(CONTENT.groups.length, "group")}.`;
+  $("#skills").innerHTML = CONTENT.groups.map(g => `
+    <article class="sk glow reveal${g.items.length > 12 ? " sk-wide" : ""}" style="--c:${esc(g.c)}">
+      <header><span class="sk-dot" aria-hidden="true"></span><h3>${esc(g.name)}</h3><span class="sk-n">${g.items.length}</span></header>
+      <ul>${g.items.map(s => `<li>${icon(s)}<span>${esc(s)}</span></li>`).join("")}</ul>
+    </article>`).join("");
 
-  const allSkills = CONTENT.groups.flatMap(g => g.items);
-
-  /* ================= WORK LOG: projects table + split panel ================= */
-  const rows = $("#proj-rows"), split = $("#split");
-  $("#proj-count").textContent = `(${PROJECTS.length})`;
-  const stackCell = p => {
-    const ic = p.stack.filter(s => window.SkillIcon.has(s));
-    return ic.slice(0, 5).map(s => icon(s, { strict: true }).replace("<img ", `<img title="${esc(s)}" `)).join("") + (p.stack.length > 5 ? `<span class="more">+${p.stack.length - Math.min(5, ic.length)}</span>` : "");
-  };
-  rows.innerHTML = CONTENT.jobs.map((j, ji) => `
-    <tr class="grp" data-job="${ji}"><td colspan="5">
-      <span class="grp-company">${esc(j.company)}</span><span class="grp-role">${esc(j.title)}${badgeHTML(j)}</span>
-      <span class="grp-meta">${esc(j.when)} · ${esc(j.where)}</span></td></tr>` +
-    PROJECTS.filter(x => x.ji === ji).map(({ j, p, n }) => `
-    <tr data-n="${n}" data-job="${ji}" tabindex="0" aria-selected="false">
-      <td class="c-sel"><span class="radio" aria-hidden="true"></span></td>
-      <td class="c-name"><span class="p-name">${esc(p.name)}</span></td>
-      <td data-label="Domain">${esc(p.domain)}</td>
-      <td class="c-stack" data-label="Tech stack">${stackCell(p)}</td>
-      <td data-label="State">${stateHTML(j, p)}</td>
-    </tr>`).join("")).join("");
-
-  let selected = 0, tab = "activity";
-  function renderSplit() {
-    const it = PROJECTS.find(x => x.n === selected);
-    if (!it) { split.hidden = true; return; }
-    const { j, p, n } = it;
-    split.hidden = false;
-    split.innerHTML = `
-      <div class="split-head"><h2>${esc(p.name)}</h2><span class="count">${esc(j.company)}</span>${stateHTML(j, p)}</div>
-      <p class="split-sub">${esc(j.title)} at ${esc(j.company)}</p>
-      <dl class="kv">
-        <div><dt>Role</dt><dd>${esc(j.title)}</dd></div>
-        <div><dt>Company</dt><dd>${esc(j.company)}</dd></div>
-        <div><dt>Where</dt><dd>${esc(j.where)}</dd></div>
-        <div><dt>Domain</dt><dd>${esc(p.domain)}</dd></div>
-        <div><dt>Period</dt><dd>${esc(j.when)}</dd></div>
-        <div><dt>Tech stack</dt><dd>${p.stack.length} items</dd></div>
-      </dl>
-      <div class="tabs" role="tablist" aria-label="Project details" style="margin-top:18px">
-        <button type="button" role="tab" data-tab="activity" aria-selected="${tab === "activity"}">Activity (${p.items.length})</button>
-        <button type="button" role="tab" data-tab="stack" aria-selected="${tab === "stack"}">Tech stack (${p.stack.length})</button>
-      </div>
-      <div role="tabpanel">${tab === "activity"
-        ? `<ul class="events">${p.items.map(it => `<li><span class="ev-tag ${tagClass(it.tag)}">${esc(it.tag)}</span><span>${inline(it.text)}</span></li>`).join("")}</ul>`
-        : `<ul class="chips">${p.stack.map(s => { const ic = icon(s, { strict: true }); return `<li class="${ic ? "" : "no-ico"}">${ic}${esc(s)}</li>`; }).join("")}</ul>`}
-      </div>`;
-  }
-  function select(n, { scroll = false } = {}) {
-    selected = n;
-    $$("tr[data-n]", rows).forEach(tr => { const on = +tr.dataset.n === n; tr.classList.toggle("is-sel", on); tr.setAttribute("aria-selected", on); });
-    renderSplit();
-    if (scroll) split.scrollIntoView(scrollOpts);
-  }
-  rows.addEventListener("click", e => { const tr = e.target.closest("tr[data-n]"); if (tr) { select(+tr.dataset.n, { scroll: matchMedia("(max-width: 720px)").matches }); } });
-  rows.addEventListener("keydown", e => {
-    const tr = e.target.closest("tr[data-n]"); if (!tr) return;
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(+tr.dataset.n); }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const vis = $$("tr[data-n]", rows).filter(r => !r.hidden), i = vis.indexOf(tr), next = vis[i + (e.key === "ArrowDown" ? 1 : -1)];
-      if (next) { next.focus(); select(+next.dataset.n); }
-    }
+  /* ================= LIGHT / DARK ================= */
+  const root = document.documentElement, darkQ = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkQ.matches;
+  const syncTheme = () => { const d = isDark(); $("#theme").setAttribute("aria-pressed", String(d)); $('meta[name="theme-color"]').content = d ? "#0a0d12" : "#f5f4ef"; };
+  $("#theme").addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("visual-mode", next); } catch (e) {}
+    syncTheme();
   });
-  split.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; renderSplit(); } });
-  $("#proj-filter").addEventListener("input", e => {
-    const q = e.target.value.trim().toLowerCase();
-    let shown = 0;
-    $$("tr[data-n]", rows).forEach(tr => {
-      const { j, p } = PROJECTS.find(x => x.n === +tr.dataset.n);
-      const hay = [p.name, j.company, j.title, p.domain, j.when, ...p.stack, ...p.items.map(i => i.tag + " " + i.text)].join(" ").toLowerCase();
-      tr.hidden = !!q && !q.split(/\s+/).every(w => hay.includes(w));
-      if (!tr.hidden) shown++;
-    });
-    $$("tr.grp", rows).forEach(g => { g.hidden = !$$(`tr[data-n][data-job="${g.dataset.job}"]`, rows).some(r => !r.hidden); });
-    $("#proj-empty").hidden = shown > 0;
-  });
-  if (PROJECTS.length) select(1);
+  darkQ.addEventListener("change", syncTheme); syncTheme();
 
-  /* ================= SKILLS: service menu ================= */
-  const groupIcon = name => /observ/i.test(name) ? "assets/icons/aws/cloudwatch.svg"
-    : /ai/i.test(name) ? "assets/icons/aws/cat-ai.svg"
-    : /infra|iac/i.test(name) ? "assets/icons/aws/cat-mgmt.svg"
-    : /cloud|platform|compute/i.test(name) ? "assets/icons/aws/cat-compute.svg"
-    : /security|govern/i.test(name) ? "assets/icons/aws/cat-security.svg"
-    : "assets/icons/aws/cat-dev.svg";
-  $("#skill-count").textContent = `(${allSkills.length})`;
-  const groupBox = g => `
-    <article class="box" data-group>
-      <header class="sg-head"><img class="ico" src="${groupIcon(g.name)}" alt="" /><h2>${esc(g.name)} <span class="count">(${g.items.length})</span></h2></header>
-      <ul class="services">${g.items.map(s => `<li data-skill="${esc(s)}">${icon(s)}<span>${esc(s)}</span></li>`).join("")}</ul>
-    </article>`;
-  const wide = CONTENT.groups.filter(g => g.items.length > 12), rest = CONTENT.groups.filter(g => g.items.length <= 12);
-  $("#skill-groups").innerHTML = (wide.length ? `<div class="sg-wide-wrap">${wide.map(groupBox).join("")}</div>` : "") +
-    `<div class="sg-cols">${rest.map(groupBox).join("")}</div>`;
-  $("#skill-filter").addEventListener("input", e => {
-    const q = e.target.value.trim().toLowerCase();
-    let shown = 0;
-    $$("[data-group]").forEach(box => {
-      let n = 0;
-      $$("li", box).forEach(li => { li.hidden = !!q && !li.dataset.skill.toLowerCase().includes(q); if (!li.hidden) n++; });
-      box.hidden = n === 0; shown += n;
-    });
-    $("#skill-empty").hidden = shown > 0;
-  });
-  function highlightSkill(name) {
-    const li = $$("#skill-groups li").find(x => x.dataset.skill.toLowerCase() === name.toLowerCase())
-      || $$("#skill-groups li").find(x => x.dataset.skill.toLowerCase().includes(name.toLowerCase().split(" ")[0]));
-    if (!li) { $("#stack").scrollIntoView(scrollOpts); return; }
-    $("#skill-filter").value = ""; $("#skill-filter").dispatchEvent(new Event("input"));
-    li.scrollIntoView({ behavior: scrollOpts.behavior, block: "center" });
-    $$("#skill-groups li.is-hit").forEach(x => x.classList.remove("is-hit"));
-    li.classList.add("is-hit");
-    setTimeout(() => li.classList.remove("is-hit"), 2600);
-  }
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a[data-skill]");
-    if (a) { e.preventDefault(); highlightSkill(a.dataset.skill); routedAt = 0; setPath("stack", { push: true, force: true }); routedAt = Date.now(); }
-  });
-
-  /* ================= TOP NAV: dropdowns ================= */
-  const closeAll = except => $$(".dd").forEach(dd => {
-    if (dd === except) return;
-    const b = $("button", dd), m = $(".dd-menu", dd);
-    if (b) b.setAttribute("aria-expanded", "false"); if (m) m.hidden = true;
-  });
-  $$(".dd > button").forEach(b => b.addEventListener("click", e => {
-    e.stopPropagation();
-    const dd = b.parentElement, m = $(".dd-menu", dd), open = m.hidden;
-    closeAll(dd);
-    m.hidden = !open; b.setAttribute("aria-expanded", String(open));
-  }));
-  document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAll(); });
-  $$(".dd-menu a").forEach(a => a.addEventListener("click", () => closeAll()));
-
-  /* visual mode */
-  const setMode = m => {
-    if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; else delete document.documentElement.dataset.theme;
-    try { m === "auto" ? localStorage.removeItem("visual-mode") : localStorage.setItem("visual-mode", m); } catch (e) {}
-    $$(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
-  };
-  setMode(document.documentElement.dataset.theme || "auto");
-  $$(".seg [data-mode]").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.mode); }));
-
-  /* flashbar */
-  $$(".flash-x").forEach(x => x.addEventListener("click", () => {
-    x.closest(".flash").remove();
-    if (!$(".flash")) $("#flashbar").remove();
-  }));
-
-  /* ================= SIDE NAV: mobile drawer + scrollspy ================= */
-  const side = $("#sidenav"), scrim = $("#scrim"), opener = $("#nav-open");
-  // Wide screens: a slim icon rail that expands on hover or keyboard focus (pure CSS).
-  // Narrow screens: the menu button opens the side bar as a drawer over the page.
-  const navWide = matchMedia("(min-width: 901px)");
-  const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; opener.setAttribute("aria-expanded", String(open)); };
-  opener.addEventListener("click", () => setNav(true));
-  $("#nav-close").addEventListener("click", () => setNav(false));
-  scrim.addEventListener("click", () => setNav(false));
-  side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
-  navWide.addEventListener("change", () => setNav(false));
-
-  const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", contact: "Contact" };
+  /* ================= MOTION: reveal on scroll, cursor glow on cards ================= */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    $$(".reveal").forEach(el => io.observe(el));
+  } else $$(".reveal").forEach(el => el.classList.add("in"));
+  document.addEventListener("pointermove", e => {
+    const g = e.target.closest && e.target.closest(".glow"); if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", `${e.clientX - r.left}px`); g.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }, { passive: true });
 
   /* ================= CLEAN URLS: /skills instead of /#stack ================= */
   // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
   // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
-  const PATHS = { home: "/", work: "/work-log", stack: "/skills", contact: "/contact" };
-  const ALIAS = { "": "home", home: "home", profile: "home", about: "home", "work-log": "work", work: "work", worklog: "work",
-    skills: "stack", stack: "stack", cloudshell: "home", terminal: "home", shell: "home", contact: "contact" };
+  const PATHS = { home: "/", work: "/work-log", stack: "/skills", notes: "/notes", contact: "/contact" };
+  const ALIAS = { "": "home", home: "home", profile: "home", about: "home", cloudshell: "home", terminal: "home", shell: "home",
+    "work-log": "work", work: "work", worklog: "work", skills: "stack", stack: "stack",
+    notes: "notes", "field-notes": "notes", "cheat-sheets": "notes", cheatsheets: "notes", contact: "contact" };
   const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
-  let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL alone
+  let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL and the dock alone
+  const mark = id => $$(".dock-item[data-sec]").forEach(a => { const on = a.dataset.sec === id; a.classList.toggle("is-active", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
   function setPath(id, { push = false, force = false } = {}) {
     const p = PATHS[id];
     if (!p || (!force && Date.now() - routedAt < 1200)) return;
@@ -221,14 +149,14 @@
     const el = $("#" + id); if (!el) return;
     el.scrollIntoView(smooth ? scrollOpts : { behavior: "auto", block: "start" });
     setPath(id, { push, force: true });
+    mark(id);
     routedAt = Date.now();
   }
   // Every in-page link gets its real path (so hovering and copying a link shows it), and clicks scroll without a "#".
-  const linkify = root => $$('a[href^="#"]', root).forEach(a => {
+  $$('a[href^="#"]').forEach(a => {
     const id = a.getAttribute("href").slice(1);
     if (PATHS[id]) { a.setAttribute("href", PATHS[id]); a.dataset.go = id; }
   });
-  linkify(document);
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-go]");
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -237,30 +165,24 @@
   // Skip link: move focus without touching the URL.
   $(".skip").addEventListener("click", e => { e.preventDefault(); const m = $("#main"); m.tabIndex = -1; m.focus(); });
   addEventListener("popstate", () => goTo(idFor(location.pathname) || "home", { push: false }));
+
+  // Scroll-spy: the dock marks the section in view and the address bar follows it.
+  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
   const spy = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
-    // At the very bottom the last section wins, even if an earlier one still crosses the trigger line.
-    const id = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? "contact" : en.target.id;
-    $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === id));
+    const id = atBottom() ? "contact" : en.target.id;
+    if (Date.now() - routedAt > 1200) mark(id);
     setPath(id);
-  }), { rootMargin: "-35% 0px -60% 0px" });
-  $$("main .page").forEach(s => spy.observe(s));
-  // The last section can't reach the trigger line, so mark it once the page is scrolled to the bottom.
-  addEventListener("scroll", () => {
-    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
-    $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === "contact"));
-    setPath("contact");
-  }, { passive: true });
-
-  /* Escape closes menus */
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); setNav(false); } });
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  $$("main > section").forEach(s => spy.observe(s));
+  addEventListener("scroll", () => { if (atBottom()) { if (Date.now() - routedAt > 1200) mark("contact"); setPath("contact"); } }, { passive: true });
+  mark("home");
 
   /* initial route */
   {
     const q = new URLSearchParams(location.search).get("p");
     const want = q !== null ? idFor(q) : location.hash ? idFor(location.hash) : idFor(location.pathname);
-    const known = want !== undefined;
-    if (known && want !== "home") requestAnimationFrame(() => goTo(want, { push: false, smooth: false }));
+    if (want !== undefined && want !== "home") requestAnimationFrame(() => goTo(want, { push: false, smooth: false }));
     else history.replaceState(null, "", "/");
   }
 })();

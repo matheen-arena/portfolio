@@ -4,7 +4,7 @@ The **Work log** and **Skills** sections are generated from Markdown files. Edit
 
 | File | Controls | Also feeds |
 | --- | --- | --- |
-| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget. | — |
+| `content/worklog.md` | The **Work log** timeline: each company is a branch, each project a card that opens to show its activities and tech stack. Also the role / project counts on the home page. | — |
 | `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | — |
 
 Order matters: things appear on the site in the same order as in the file (top to bottom).
@@ -33,15 +33,15 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 | Line in the file | Where it shows on the site |
 | --- | --- |
-| `## Cloud and Platform Engineer \| zeb` | The company row in the Projects table (company, role, dates, location). The `\|` separates title from company. |
-| `- when: May 2026 – Present` | The company's dates, shown once in its row of the Projects table |
+| `## Cloud and Platform Engineer \| zeb` | The company heading in the timeline (company, role, dates, location). The `\|` separates title from company. |
+| `- when: May 2026 – Present` | The company's dates, shown under its heading in the timeline |
 | `- where: Chennai, India` | "Where" in the project details. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
-| `### DevOps & Platform Engineering` | One row in the Projects table. Projects are numbered in file order (#1, #2, …). |
+| `### DevOps & Platform Engineering` | One project card in the timeline, in file order. The first project opens by default. |
 | `- domain: Retail` | The Domain column |
 | `- status: completed` | Optional. Shows the project as **Completed** even while its role is current. Leave it out and a project follows its role (Running for the current role). |
-| `- stack: AWS, Amazon EKS, Terraform` | The **Tech stack** tab in the project details, as chips with icons where one exists. Separate with commas (or `·`). |
-| `- [OBSERVABILITY] Designed and …` | One entry in the **Activity** tab of the project details. The word in `[ ]` is the small tag on the left. |
+| `- stack: AWS, Amazon EKS, Terraform` | The **Tech stack** list inside the project card (and up to six icons on the closed card), as chips with icons where one exists. Separate with commas (or `·`). |
+| `- [OBSERVABILITY] Designed and …` | One activity inside the project card. The word in `[ ]` is the small tag on the left. |
 | `**Grafana Alloy**` inside a bullet | Bold text |
 
 ### Rules
@@ -78,7 +78,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 ```markdown
 ## <Cluster name>
-color: <colour>                ← optional, kept for compatibility (not used by the current theme)
+color: <colour>                ← optional: the colour of the group's dot and hover border
 - <Skill>
 - <Skill>
 ```
@@ -88,7 +88,7 @@ color: <colour>                ← optional, kept for compatibility (not used by
 | Line in the file | Where it shows on the site |
 | --- | --- |
 | `## Observability` | One group box in the Skills section, with a matching category icon |
-| `color: green` | Not used by the current theme; safe to keep or remove |
+| `color: green` | The group's accent colour (dot and hover border). Optional. |
 | `- Grafana Loki` | One skill tile (icon + name) in that group |
 
 ### Rules
