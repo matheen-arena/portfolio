@@ -153,7 +153,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .box-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .box-head h2 { font-size: 18px; line-height: 22px; font-weight: 700; }
 .hint { color: var(--muted); font-size: 12px; }
-.lead { font-size: 16px; line-height: 26px; }
 
 /* buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -185,10 +184,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
 .hero-role { font-size: 16px; color: var(--muted); margin-top: 6px; font-weight: 600; }
 .hero-sum { margin-top: 12px; max-width: 60ch; }
 .w-welcome { background: linear-gradient(135deg, var(--box) 55%, color-mix(in srgb, var(--accent) 12%, var(--box))); }
-.recent { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
-.recent a { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-radius: 6px; color: var(--link); font-weight: 600; }
-.recent a:hover { background: var(--hover); }
-.recent .ico { width: 24px; height: 24px; }
 .health { list-style: none; margin: 0; padding: 0; }
 .health li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--line-2); }
 .health li:first-child { border-top: 0; }
@@ -345,7 +340,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
   .flash p { flex-basis: calc(100% - 60px); }
   .flash-act { margin-left: 30px; }
   .flash-sub { display: block; margin: 2px 0 0; }
-  .recent { grid-template-columns: minmax(0, 1fr); }
   .kv, .kv-contact { grid-template-columns: minmax(0, 1fr); }
   .events li { grid-template-columns: 1fr; gap: 6px; }
   .services { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -394,9 +388,6 @@ main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; ma
   .grp-role { margin-left: 0; display: block; }
   .tbl { min-width: 0; }
 }
-
-/* home: welcome + recently visited side by side, experience health full width */
-.w-health { grid-column: 1 / -1; }
 
 /* consistent gap before every section title */
 .widgets, .shell { margin-bottom: 20px; }
