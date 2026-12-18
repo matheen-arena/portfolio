@@ -276,11 +276,12 @@
     { group: "Cheat sheets", label: "Docker cheat sheet", sub: "docker.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/docker.svg" alt="" />`, hay: "Docker cheat sheet cheatsheet commands Docker, Compose and Dockerfile commands", go: () => window.open("https://docker.matheenaiops.com", "_blank", "noopener") },
     { group: "Cheat sheets", label: "Argo CD cheat sheet", sub: "argocd.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/argocd.svg" alt="" />`, hay: "Argo CD cheat sheet cheatsheet commands argocd CLI and kubectl for GitOps", go: () => window.open("https://argocd.matheenaiops.com", "_blank", "noopener") },
     { group: "Cheat sheets", label: "Terraform cheat sheet", sub: "terraform.matheenaiops.com", html: `<img class="ico" src="assets/icons/brand/terraform.svg" alt="" />`, hay: "Terraform cheat sheet cheatsheet commands iac hcl state plan apply", go: () => window.open("https://terraform.matheenaiops.com", "_blank", "noopener") },
+    { group: "Daily news", label: "Cloud updates", sub: "updates.matheenaiops.com", html: `<img class="ico" src="assets/icons/updates.svg" alt="" />`, hay: "updates news releases blog daily aws kubernetes argo grafana terraform", go: () => window.open("https://updates.matheenaiops.com", "_blank", "noopener") },
     { group: "Contact", label: "Email", sub: "matheenroy@gmail.com", html: "", hay: "email mail contact", go: () => { location.href = "mailto:matheenroy@gmail.com"; } },
     { group: "Contact", label: "LinkedIn", sub: "in/abumatheen", html: "", hay: "linkedin contact", go: () => window.open("https://linkedin.com/in/abumatheen", "_blank", "noopener") },
     { group: "Contact", label: "GitHub", sub: "matheen-aiops", html: "", hay: "github contact code", go: () => window.open("https://github.com/matheen-aiops", "_blank", "noopener") }
   ];
-  const GROUPS = ["Sections", "Projects", "Skills", "Cheat sheets", "Contact"];
+  const GROUPS = ["Sections", "Projects", "Skills", "Cheat sheets", "Daily news", "Contact"];
   let hits = [], active = 0;
   function closeSearch() { pop.hidden = true; search.setAttribute("aria-expanded", "false"); }
   function renderSearch() {

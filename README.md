@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript with no build step and no frameworks, styled afte
 - **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
 - **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
 - **Cheat sheets**: links in the side navigation (and in search) to eks.matheenaiops.com, docker.matheenaiops.com, argocd.matheenaiops.com and terraform.matheenaiops.com.
+- **Daily news**: a side-navigation link (and search result) to updates.matheenaiops.com, the daily AWS / Kubernetes / Argo CD / Grafana / Terraform news page.
 - **CloudShell**: a working shell. Try `help`, `kubectl get pods`, `terraform plan` or `sudo hire-me`.
 
 Respects `prefers-reduced-motion` and `prefers-color-scheme`, and works on phones (the side navigation becomes a drawer and the table becomes cards).
