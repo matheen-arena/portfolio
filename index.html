@@ -17,7 +17,7 @@
     // Visual mode (light / dark / browser default) is applied before paint to avoid a flash.
     try { const m = localStorage.getItem("visual-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=7628678" />
+  <link rel="stylesheet" href="styles.css?v=7628921" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,12 @@
     <button type="button" class="tn-btn tn-menu" id="nav-open" aria-label="Open navigation" title="Open navigation" aria-controls="sidenav" aria-expanded="false">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
     </button>
+    <div class="tn-status" aria-label="Status">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="tn-open">Open to opportunities</span>
+      <span class="tn-sep hide-sm" aria-hidden="true"></span>
+      <span class="tn-clock hide-sm">Chennai · <time id="clock">IST</time></span>
+    </div>
     <div class="tn-right">
       <div class="dd">
         <button type="button" class="tn-btn tn-icon" aria-haspopup="true" aria-expanded="false" aria-label="Notifications (1)" title="Notifications" data-sfx>
@@ -77,7 +83,7 @@
     <!-- ============ SIDE NAVIGATION ============ -->
     <nav class="sidenav" id="sidenav" aria-label="Portfolio">
       <div class="sn-head">
-        <a href="#home" class="sn-title"><span class="sn-label">Portfolio Console</span></a>
+        <a href="#home" class="sn-title" aria-label="Abdul Matheen, Console Home"><span class="sn-mono" aria-hidden="true">a</span><span class="sn-label">Abdul Matheen</span></a>
         <button type="button" class="sn-close" id="nav-close" aria-label="Close navigation" title="Close navigation">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
         </button>
@@ -206,8 +212,8 @@
     </main>
   </div>
 
-  <script src="js/icons.js?v=7628678"></script>
-  <script src="js/content.js?v=7628678"></script>
-  <script src="js/main.js?v=7628678"></script>
+  <script src="js/icons.js?v=7628921"></script>
+  <script src="js/content.js?v=7628921"></script>
+  <script src="js/main.js?v=7628921"></script>
 </body>
 </html>

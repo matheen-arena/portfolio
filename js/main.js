@@ -13,6 +13,15 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  // Header: live Chennai time, and a frosted edge once the page is scrolled.
+  const clock = $("#clock");
+  const fmt = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+  const tick = () => { const d = new Date(); clock.textContent = fmt.format(d).toUpperCase() + " IST"; clock.dateTime = d.toISOString(); };
+  tick(); setInterval(tick, 15000);
+  const topnav = $(".topnav");
+  const edge = () => topnav.classList.toggle("is-scrolled", scrollY > 4);
+  addEventListener("scroll", edge, { passive: true }); edge();
+
   // Opened straight from disk (file://), browsers block reading the content files. Say so instead of leaving gaps.
   if (!CONTENT.jobs.length || !CONTENT.groups.length) {
     const note = location.protocol === "file:"
