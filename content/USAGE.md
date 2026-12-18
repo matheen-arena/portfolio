@@ -4,8 +4,8 @@ The **Work log** and **Skills** sections are generated from Markdown files. Edit
 
 | File | Controls | Also feeds |
 | --- | --- | --- |
-| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget and the role links in the side navigation. | CloudShell command `experience`, search |
-| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | CloudShell command `skills`, search |
+| `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget. | search |
+| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | search |
 
 Order matters: things appear on the site in the same order as in the file (top to bottom).
 
@@ -35,7 +35,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | --- | --- |
 | `## Cloud and Platform Engineer \| zeb` | The company row in the Projects table (company, role, dates, location). The `\|` separates title from company. |
 | `- when: May 2026 – Present` | The company's dates, shown once in its row of the Projects table |
-| `- where: Chennai, India` | "Where" in the project details. The terminal uses the part before the comma. |
+| `- where: Chennai, India` | "Where" in the project details. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
 | `### DevOps & Platform Engineering` | One row in the Projects table. Projects are numbered in file order (#1, #2, …). |
 | `- domain: Retail` | The Domain column |
