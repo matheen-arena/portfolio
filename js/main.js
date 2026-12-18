@@ -378,8 +378,8 @@ github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopen
       "kubectl get pods": () => `<pre><span class="t-dim">NAMESPACE: career</span>
 <span class="t-dim">NAME                                     STATUS      LOCATION    AGE</span>
 <span class="t-ok">zeb-cloud-platform-engineer              Running     Chennai     May 2026 – Present</span>
-avasoft-cloud-devops-engineer            Completed   Chennai     May 2025 – April 2026
-stellar-innovations-python-dev-intern    Completed   Bangalore   August 2024 – November 2024</pre>`,
+avasoft-cloud-devops-engineer            Completed   Chennai     May 2025 – Apr 2026
+stellar-innovations-python-dev-intern    Completed   Bangalore   Aug 2024 – Nov 2024</pre>`,
       "terraform plan": () => `<pre>Terraform will perform the following actions:
 
   <span class="t-ok">+ resource "team_member" "abdul_matheen"</span> {

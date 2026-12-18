@@ -46,7 +46,7 @@
 - [DEPLOY] Built the platform with a **production-first cloud architecture**, covering application hosting, database integration, deployment automation, cloud governance, and software delivery practices from development through production.
 
 ## Cloud and DevOps Engineer | Avasoft
-- when: May 2025 – April 2026
+- when: May 2025 – Apr 2026
 - where: Chennai, India
 
 ### DevOps & Platform Engineering
@@ -81,7 +81,7 @@
 - [COST] Reduced CI/CD runner infrastructure costs by **80%** by migrating from GitLab EC2 runners to self-hosted GitHub Actions Runner Controller (ARC) on Amazon EKS, while maintaining runner reliability, scalability, and production operations.
 
 ## Python Developer – Intern | Stellar Innovations
-- when: August 2024 – November 2024
+- when: Aug 2024 – Nov 2024
 - where: Bangalore, India
 
 ### AWS Implementation
