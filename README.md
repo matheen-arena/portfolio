@@ -2,22 +2,22 @@
 
 Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 
-Plain HTML, CSS and JavaScript with no build step and no frameworks, styled after a cloud management console:
+Plain HTML, CSS and JavaScript with no build step and no frameworks. "Platform blueprint" theme: a blueprint grid, Space Grotesk / Inter / JetBrains Mono, light and dark.
 
-- **Top navigation**: notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability. On wide screens the side bar is a slim icon rail that expands on hover; on phones the menu button opens it.
-- **Console Home**: flash banners with the two headline questions, a welcome widget and *Experience health* (every role with its state).
-- **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
-- **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
-- **Cheat sheets**: links in the side navigation to eks.matheenaiops.com, docker.matheenaiops.com, argocd.matheenaiops.com and terraform.matheenaiops.com.
-- **Daily news**: a side-navigation link to updates.matheenaiops.com, the daily AWS / Kubernetes / Argo CD / Grafana / Terraform news page.
+- **Dock**: a floating glass dock at the bottom (Home, Work log, Skills, Field notes, Contact, light/dark). It marks the section you're in.
+- **Home**: name, role, summary, location and availability (Available, Onsite, Remote, Hybrid, Relocation), the "secure cloud solutions" call-out, a live **platform topology** (the main tools wired to a hub, with packets flowing along the edges) and counts of roles, projects, tools and skill groups.
+- **Work log**: a `git log --graph` style timeline. Each company is a branch with its role, dates and location; each project is a commit card with domain, status (Running / Completed), tech icons, and an expandable list of activities and the full tech stack.
+- **Skills**: one card per group from `content/stack.md`, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use brand marks (`assets/icons/`).
+- **Field notes**: cards linking to the cheat sheets (eks, docker, argocd and terraform .matheenaiops.com) and the daily news page (updates.matheenaiops.com).
+- **Contact**: email, phone, LinkedIn and GitHub.
 
-Respects `prefers-reduced-motion` and `prefers-color-scheme`, and works on phones (the side navigation becomes a drawer and the table becomes cards).
+Respects `prefers-reduced-motion` (no animations) and `prefers-color-scheme`, and works on phones.
 
-The previous cockpit / red-alert theme is preserved on the `backup/cockpit-theme` branch.
+The earlier cockpit theme is preserved on the `backup/cockpit-theme` branch; the cloud-console theme is in the git history before this redesign.
 
 AWS service icons are the AWS Architecture Icons; other logos come from Iconify, Devicon, LobeHub, thesvg, Simple Icons, Google Cloud's icon set and Grafana's own repositories. All marks belong to their owners.
 
-Sections have clean URLs with no `#`: `/work-log`, `/skills` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
+Sections have clean URLs with no `#`: `/work-log`, `/skills`, `/notes` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
 
 ## Run locally
 
@@ -33,7 +33,7 @@ Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Eith
 ## Editing content
 
 - **Work log** and **Skills** content lives in `content/worklog.md` and `content/stack.md`. See [`content/USAGE.md`](content/USAGE.md) for the format.
-- Other text (home widgets, contact) is in `index.html`.
+- Other text (home, field notes, contact) is in `index.html`. The tools in the home topology are listed in `js/main.js` (search for `WANT`).
 - Skill icons are mapped in `js/icons.js`.
 - Colours and fonts are CSS variables at the top of `styles.css` (light and dark).
 
