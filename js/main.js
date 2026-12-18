@@ -59,7 +59,7 @@
     PROJECTS.filter(x => x.ji === ji).map(({ j, p, n }) => `
     <tr data-n="${n}" data-job="${ji}" tabindex="0" aria-selected="false">
       <td class="c-sel"><span class="radio" aria-hidden="true"></span></td>
-      <td class="c-name"><span class="p-name">${esc(p.name)}</span> <span class="count">#${n}</span></td>
+      <td class="c-name"><span class="p-name">${esc(p.name)}</span></td>
       <td data-label="Domain">${esc(p.domain)}</td>
       <td class="c-stack" data-label="Tech stack">${stackCell(p)}</td>
       <td data-label="State">${stateHTML(j, p)}</td>
@@ -73,7 +73,7 @@
     const { j, p, n } = it;
     split.hidden = false;
     split.innerHTML = `
-      <div class="split-head"><h2>${esc(p.name)}</h2><span class="count">Project ${n} · ${esc(j.company)}</span>${stateHTML(j, p)}</div>
+      <div class="split-head"><h2>${esc(p.name)}</h2><span class="count">${esc(j.company)}</span>${stateHTML(j, p)}</div>
       <p class="split-sub">${esc(j.title)} at ${esc(j.company)}</p>
       <dl class="kv">
         <div><dt>Role</dt><dd>${esc(j.title)}</dd></div>
@@ -265,7 +265,7 @@
   const search = $("#search"), pop = $("#search-pop");
   const INDEX = [
     ...Object.entries(NAMES).map(([id, label]) => ({ group: "Sections", label, sub: "", html: "", hay: label, go: () => $("#" + id).scrollIntoView(scrollOpts) })),
-    ...PROJECTS.map(({ j, p, n }) => ({ group: "Projects", label: p.name, sub: `#${n} · ${j.company} · ${p.domain}`, html: "",
+    ...PROJECTS.map(({ j, p, n }) => ({ group: "Projects", label: p.name, sub: `${j.company} · ${p.domain}`, html: "",
       hay: [p.name, j.company, j.title, p.domain, ...p.stack, ...p.items.map(i => i.tag + " " + i.text.replace(/\*\*/g, ""))].join(" "),
       go: () => { select(n); split.scrollIntoView(scrollOpts); } })),
     ...CONTENT.groups.flatMap(g => g.items.map(s => ({ group: "Skills", label: s, sub: g.name, html: icon(s), hay: s + " " + g.name, go: () => highlightSkill(s) }))),
