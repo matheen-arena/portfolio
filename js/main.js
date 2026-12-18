@@ -34,9 +34,6 @@
   const tagClass = t => /COST/.test(t) ? "t-cost" : /SECURITY|WAFR/.test(t) ? "t-sec" : /\bAI\b|AI AGENT/.test(t) ? "t-ai" : "";
 
   /* ================= CONSOLE HOME ================= */
-  // Recently visited: the headline tools (the old marquee), each with its icon.
-  const RECENT = ["AWS", "EKS", "Terraform", "Argo CD", "Grafana OSS", "Grafana Loki", "Grafana Mimir", "Grafana Tempo", "Grafana Alloy", "GitHub Actions", "Aurora", "Kiro AI"];
-  $("#recent").innerHTML = RECENT.map(n => `<li><a href="#stack" data-skill="${esc(n)}">${icon(n)}<span>${esc(n)}</span></a></li>`).join("");
   $("#health").innerHTML = CONTENT.jobs.map(j => `<li>
       <span class="h-role">${esc(j.title)} <span class="count">at ${esc(j.company)}</span> ${badgeHTML(j)}</span>
       <span class="h-meta">${esc(j.when)} · ${esc(j.where)} · ${j.projects.length} project${j.projects.length === 1 ? "" : "s"}</span>
