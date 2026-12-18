@@ -348,7 +348,7 @@
   <span class="t-ok">clear</span>         clear screen
 <span class="t-dim">also try: kubectl get pods, terraform plan, sudo hire-me
 tip: ↑/↓ for history, tab to autocomplete</span></pre>`,
-      whoami: () => `Abdul Matheen: AI-first Cloud and Platform Engineer, Chennai, India.
+      whoami: () => `Abdul Matheen: Cloud and Platform Engineer, Chennai, India.
 Expertise in Cloud, DevOps, Observability and AI automation. Focused on building reliable cloud platforms,
 modern developer workflows, and integrating AI into modern engineering practices.`,
       about: () => CMDS.whoami(),
