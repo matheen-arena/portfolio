@@ -124,15 +124,16 @@ button { font: inherit; color: inherit; }
 .sn-sub a { font-size: 13px; padding: 3px 12px 3px 0; }
 .sidenav hr { border: 0; border-top: 1px solid var(--line-2); margin: 14px 24px; }
 .ext { font-size: 11px; }
-/* wide screens: side bar hidden on demand */
+/* wide screens: the side bar slides over the page while scrolling (see main.js) */
 @media (min-width: 901px) {
-  .sidenav { transition: transform .25s ease; }
-  body.nav-hidden .sidenav { transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
-  body.nav-hidden main { margin-left: 0; }
+  .sidenav { transform: translateX(-105%); visibility: hidden; box-shadow: 4px 0 20px rgba(0, 7, 22, .18);
+    transition: transform .25s ease, visibility 0s .25s; }
+  body.nav-show .sidenav { transform: none; visibility: visible; transition: transform .25s ease; }
+  .layout main { margin: 0 auto; max-width: 1360px; }
 }
 .scrim { position: fixed; inset: 0; z-index: 89; background: rgba(0, 7, 22, .45); }
 
-main { margin-left: var(--side-w); transition: margin-left .25s ease; padding: 16px clamp(16px, 3vw, 40px) 24px; max-width: calc(var(--side-w) + 1280px); min-width: 0; }
+main { margin-left: var(--side-w); padding: 16px clamp(16px, 3vw, 40px) 24px; max-width: calc(var(--side-w) + 1280px); min-width: 0; }
 .crumbs { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 14px; }
 .crumbs span[aria-hidden] { color: var(--muted); }
 .page { padding: 0 0 6px; scroll-margin-top: calc(var(--nav-h) + 12px); }
@@ -351,7 +352,7 @@ main { margin-left: var(--side-w); transition: margin-left .25s ease; padding: 1
   .term-body { height: 380px; font-size: 12px; }
   .prompt { white-space: normal; }
 }
-@media (prefers-reduced-motion: reduce) { .sidenav, main { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sidenav { transition: none !important; } }
 
 /* work log: one header row per company (role + period), then its projects */
 .tbl tr.grp { cursor: default; }

@@ -198,20 +198,29 @@
 
   /* ================= SIDE NAV: mobile drawer + scrollspy ================= */
   const side = $("#sidenav"), scrim = $("#scrim"), opener = $("#nav-open");
-  // Wide screens: the menu button and the X hide or show the side bar (remembered per browser).
+  // Wide screens: the side bar slides in while the page scrolls and hides 3 s after scrolling stops
+  // (not while the pointer or keyboard focus is in it). The menu button shows it, the X hides it.
   // Narrow screens: the side bar is a drawer that slides over the page.
   const navWide = matchMedia("(min-width: 901px)");
-  const store = { get() { try { return localStorage.getItem("nav-hidden") === "1"; } catch { return false; } },
-                  set(v) { try { localStorage.setItem("nav-hidden", v ? "1" : "0"); } catch {} } };
-  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? !document.body.classList.contains("nav-hidden") : side.classList.contains("is-open")));
-  const setHidden = h => { document.body.classList.toggle("nav-hidden", h); store.set(h); syncAria(); };
+  const HIDE_AFTER = 3000;
+  let hideTimer = 0;
+  const shown = () => document.body.classList.contains("nav-show");
+  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? shown() : side.classList.contains("is-open")));
+  const busy = () => side.matches(":hover") || side.contains(document.activeElement);
+  const armHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => busy() ? armHide() : showSide(false), HIDE_AFTER); };
+  function showSide(on) {
+    document.body.classList.toggle("nav-show", on); syncAria();
+    if (on) armHide(); else clearTimeout(hideTimer);
+  }
   const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; syncAria(); };
-  document.body.classList.toggle("nav-hidden", store.get());
-  opener.addEventListener("click", () => navWide.matches ? setHidden(!document.body.classList.contains("nav-hidden")) : setNav(true));
-  $("#nav-close").addEventListener("click", () => navWide.matches ? setHidden(true) : setNav(false));
+  addEventListener("scroll", () => { if (navWide.matches) showSide(true); }, { passive: true });
+  side.addEventListener("mouseleave", () => { if (navWide.matches && shown()) armHide(); });
+  side.addEventListener("focusout", () => { if (navWide.matches && shown()) armHide(); });
+  opener.addEventListener("click", () => navWide.matches ? showSide(!shown()) : setNav(true));
+  $("#nav-close").addEventListener("click", () => navWide.matches ? showSide(false) : setNav(false));
   scrim.addEventListener("click", () => setNav(false));
   side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
-  navWide.addEventListener("change", () => { setNav(false); syncAria(); });
+  navWide.addEventListener("change", () => { setNav(false); showSide(false); });
   syncAria();
 
   const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
