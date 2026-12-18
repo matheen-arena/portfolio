@@ -5,7 +5,7 @@ The **Work log** and **Skills** sections are generated from Markdown files. Edit
 | File | Controls | Also feeds |
 | --- | --- | --- |
 | `content/worklog.md` | The **Work log** section: one row per project in the Projects table, with full details in the panel below it. Also the **Experience health** widget and the role links in the side navigation. | CloudShell command `experience`, search |
-| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) and the favorites bar | CloudShell command `skills`, search |
+| `content/stack.md` | The **Skills** section (groups of skills, each with its icon) | CloudShell command `skills`, search |
 
 Order matters: things appear on the site in the same order as in the file (top to bottom).
 

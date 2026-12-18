@@ -17,14 +17,14 @@
     // Visual mode (light / dark / browser default) is applied before paint to avoid a flash.
     try { const m = localStorage.getItem("visual-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=7627164" />
+  <link rel="stylesheet" href="styles.css?v=7627448" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- ============ TOP NAVIGATION ============ -->
   <header class="topnav">
-    <button type="button" class="tn-btn tn-menu" id="nav-open" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false">
+    <button type="button" class="tn-btn tn-menu" id="nav-open" aria-label="Show or hide navigation" title="Show or hide navigation" aria-controls="sidenav" aria-expanded="false">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
     </button>
     <a href="#home" class="tn-brand" aria-label="matheen.cloud console home">
@@ -100,14 +100,13 @@
   </header>
 
   <!-- Favorites bar: pinned skills, filled from content/stack.md -->
-  <nav class="favbar" aria-label="Favorite skills"><div class="fav-list" id="fav-list"></div></nav>
 
   <div class="layout">
     <!-- ============ SIDE NAVIGATION ============ -->
     <nav class="sidenav" id="sidenav" aria-label="Portfolio">
       <div class="sn-head">
         <a href="#home">Portfolio Console</a>
-        <button type="button" class="sn-close" id="nav-close" aria-label="Close navigation">
+        <button type="button" class="sn-close" id="nav-close" aria-label="Hide navigation" title="Hide navigation">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
         </button>
       </div>
@@ -260,8 +259,8 @@
     </main>
   </div>
 
-  <script src="js/icons.js?v=7627164"></script>
-  <script src="js/content.js?v=7627164"></script>
-  <script src="js/main.js?v=7627164"></script>
+  <script src="js/icons.js?v=7627448"></script>
+  <script src="js/content.js?v=7627448"></script>
+  <script src="js/main.js?v=7627448"></script>
 </body>
 </html>

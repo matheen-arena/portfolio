@@ -39,11 +39,7 @@
       <span class="h-meta">${esc(j.when)} · ${esc(j.where)} · ${j.projects.length} project${j.projects.length === 1 ? "" : "s"}</span>
       <span class="h-state">${stateHTML(j)}</span></li>`).join("");
 
-  // Favorites bar: pinned skills that exist in stack.md.
-  const FAVS = ["AWS", "EKS", "Lambda", "ECS", "Terraform", "Grafana OSS", "Argo CD", "GitHub Actions", "OpenTelemetry", "Python", "Linux"];
   const allSkills = CONTENT.groups.flatMap(g => g.items);
-  $("#fav-list").innerHTML = FAVS.filter(f => allSkills.includes(f) || window.SkillIcon.has(f))
-    .map(n => `<a href="#stack" data-skill="${esc(n)}" title="${esc(n)}">${icon(n)}<span>${esc(n)}</span></a>`).join("");
 
   /* ================= WORK LOG: projects table + split panel ================= */
   const rows = $("#proj-rows"), split = $("#split");
@@ -202,11 +198,21 @@
 
   /* ================= SIDE NAV: mobile drawer + scrollspy ================= */
   const side = $("#sidenav"), scrim = $("#scrim"), opener = $("#nav-open");
-  const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; opener.setAttribute("aria-expanded", String(open)); };
-  opener.addEventListener("click", () => setNav(true));
-  $("#nav-close").addEventListener("click", () => setNav(false));
+  // Wide screens: the menu button and the X hide or show the side bar (remembered per browser).
+  // Narrow screens: the side bar is a drawer that slides over the page.
+  const navWide = matchMedia("(min-width: 901px)");
+  const store = { get() { try { return localStorage.getItem("nav-hidden") === "1"; } catch { return false; } },
+                  set(v) { try { localStorage.setItem("nav-hidden", v ? "1" : "0"); } catch {} } };
+  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? !document.body.classList.contains("nav-hidden") : side.classList.contains("is-open")));
+  const setHidden = h => { document.body.classList.toggle("nav-hidden", h); store.set(h); syncAria(); };
+  const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; syncAria(); };
+  document.body.classList.toggle("nav-hidden", store.get());
+  opener.addEventListener("click", () => navWide.matches ? setHidden(!document.body.classList.contains("nav-hidden")) : setNav(true));
+  $("#nav-close").addEventListener("click", () => navWide.matches ? setHidden(true) : setNav(false));
   scrim.addEventListener("click", () => setNav(false));
-  side.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+  side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
+  navWide.addEventListener("change", () => { setNav(false); syncAria(); });
+  syncAria();
 
   const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
 
