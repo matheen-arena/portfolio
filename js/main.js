@@ -60,7 +60,6 @@
       <td class="c-stack" data-label="Tech stack">${stackCell(p)}</td>
       <td data-label="State">${stateHTML(j, p)}</td>
     </tr>`).join("")).join("");
-  $("#sn-jobs").innerHTML = CONTENT.jobs.map((j, ji) => `<li><a href="#work" data-job="${ji}" title="${esc(j.company)}"><span class="sn-ico sn-badge" aria-hidden="true">${esc(j.company.trim().charAt(0).toUpperCase())}</span><span class="sn-label">${esc(j.company)}</span></a></li>`).join("");
 
   let selected = 0, tab = "activity";
   function renderSplit() {
@@ -158,12 +157,6 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-skill]");
     if (a) { e.preventDefault(); highlightSkill(a.dataset.skill); routedAt = 0; setPath("stack", { push: true, force: true }); routedAt = Date.now(); }
-    const jobLink = e.target.closest("a[data-job]");
-    if (jobLink) {
-      e.preventDefault();
-      const first = PROJECTS.find(x => x.ji === +jobLink.dataset.job);
-      if (first) { select(first.n); goTo("work"); }
-    }
   });
 
   /* ================= TOP NAV: dropdowns ================= */
@@ -198,22 +191,15 @@
 
   /* ================= SIDE NAV: mobile drawer + scrollspy ================= */
   const side = $("#sidenav"), scrim = $("#scrim"), opener = $("#nav-open");
-  // Wide screens: a slim icon rail that expands on hover or keyboard focus; the menu button pins it open
-  // (remembered per browser). Narrow screens: the side bar is a drawer that slides over the page.
+  // Wide screens: a slim icon rail that expands on hover or keyboard focus (pure CSS).
+  // Narrow screens: the menu button opens the side bar as a drawer over the page.
   const navWide = matchMedia("(min-width: 901px)");
-  const store = { get() { try { return localStorage.getItem("nav-pinned") === "1"; } catch { return false; } },
-                  set(v) { try { localStorage.setItem("nav-pinned", v ? "1" : "0"); } catch {} } };
-  const pinned = () => document.body.classList.contains("nav-pinned");
-  const syncAria = () => opener.setAttribute("aria-expanded", String(navWide.matches ? pinned() : side.classList.contains("is-open")));
-  const setPinned = on => { document.body.classList.toggle("nav-pinned", on); store.set(on); syncAria(); };
-  const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; syncAria(); };
-  document.body.classList.toggle("nav-pinned", store.get());
-  opener.addEventListener("click", () => navWide.matches ? setPinned(!pinned()) : setNav(true));
+  const setNav = open => { side.classList.toggle("is-open", open); scrim.hidden = !open; opener.setAttribute("aria-expanded", String(open)); };
+  opener.addEventListener("click", () => setNav(true));
   $("#nav-close").addEventListener("click", () => setNav(false));
   scrim.addEventListener("click", () => setNav(false));
   side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
-  navWide.addEventListener("change", () => { setNav(false); syncAria(); });
-  syncAria();
+  navWide.addEventListener("change", () => setNav(false));
 
   const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
 
@@ -255,7 +241,6 @@
     if (!en.isIntersecting) return;
     // At the very bottom the last section wins, even if an earlier one still crosses the trigger line.
     const id = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? "contact" : en.target.id;
-    $("#crumb").textContent = NAMES[id] || "";
     $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === id));
     setPath(id);
   }), { rootMargin: "-35% 0px -60% 0px" });
@@ -263,7 +248,6 @@
   // The last section can't reach the trigger line, so mark it once the page is scrolled to the bottom.
   addEventListener("scroll", () => {
     if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
-    $("#crumb").textContent = NAMES.contact;
     $$(".sn-list a[data-sec]").forEach(a => a.classList.toggle("is-active", a.dataset.sec === "contact"));
     setPath("contact");
   }, { passive: true });

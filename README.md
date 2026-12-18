@@ -4,7 +4,7 @@ Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 
 Plain HTML, CSS and JavaScript with no build step and no frameworks, styled after a cloud management console:
 
-- **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability; account menu. On wide screens the side bar is a slim icon rail that expands on hover; the menu button pins it open (remembered per browser).
+- **Top navigation**: working search (`Alt+S` or `/`) across sections, projects and skills; CloudShell shortcut; notifications; settings (visual mode: browser default, light or dark); location (Asia Pacific (Chennai)) with work availability; account menu. On wide screens the side bar is a slim icon rail that expands on hover; on phones the menu button opens it.
 - **Console Home**: flash banners with the two headline questions, a welcome widget and *Experience health* (every role with its state).
 - **Work log**: a projects table (filterable), grouped by company with each company's role and dates shown once, and a details panel showing each project's activity and tech stack.
 - **Skills**: grouped like a service menu, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use [Simple Icons](https://simpleicons.org) brand marks (`assets/icons/`).
