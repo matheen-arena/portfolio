@@ -201,14 +201,14 @@
   side.addEventListener("click", e => { if (!navWide.matches && e.target.closest("a")) setNav(false); });
   navWide.addEventListener("change", () => setNav(false));
 
-  const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", terminal: "CloudShell", contact: "Contact" };
+  const NAMES = { home: "Console Home", work: "Work log", stack: "Skills", contact: "Contact" };
 
   /* ================= CLEAN URLS: /skills instead of /#stack ================= */
   // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
   // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
-  const PATHS = { home: "/", work: "/work-log", stack: "/skills", terminal: "/cloudshell", contact: "/contact" };
+  const PATHS = { home: "/", work: "/work-log", stack: "/skills", contact: "/contact" };
   const ALIAS = { "": "home", home: "home", profile: "home", about: "home", "work-log": "work", work: "work", worklog: "work",
-    skills: "stack", stack: "stack", cloudshell: "terminal", terminal: "terminal", shell: "terminal", contact: "contact" };
+    skills: "stack", stack: "stack", cloudshell: "home", terminal: "home", shell: "home", contact: "contact" };
   const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
   let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL alone
   function setPath(id, { push = false, force = false } = {}) {
@@ -310,9 +310,6 @@
     else if (e.key === "Escape") { closeAll(); setNav(false); }
   });
 
-  // CloudShell button: jump to the shell and put the cursor in it.
-  $("#tn-shell").addEventListener("click", e => { e.preventDefault(); goTo("terminal"); setTimeout(() => $("#term-input").focus({ preventScroll: true }), reduceMotion ? 0 : 450); });
-
   /* initial route */
   {
     const q = new URLSearchParams(location.search).get("p");
@@ -321,102 +318,4 @@
     if (known && want !== "home") requestAnimationFrame(() => goTo(want, { push: false, smooth: false }));
     else history.replaceState(null, "", "/");
   }
-
-  /* ================= CLOUDSHELL (terminal) ================= */
-  (function terminal() {
-    const out = $("#term-out"), form = $("#term-form"), input = $("#term-input"), body = $("#term-body");
-    const history = []; let hIdx = 0;
-    const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const print = (html, cls = "") => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.append(d); body.scrollTop = body.scrollHeight; };
-
-    const CMDS = {
-      help: () => `<pre><span class="t-acc">available commands</span>
-  <span class="t-ok">whoami</span>        who is this
-  <span class="t-ok">experience</span>    work history
-  <span class="t-ok">skills</span>        the stack
-  <span class="t-ok">contact</span>       get in touch
-  <span class="t-ok">neofetch</span>      system info
-  <span class="t-ok">clear</span>         clear screen
-<span class="t-dim">also try: kubectl get pods, terraform plan, sudo hire-me
-tip: ↑/↓ for history, tab to autocomplete</span></pre>`,
-      whoami: () => `Abdul Matheen: Cloud and Platform Engineer, Chennai, India.
-Expertise in Cloud, DevOps, Observability and AI automation. Focused on building reliable cloud platforms,
-modern developer workflows, and integrating AI into modern engineering practices.`,
-      about: () => CMDS.whoami(),
-      experience: () => "<pre>" + CONTENT.jobs.map(j =>
-        `<span class="t-ok">${esc(j.when)}</span>${" ".repeat(Math.max(2, 29 - j.when.length))}${esc(j.title)}, <span class="t-acc">${esc(j.company)}</span>, ${esc(j.where.split(",")[0])}\n` +
-        j.projects.map(p => " ".repeat(29) + esc(p.domain + " · " + p.name)).join("\n")).join("\n") + "</pre>",
-      work: () => CMDS.experience(),
-      skills: () => "<pre>" + CONTENT.groups.map((g, i) =>
-        `<span class="${["t-acc", "t-ok", "t-blue"][i % 3]}">${esc(g.name.toLowerCase().padEnd(24))}</span> ${esc(g.items.join(", "))}`).join("\n") + "</pre>",
-      stack: () => CMDS.skills(),
-      contact: () => `<pre>email     <a href="mailto:matheenroy@gmail.com">matheenroy@gmail.com</a>
-phone     <a href="tel:+919345623212">+91 93456 23212</a>
-linkedin  <a href="https://linkedin.com/in/abumatheen" target="_blank" rel="noopener">linkedin.com/in/abumatheen</a>
-github    <a href="https://github.com/matheen-aiops" target="_blank" rel="noopener">github.com/matheen-aiops</a></pre>`,
-      neofetch: () => `<pre><span class="t-acc">    ▄▄▄▄▄▄▄     </span> <span class="t-ok">matheen</span>@<span class="t-ok">platform</span>
-<span class="t-acc">  ▄█▀     ▀█▄   </span> ----------------
-<span class="t-acc"> █▀  ▄▄▄▄▄  ▀█  </span> <span class="t-acc">Role</span>      Cloud and Platform Engineer
-<span class="t-acc"> █  █ ◉ ◉ █  █  </span> <span class="t-acc">Location</span>  Chennai, India
-<span class="t-acc"> █▄  ▀▀▀▀▀  ▄█  </span> <span class="t-acc">Cloud</span>     AWS
-<span class="t-acc">  ▀█▄     ▄█▀   </span> <span class="t-acc">IaC</span>       Terraform
-<span class="t-acc">    ▀▀▀▀▀▀▀     </span> <span class="t-acc">GitOps</span>    Argo CD
-                  <span class="t-acc">Observe</span>   Grafana OSS
-                  <span class="t-acc">AI</span>        Kiro AI Agent, GitHub Copilot Agent
-                  <span class="t-acc">Study</span>     Bachelor of Engineering</pre>`,
-      ls: () => `experience/  skills/  contact/  <span class="t-ok">hire-me.sh</span>`,
-      "./hire-me.sh": () => CMDS["sudo hire-me"](),
-      "kubectl get pods": () => `<pre><span class="t-dim">NAMESPACE: career</span>
-<span class="t-dim">NAME                                     STATUS      LOCATION    AGE</span>
-<span class="t-ok">zeb-cloud-platform-engineer              Running     Chennai     May 2026 – Present</span>
-avasoft-cloud-devops-engineer            Completed   Chennai     May 2025 – Apr 2026
-stellar-innovations-python-dev-intern    Completed   Bangalore   Aug 2024 – Nov 2024</pre>`,
-      "terraform plan": () => `<pre>Terraform will perform the following actions:
-
-  <span class="t-ok">+ resource "team_member" "abdul_matheen"</span> {
-      <span class="t-ok">+</span> role     = "Cloud and Platform Engineer"
-      <span class="t-ok">+</span> location = "Chennai, India"
-      <span class="t-ok">+</span> focus    = ["Cloud", "DevOps", "AIOps", "Platform Engineering", "Observability", "AI automation"]
-    }
-
-<span class="t-acc">Plan:</span> 1 to add, 0 to change, 0 to destroy.
-<span class="t-dim">run 'sudo hire-me' to apply.</span></pre>`,
-      "sudo hire-me": () => { setTimeout(() => { location.href = "mailto:matheenroy@gmail.com?subject=Let%27s%20talk"; }, 700); return `<span class="t-ok">[sudo] access granted.</span> opening mail client…`; },
-      date: () => new Date().toString(),
-      pwd: () => "/home/matheen/portfolio",
-      history: () => history.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join("<br>"),
-      exit: () => { goTo("contact"); return "logout. taking you to contact →"; }
-    };
-    const NAMES = Object.keys(CMDS);
-
-    print(`<span class="t-dim">Last login: ${new Date().toDateString()} on ttys001</span>`);
-    print(`Welcome. Type <span class="t-ok">help</span> to get started.`);
-
-    function run(raw) {
-      const cmd = raw.trim().replace(/\s+/g, " ");
-      print(esc(raw), "t-cmd");
-      if (!cmd) return;
-      history.push(cmd); hIdx = history.length;
-      const lower = cmd.toLowerCase();
-      if (lower === "clear") { out.innerHTML = ""; return; }
-      if (lower.startsWith("echo ")) { print(esc(cmd.slice(5))); return; }
-      if (lower.startsWith("sudo ") && !CMDS[lower]) { print(`<span class="t-acc">matheen is not in the sudoers file.</span> nice try though. <span class="t-dim">(try 'sudo hire-me')</span>`); return; }
-      const fn = CMDS[lower];
-      if (fn) { print(fn()); }
-      else { print(`<span class="t-acc">command not found:</span> ${esc(cmd.split(" ")[0])}. type <span class="t-ok">help</span>`); }
-    }
-
-    form.addEventListener("submit", e => { e.preventDefault(); run(input.value); input.value = ""; });
-    input.addEventListener("keydown", e => {
-      if (e.key === "ArrowUp") { e.preventDefault(); if (hIdx > 0) input.value = history[--hIdx]; }
-      else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ""; }
-      else if (e.key === "Tab") {
-        e.preventDefault();
-        const v = input.value.toLowerCase(), hit = NAMES.filter(n => n.startsWith(v));
-        if (v && hit.length === 1) input.value = hit[0];
-        else if (v && hit.length > 1) print(hit.join("  "), "t-dim");
-      }
-    });
-    body.addEventListener("click", () => { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
-  })();
 })();
