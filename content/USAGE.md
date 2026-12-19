@@ -144,6 +144,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | `## Cloud and Platform Engineer \| zeb` | The company heading in the timeline (company, role, dates, location). The `\|` separates title from company. |
 | `- when: May 2026 – Present` | The company's dates, shown under its heading in the timeline |
 | `- where: Chennai, India` | The role's location, under its heading |
+| `- branch: avasoft` | Optional. The small git-branch label above the company name. Without it, the label is the company name in lower case with hyphens ("Stellar Innovations" → `stellar-innovations`). Orange for the current role, blue for the others. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
 | `### AWS Enterprise Grafana & OTEL Implementation` | One project card in the timeline, in file order. The first project opens by default. |
 | `- domain: Retail` | The domain pill on the project card |

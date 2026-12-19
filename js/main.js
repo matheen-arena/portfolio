@@ -156,7 +156,7 @@
   $("#timeline").innerHTML = CONTENT.jobs.map(j => `
     <article class="job${isCurrent(j) ? " is-current" : ""}">
       <header class="job-head reveal">
-        <span class="branch" aria-hidden="true">${esc(j.company.toLowerCase().replace(/\s+/g, "-"))}</span>
+        <span class="branch" aria-hidden="true">${esc(j.branch || j.company.toLowerCase().replace(/\s+/g, "-"))}</span>
         <h3>${esc(j.company)}</h3>
         <p class="job-role">${esc(j.title)}${isCurrent(j) ? ` <span class="tag-now">current</span>` : j.badge ? ` <span class="tag-now">${esc(j.badge)}</span>` : ""}</p>
         <p class="job-meta">${[j.when, j.where].filter(Boolean).map(esc).join(" · ")} · ${plural(j.projects.length, "project")}</p>
