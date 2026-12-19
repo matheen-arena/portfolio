@@ -56,7 +56,7 @@
 - [ARGO] Architected and deployed **Argo Cron Workflows on Amazon EKS** to eliminate always-on EC2 instances, enabling on-demand compute for the data engineering team to run Argo Cron ETL jobs and reducing infrastructure costs.
 - [ENGINEERING] Engineered a cost-optimized AWS architecture to reduce **AWS data transfer costs** by keeping traffic from AWS to **Salesforce** within the AWS network, while maintaining customer data security and compliance requirements.
 - [COLLABORATION] Collaborated with data engineers and stakeholders to gather requirements and design Argo Cron Workflows for scheduled and automated ETL processing.
-- [CI/CD & DEVSECOPS] Implemented **GitHub Actions** workflows to securely build and publish Docker images to **Amazon ECR** with DevSecOps practices and to automate Argo Cron Workflow deployments, eliminating manual deployment steps and reducing click-ops.
+- [CI/CD & DEVSECOPS] Implemented **GitHub Actions** workflows to securely build and publish Docker images to **Amazon ECR** with DevSecOps practices and to automate Git based Argo Cron Workflow deployments, eliminating manual deployment steps and reducing click-ops.
 - [AWS LAMBDA] Owned the **end-to-end modernization** of approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, covering runtime compatibility assessments, code and configuration updates, testing, deployment planning, and **production rollout**, ensuring consistent runtime standardization, application stability, and operational reliability across environments.
 - [DEVOPS SUPPORT] Supported multiple development teams by **handling DevOps tickets**, provisioning AWS infrastructure, troubleshooting deployment and environment issues, and resolving CI/CD pipeline blockers to maintain uninterrupted developer workflows.
 
@@ -68,7 +68,7 @@
 - [ENGINEERING] Centralized log ingestion for **1,200+ AWS Lambda functions** and **50+ AWS Batch and Amazon ECS workloads** using Amazon Kinesis, routing logs from Logz.io to Grafana OSS.
 - [AI AGENTS] Developed a custom **Kiro AI agent** that automated the migration of 150+ dashboards and 300+ alerts from Logz.io to self-hosted Grafana, significantly reducing manual migration effort.
 - [GITOPS] Implemented a GitOps-based **GitSync** to manage version-controlled production Grafana dashboards in a centralized Git repository for multiple domain services.
-- [COST] Implemented **AWS infrastructure cost optimization initiatives** by right-sizing underutilized instances, identifying and removing idle resources, optimizing EBS volume types and provisioned capacity based on workload utilization, and cleaning up unattached volumes to reduce unnecessary compute and storage expenditure.
+- [COST] Owned **AWS infrastructure cost optimization initiatives** by right-sizing underutilized instances, identifying and removing idle resources, optimizing EBS volume types and provisioned capacity based on workload utilization, and cleaning up unattached volumes to reduce unnecessary compute and storage expenditure.
 - [AUTOMATION] **Automated AWS cost optimization** through a scheduled Lambda-based cleanup solution using EventBridge and SNS to identify and delete outdated manual RDS and Aurora snapshots based on retention policies, reducing unnecessary backup storage costs and providing automated email notifications and deletion reports.
 
 ### AWS Enterprise SCM Migration & Standardization
