@@ -46,6 +46,7 @@ Sections are numbered automatically in page order (01, 02, …), skipping any th
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com        ← the second button
 - button: See the work | #work       ← the main (orange) button
+- footer: © {year} {name}            ← footer text; {year} is filled in with the current year automatically, {name} with the name above. Write a fixed year instead (e.g. © 2026 {name}) if you prefer.
 - topology: AWS, EKS, ECS, Terraform, …   ← tools around the hub, in order; each needs an icon in icons.md
 
 ## Call-out
@@ -69,10 +70,22 @@ Delete the `## Call-out` block to hide the call-out.
 - expires: Mar 2028                                  ← optional
 - id: ABCDEFG1234                                    ← optional credential ID
 - link: https://www.credly.com/badges/…              ← the whole card opens this, with a "Verify ↗" label
-- logo: assets/icons/aws/aws.svg                     ← optional; without it a badge icon is shown
+- logo: assets/certs/my-badge.png                    ← optional; see "Certification logos" below
 ```
 
 Add one `##` block per certification, in the order you want. Remove one by deleting its block. A commented example is in the file.
+
+### Certification logos
+
+Each certification can have its own logo through its `- logo:` line. Three ways to set it:
+
+| Value | Example | Use it for |
+| --- | --- | --- |
+| A file in the repo | `- logo: assets/certs/aws-serverless.png` | Your own badge image. Save it in `assets/certs/` (SVG, PNG or WebP; square, 200 px or larger). On Credly, open the badge, download its image, and save it there. |
+| An image on the web | `- logo: https://example.com/badge.png` | An image hosted elsewhere (must start with `https://`) |
+| A tool name | `- logo: AWS` | Any name listed in `content/icons.md` |
+
+Without a `logo:` line, the issuer name is looked up in `icons.md` (so `- issuer: Amazon Web Services` can show the AWS logo if you add that name there). If nothing matches, a badge symbol is shown.
 
 ---
 
@@ -269,6 +282,7 @@ You never type a number. Every count is worked out from the files each time the 
 | "Search 56 skills…" and "6 of 56" | every `- skill` line in `stack.md` |
 | The number on each skill card and sub-group | the skills under that `##` / `###` |
 | Section numbers 01, 02, … | the order of the sections, skipping hidden ones |
+| The year in the footer | today's date, when `profile.md` uses `{year}` |
 | Certifications `{count}`, Field notes `{count}` | the `##` blocks in those files |
 
 ---

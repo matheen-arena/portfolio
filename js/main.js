@@ -19,7 +19,6 @@
   const linkAttrs = u => isExternal(u) ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ` href="${esc(u)}"`;
   const P = profile.meta;
 
-  $("#year").textContent = new Date().getFullYear();
 
   // Opened straight from disk (file://), browsers block reading the content files. Say so instead of leaving gaps.
   if (!CONTENT.jobs.length && !CONTENT.groups.length) {
@@ -72,7 +71,8 @@
   $("#tagline").textContent = P.tagline ? `// ${P.tagline}` : "";
   $("#brand-name").textContent = name.toLowerCase();
   $("#mono").textContent = P.monogram || (name[0] || "").toLowerCase();
-  $("#footer-name").textContent = name;
+  // Footer: profile.md "footer" with {year} (this year, automatically) and {name}.
+  $("#footer-text").textContent = fill(P.footer || "© {year} {name}", { year: new Date().getFullYear(), name });
   $("#summary").innerHTML = inline(P.summary || "");
   $("#avail").innerHTML = (P.location ? `<li class="avail-loc"><span class="pulse" aria-hidden="true"></span>${esc(P.location)}</li>` : "")
     + list(P.availability).map(a => `<li>${esc(a)}</li>`).join("");
@@ -170,10 +170,18 @@
       </details>`; }).join("")}
     </article>`).join("");
 
+  // A card's "logo:" can be an image path (assets/…), an https:// image, or a tool name from icons.md (e.g. "AWS").
+  // Without one, the fallback name (issuer / card title) is looked up in icons.md.
+  const logoSrc = (logo, fallback) => {
+    const v = String(logo || "").trim();
+    if (/^(assets\/[\w./-]+|https:\/\/\S+)$/.test(v)) return v;
+    return (v && window.SkillIcon.src(v)) || (fallback && window.SkillIcon.src(fallback)) || "";
+  };
+
   /* ================= CERTIFICATIONS (certifications.md) ================= */
   if (showCerts) {
     $("#cert-list").innerHTML = certs.items.map(c => {
-      const m = c.meta, link = safe(m.link), logo = m.logo && /^(assets\/|https:\/\/)/.test(m.logo) ? m.logo : window.SkillIcon.src(m.issuer || "") || "";
+      const m = c.meta, link = safe(m.link), logo = logoSrc(m.logo, m.issuer);
       const tag = link ? "a" : "div";
       const dates = [m.issued && `Issued: ${m.issued}`, m.expires && `Expires: ${m.expires}`].filter(Boolean).map(esc).join(" · ");
       return `<${tag} class="cert glow reveal"${link ? linkAttrs(link) : ""}>
@@ -245,7 +253,7 @@
   $("#note-list").innerHTML = notes.items.map(n => {
     const m = n.meta, link = safe(m.link), wide = /^(yes|true)$/i.test(m.wide || "");
     const host = link && isExternal(link) ? link.replace(/^https?:\/\//i, "").replace(/\/$/, "") : "";
-    const logo = m.logo && /^(assets\/|https:\/\/)/.test(m.logo) ? m.logo : window.SkillIcon.src(n.name) || "";
+    const logo = logoSrc(m.logo, n.name);
     const tag = link ? "a" : "div";
     return `<${tag} class="note${wide ? " note-wide" : ""} glow reveal"${link ? linkAttrs(link) : ""}>
       ${logo ? `<span class="note-logo"><img src="${esc(logo)}" alt="" /></span>` : ""}
