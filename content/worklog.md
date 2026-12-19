@@ -62,10 +62,10 @@
 
 ### AWS Observability Migration & Standardization
 - domain: Retail
-- stack: AWS, Amazon EKS, Grafana OSS, AWS Elasticsearch, Amazon Kinesis, Logz.io, Kiro AI, GitSync, Terraform, DevOps, Cost Optimization, Automation, CI/CD
+- stack: AWS, Amazon EKS, Grafana OSS, AWS OpenSearch, Amazon Kinesis, Logz.io, Kiro AI, GitSync, Terraform, DevOps, Cost Optimization, Automation, CI/CD
 
 - [OBSERVABILITY & COST] Designed and deployed a self-hosted open-source **Grafana observability platform on Amazon EKS**, reducing observability costs by approximately **$250K annually** by migrating from Logz.io.
-- [ENGINEERING] Centralized log ingestion for **1,200+ AWS Lambda functions** and **50+ AWS Batch and Amazon ECS workloads** using Amazon Kinesis, routing logs from Logz.io to Grafana OSS.
+- [ENGINEERING] Centralized log ingestion for **1,200+ AWS Lambda functions** and **50+ AWS Batch and Amazon ECS workloads** using Amazon Kinesis, routing logs from Logz.io to Grafana OSS with OpenSearch datasource.
 - [AI AGENTS] Developed a custom **Kiro AI agent** that automated the migration of 150+ dashboards and 300+ alerts from Logz.io to self-hosted Grafana, significantly reducing manual migration effort.
 - [GITOPS] Implemented a GitOps-based **GitSync** to manage version-controlled production Grafana dashboards in a centralized Git repository for multiple domain services.
 - [COST] Owned **AWS infrastructure cost optimization initiatives** by right-sizing underutilized instances, identifying and removing idle resources, optimizing EBS volume types and provisioned capacity based on workload utilization, and cleaning up unattached volumes to reduce unnecessary compute and storage expenditure.
