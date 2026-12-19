@@ -44,10 +44,6 @@ color: cyan
 - GCP
 - Cloud Run
 
-### Containers
-- Docker
-- Containers
-
 ## Infrastructure as Code
 color: purple
 - Terraform
