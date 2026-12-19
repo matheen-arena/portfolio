@@ -32,8 +32,14 @@
   const PROJECTS = CONTENT.jobs.flatMap(j => j.projects.map(p => ({ j, p })));
   const allSkills = CONTENT.groups.flatMap(g => g.items);
   const isCurrent = j => j.badge.toLowerCase() === "current";
-  // A project is running while its role is current, unless worklog.md marks it `status: completed`.
-  const isRunning = (j, p) => p.status ? p.status.toLowerCase() !== "completed" : isCurrent(j);
+  // Project state comes from worklog.md: "- status: running" or "- status: completed".
+  // Without a status line, a project is Running while its role has "- badge: current", otherwise Completed.
+  const isRunning = (j, p) => {
+    const st = p.status.trim().toLowerCase();
+    if (/^(running|active|ongoing|in progress)$/.test(st)) return true;
+    if (/^(completed|complete|done|finished)$/.test(st)) return false;
+    return isCurrent(j);
+  };
   const tagClass = t => /COST/.test(t) ? "t-cost" : /SECURITY|WAFR|DEVSECOPS/.test(t) ? "t-sec" : /\bAI\b|AI AGENT/.test(t) ? "t-ai"
     : /OBSERV|GRAFANA|PRODUCTION/.test(t) ? "t-obs" : /CI\/CD|SCM|DEPLOY|ARGO/.test(t) ? "t-ci" : "";
   // "{roles}" style placeholders in section intros.

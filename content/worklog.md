@@ -3,6 +3,9 @@
 <!-- Edit this file to update the Work log section. See content/USAGE.md for the format. -->
 <!-- Roles and projects appear on the site in the same order as in this file. -->
 
+<!-- Project state: "- status: running" shows a green Running dot, "- status: completed" shows Completed.
+     Without a status line, projects under a role with "- badge: current" show Running, all others Completed. -->
+
 <!-- Section header. {roles} and {projects} are replaced with the counts. -->
 - title: Work log
 - command: git log --graph
@@ -15,6 +18,7 @@
 
 ### AWS Enterprise Grafana & OTEL Implementation
 - domain: Retail
+- status: running
 - stack: AWS, Amazon EKS, Grafana OSS, Grafana Alloy, Grafana Loki, Grafana Mimir, Grafana Alloy Proxy, Terraform, YACE, Prometheus, DevOps, CI/CD, Reliability Operations
 
 - [OBSERVABILITY] Designed and deployed a centralized **OpenTelemetry observability architecture** using **Grafana Alloy**, deploying Alloy Edge instances across existing workload AWS EKS clusters and an Alloy Proxy in a centralized AWS observability account to consolidate log ingestion from multiple AWS accounts.
