@@ -5,12 +5,14 @@
 
 - name: Abdul Matheen
 - monogram: a
+- tagline prefix: //
 - tagline: Cloud & Platform Engineer · Chennai, India
 - summary: Cloud and Platform Engineer with expertise in Cloud, DevOps, Observability and AI automation.
 - location: Asia Pacific (Chennai)
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com
 - button: See the work | #work
+- button icon: →
 
 <!-- Footer text. {year} = the current year, filled in automatically (or write a fixed year, e.g. © 2026 {name}). {name} = the name above. -->
 - footer: © {year} {name}
@@ -20,7 +22,9 @@
 
 ## Call-out
 - window: ~/lets-talk.sh
+- prompt: $
 - text: Want to build and maintain **secure cloud solutions** in the age of AI?
 - tags: AWS, Terraform, EKS, Observability, AI agents
 - button: Let's talk
+- button icon: ↗
 - link: mailto:matheenroy@gmail.com
