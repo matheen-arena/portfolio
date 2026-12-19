@@ -1,18 +1,36 @@
-/* Loads the editable content files (content/worklog.md, content/stack.md) and turns them
-   into the data the page uses (rendering lives in js/main.js). The format is documented in content/USAGE.md. */
+/* Loads the editable content files in content/ and turns them into the data the page uses
+   (rendering lives in js/main.js). Every file and field is documented in content/USAGE.md. */
 (function () {
   "use strict";
 
-  const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Escape, then turn **bold** into <b>bold</b>.
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   // Drop <!-- comments --> (they may span lines) and split into trimmed lines.
   const lines = text => text.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/).map(l => l.trim());
-  const meta = line => { const m = line.match(/^-\s*([a-z]+)\s*:\s*(.*)$/i); return m ? [m[1].toLowerCase(), m[2].trim()] : null; };
+  // "- key: value" (key = letters, digits, spaces, hyphens). Lines like "- [TAG] text" or "- AWS" are not fields.
+  const field = line => { const m = line.match(/^-\s*([a-z][a-z0-9 _-]*?)\s*:\s*(.*)$/i); return m ? [m[1].toLowerCase().replace(/[\s_-]+/g, " "), m[2].trim()] : null; };
+  const list = v => String(v || "").split(/\s*,\s*/).filter(Boolean);
+  // "Text | link" → { text, link }
+  const pair = v => { const [text, link = ""] = String(v || "").split(/\s*\|\s*/); return text ? { text, link } : null; };
+
+  /* ---------- generic files: profile.md, certifications.md, notes.md, contact.md ----------
+     Fields before the first "##" belong to the file (section header etc.); each "##" starts an item
+     with its own fields. */
+  function parseDoc(text) {
+    const doc = { meta: {}, items: [] };
+    let item = null;
+    for (const line of lines(text)) {
+      let m;
+      if ((m = line.match(/^##\s+(.+)$/)) && !line.startsWith("###")) { item = { name: m[1], meta: {} }; doc.items.push(item); }
+      else if ((m = field(line))) (item ? item.meta : doc.meta)[m[0]] = m[1];
+    }
+    return doc;
+  }
 
   /* ---------- worklog.md ---------- */
   function parseWorklog(text) {
-    const jobs = [];
+    const jobs = [], meta = {};
     let job = null, project = null;
     for (const line of lines(text)) {
       let m;
@@ -24,22 +42,23 @@
         job.projects.push(project);
       } else if ((m = line.match(/^-\s*\[(.+?)\]\s*(.+)$/)) && project) {
         project.items.push({ tag: m[1].trim().toUpperCase(), text: m[2] });
-      } else if ((m = meta(line))) {
+      } else if ((m = field(line))) {
         const [k, v] = m;
-        if (project && k === "domain") project.domain = v;
+        if (!job) meta[k] = v;
+        else if (project && k === "domain") project.domain = v;
         else if (project && k === "status") project.status = v;
         else if (project && k === "stack") project.stack = v.split(/\s*[,·]\s*/).filter(Boolean);
-        else if (job && !project && ["when", "where", "badge"].includes(k)) job[k] = v;
+        else if (!project && ["when", "where", "badge"].includes(k)) job[k] = v;
       }
     }
-    return jobs;
+    return { meta, jobs };
   }
 
   /* ---------- stack.md ---------- */
   const COLORS = { orange: "#ff5b2e", cyan: "#4fd8ee", lime: "#c4f25a", red: "#ff3b4e", blue: "#8ab4ff", green: "#7cf7c1", amber: "#f5c542", purple: "#c79bff", pink: "#ff7ab6", grey: "#c9c4ba", gray: "#c9c4ba", bone: "#c9c4ba" };
 
   function parseStack(text) {
-    const groups = [];
+    const groups = [], meta = {}, icons = {};
     let g = null;
     for (const line of lines(text)) {
       let m;
@@ -49,18 +68,33 @@
       } else if ((m = line.match(/^colou?r\s*:\s*(\S+)/i)) && g) {
         const v = m[1].toLowerCase();
         g.c = COLORS[v] || (/^#[0-9a-f]{3,8}$/i.test(v) ? v : COLORS.grey);
+      } else if (!g && (m = field(line))) {
+        meta[m[0]] = m[1];
       } else if ((m = line.match(/^-\s+(.+)$/)) && g) {
-        g.items.push(m[1]);
+        // "- Name" or "- Name | path/to/icon.svg"
+        const [name, src] = m[1].split(/\s*\|\s*/);
+        g.items.push(name);
+        if (src) icons[name] = src;
       }
     }
-    return groups.filter(x => x.items.length);
+    return { meta, groups: groups.filter(x => x.items.length), icons };
   }
 
   const get = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(url + " " + r.status); return r.text(); });
+  const load = (file, parse, empty) => get("content/" + file).then(parse).catch(e => { console.error(e); return empty; });
+  const EMPTY = { meta: {}, items: [] };
 
-  // Resolves to { jobs, groups }. A file that fails to load gives an empty list, so the rest of the page still works.
+  // Resolves to everything the page needs. A file that fails to load gives empty data, so the rest still works.
   window.loadContent = () => Promise.all([
-    get("content/worklog.md").then(parseWorklog).catch(e => { console.error(e); return []; }),
-    get("content/stack.md").then(parseStack).catch(e => { console.error(e); return []; })
-  ]).then(([jobs, groups]) => ({ jobs, groups, inline, esc }));
+    load("profile.md", parseDoc, EMPTY),
+    load("worklog.md", parseWorklog, { meta: {}, jobs: [] }),
+    load("certifications.md", parseDoc, EMPTY),
+    load("stack.md", parseStack, { meta: {}, groups: [], icons: {} }),
+    load("notes.md", parseDoc, EMPTY),
+    load("contact.md", parseDoc, EMPTY)
+  ]).then(([profile, work, certs, stack, notes, contact]) => ({
+    profile, work, certs, stack, notes, contact,
+    jobs: work.jobs, groups: stack.groups,
+    inline, esc, list, pair
+  }));
 })();

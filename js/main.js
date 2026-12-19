@@ -1,24 +1,31 @@
 (async function () {
   "use strict";
 
-  // Editable content (content/worklog.md, content/stack.md) is loaded first; everything below renders from it.
+  // Every piece of text on the page comes from the Markdown files in content/ (see content/USAGE.md).
   const CONTENT = await window.loadContent();
-  const { inline } = CONTENT;
+  const { inline, list, pair, profile, work, certs, stack, notes, contact } = CONTENT;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  window.SkillIcon.add(stack.icons);
   const icon = (name, o) => window.SkillIcon.icon(name, o);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollOpts = { behavior: reduceMotion ? "auto" : "smooth", block: "start" };
+  const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+  // Links from the content files: allow web, mail, phone and in-page (#section) links only.
+  const safe = u => /^(https?:|mailto:|tel:|#)/i.test(String(u || "").trim()) ? String(u).trim() : "";
+  const isExternal = u => /^https?:/i.test(u);
+  const linkAttrs = u => isExternal(u) ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ` href="${esc(u)}"`;
+  const P = profile.meta;
 
   $("#year").textContent = new Date().getFullYear();
 
   // Opened straight from disk (file://), browsers block reading the content files. Say so instead of leaving gaps.
-  if (!CONTENT.jobs.length || !CONTENT.groups.length) {
-    const note = location.protocol === "file:"
-      ? "This section is loaded from <code>content/*.md</code>, which browsers block when the page is opened as a file. Preview it with <code>preview.bat</code> (Windows) or <code>./preview.sh</code> (macOS / Linux), then open <code>http://localhost:8000</code>."
-      : "This section couldn't be loaded. Please refresh the page.";
-    ["work-note", "stack-note"].forEach(id => { const el = $("#" + id); el.innerHTML = note; el.hidden = false; });
+  if (!CONTENT.jobs.length && !CONTENT.groups.length) {
+    const el = $("#load-note"); el.hidden = false;
+    el.innerHTML = location.protocol === "file:"
+      ? "The page is built from <code>content/*.md</code>, which browsers block when it is opened as a file. Preview it with <code>preview.bat</code> (Windows) or <code>./preview.sh</code> (macOS / Linux), then open <code>http://localhost:8000</code>."
+      : "The content couldn't be loaded. Please refresh the page.";
   }
 
   /* ================= DATA ================= */
@@ -29,13 +36,72 @@
   const isRunning = (j, p) => p.status ? p.status.toLowerCase() !== "completed" : isCurrent(j);
   const tagClass = t => /COST/.test(t) ? "t-cost" : /SECURITY|WAFR|DEVSECOPS/.test(t) ? "t-sec" : /\bAI\b|AI AGENT/.test(t) ? "t-ai"
     : /OBSERV|GRAFANA|PRODUCTION/.test(t) ? "t-obs" : /CI\/CD|SCM|DEPLOY|ARGO/.test(t) ? "t-ci" : "";
-  const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+  // "{roles}" style placeholders in section intros.
+  const fill = (s, vars) => String(s || "").replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
 
-  /* ================= HERO: platform topology ================= */
-  // The tools I work with most, wired to a hub. Packets flow along the edges (skipped with reduced motion).
+  /* ================= SECTION HEADERS (title / command / intro from each file) ================= */
+  // Sections are numbered in page order, skipping any that are hidden (e.g. no certifications yet).
+  const showCerts = certs.items.length > 0;
+  $("#certs").hidden = !showCerts;
+  $('.dock-item[data-sec="certs"]').hidden = !showCerts;
+  const HEADS = {
+    work: { meta: work.meta, title: "Work log", vars: { roles: plural(CONTENT.jobs.length, "role"), projects: plural(PROJECTS.length, "project") } },
+    certs: { meta: certs.meta, title: "Certifications", vars: { count: plural(certs.items.length, "certification") } },
+    stack: { meta: stack.meta, title: "Skills", vars: { tools: allSkills.length, groups: plural(CONTENT.groups.length, "group") } },
+    notes: { meta: notes.meta, title: "Field notes", vars: { count: notes.items.length } },
+    contact: { meta: contact.meta, title: "Contact", vars: {}, cls: "contact-title" }
+  };
+  let num = 0;
+  $$("main > section.sec").forEach(sec => {
+    const h = HEADS[sec.id]; if (!h || sec.hidden) return;
+    const m = h.meta, title = m.title || h.title;
+    num++;
+    $(`[data-head="${sec.id}"]`).innerHTML = `
+      <p class="eyebrow">${String(num).padStart(2, "0")}${m.command ? ` · <code>${esc(m.command)}</code>` : ""}</p>
+      <h2 id="${sec.id}-h"${h.cls ? ` class="${h.cls}"` : ""}>${inline(title)}</h2>
+      ${m.intro ? `<p class="sec-sub">${inline(fill(m.intro, h.vars))}</p>` : ""}`;
+    const tip = $(`.dock-item[data-sec="${sec.id}"] .dock-tip`);
+    if (tip && sec.id !== "contact") tip.textContent = title.replace(/\*\*/g, "");
+  });
+
+  /* ================= HOME (profile.md) ================= */
+  const name = P.name || "";
+  const [first, ...rest] = name.split(/\s+/);
+  $("#home-h").innerHTML = rest.length ? `${esc(first)}<br /><span>${esc(rest.join(" "))}</span>` : esc(name);
+  $("#tagline").textContent = P.tagline ? `// ${P.tagline}` : "";
+  $("#brand-name").textContent = name.toLowerCase();
+  $("#mono").textContent = P.monogram || (name[0] || "").toLowerCase();
+  $("#footer-name").textContent = name;
+  $("#summary").innerHTML = inline(P.summary || "");
+  $("#avail").innerHTML = (P.location ? `<li class="avail-loc"><span class="pulse" aria-hidden="true"></span>${esc(P.location)}</li>` : "")
+    + list(P.availability).map(a => `<li>${esc(a)}</li>`).join("");
+  {
+    const b = pair(P.button), mail = P.email;
+    $("#hero-actions").innerHTML = (b && safe(b.link) ? `<a${linkAttrs(safe(b.link))} class="btn btn-primary">${esc(b.text)} <span aria-hidden="true">→</span></a>` : "")
+      + (mail ? `<a href="mailto:${esc(mail)}" class="btn btn-ghost">${esc(mail)}</a>` : "");
+  }
+  {
+    const c = (profile.items.find(i => /call/i.test(i.name)) || {}).meta;
+    if (c && c.text) {
+      const a = $("#ask"), link = safe(c.link);
+      if (link) a.setAttribute("href", link);
+      // keep the blinking cursor attached to the last word
+      const html = inline(c.text).replace(/(\S+)$/, '<span class="nowrap">$1<span class="caret" aria-hidden="true"></span></span>');
+      a.innerHTML = `<span class="ask-in">
+        <span class="ask-bar" aria-hidden="true"><i></i><i></i><i></i><code>${esc(c.window || "")}</code></span>
+        <span class="ask-q"><span class="ask-ps" aria-hidden="true">$</span><span>${html}</span></span>
+        <span class="ask-foot">
+          <span class="ask-tags">${list(c.tags).map(t => `<span>${esc(t)}</span>`).join("")}</span>
+          ${c.button ? `<span class="ask-cta">${esc(c.button)}<span class="ask-go" aria-hidden="true">↗</span></span>` : ""}
+        </span></span>`;
+      a.hidden = false;
+    }
+  }
+
+  /* ================= HOME: platform topology ================= */
+  // The tools listed in profile.md (topology), wired to a hub. Packets flow along the edges (skipped with reduced motion).
   (function topology() {
-    const WANT = ["AWS", "EKS", "ECS", "Terraform", "Argo CD", "Grafana OSS", "OpenTelemetry", "GitHub Actions", "Docker", "Lambda", "Python"];
-    const nodes = WANT.filter(n => allSkills.includes(n) && window.SkillIcon.src(n));
+    const nodes = list(P.topology).filter(n => window.SkillIcon.src(n));
     const C = 260, R = 190, N = nodes.length;
     if (!N) return;
     const pos = nodes.map((n, i) => { const a = -Math.PI / 2 + (i / N) * Math.PI * 2; return [C + R * Math.cos(a), C + R * Math.sin(a)]; });
@@ -52,11 +118,11 @@
       const dur = (2.6 + (i % 4) * 0.55).toFixed(2), back = i % 3 === 0;
       svg += `<circle r="3.2" class="t-packet${i % 2 ? " alt" : ""}"><animateMotion dur="${dur}s" begin="${(i * 0.37).toFixed(2)}s" repeatCount="indefinite"${back ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ""}><mpath href="#e${i}" /></animateMotion></circle>`;
     });
-    svg += `<circle cx="${C}" cy="${C}" r="96" fill="url(#hubGlow)" /><g class="t-hub"><rect x="${C - 36}" y="${C - 36}" width="72" height="72" rx="18" /><text x="${C}" y="${C + 16}" text-anchor="middle">a</text></g>`;
+    svg += `<circle cx="${C}" cy="${C}" r="96" fill="url(#hubGlow)" /><g class="t-hub"><rect x="${C - 36}" y="${C - 36}" width="72" height="72" rx="18" /><text x="${C}" y="${C + 16}" text-anchor="middle">${esc(P.monogram || "a")}</text></g>`;
     // AWS architecture icons are a full-bleed coloured square: clip them to the circle so their colour fills it.
     // Other logos sit on a light disc.
-    const fill = (n, i, x, y) => {
-      const src = window.SkillIcon.src(n);
+    const disc = (n, i, x, y) => {
+      const src = esc(window.SkillIcon.src(n));
       if (src.includes("/icons/aws/")) {
         const s = 58;
         return `<clipPath id="nc${i}"><circle cx="${f(x)}" cy="${f(y)}" r="27" /></clipPath>
@@ -68,50 +134,91 @@
     nodes.forEach((n, i) => {
       const [x, y] = pos[i];
       svg += `<g class="t-node" style="--d:${(i * 0.4).toFixed(1)}s"><title>${esc(n)}</title><g class="t-float">
-        ${fill(n, i, x, y)}
+        ${disc(n, i, x, y)}
         <text x="${f(x)}" y="${f(y + 45)}" text-anchor="middle">${esc(n)}</text></g></g>`;
     });
     $("#topo").innerHTML = svg + "</svg>";
   })();
 
-  /* ================= WORK LOG: git graph ================= */
-  $("#work-sub").textContent = `${plural(CONTENT.jobs.length, "role")} · ${plural(PROJECTS.length, "project")}. Open a project to see what I did.`;
+  /* ================= WORK LOG: git graph (worklog.md) ================= */
   const stateHTML = (j, p) => isRunning(j, p)
     ? `<span class="state run"><span class="pulse" aria-hidden="true"></span>Running</span>`
     : `<span class="state done"><span class="sq" aria-hidden="true"></span>Completed</span>`;
   const chip = s => { const ic = icon(s, { strict: true }); return `<li class="${ic ? "" : "no-ico"}">${ic}${esc(s)}</li>`; };
-  let first = true;
+  let firstOpen = true;
   $("#timeline").innerHTML = CONTENT.jobs.map(j => `
     <article class="job${isCurrent(j) ? " is-current" : ""}">
       <header class="job-head reveal">
         <span class="branch" aria-hidden="true">${esc(j.company.toLowerCase().replace(/\s+/g, "-"))}</span>
         <h3>${esc(j.company)}</h3>
         <p class="job-role">${esc(j.title)}${isCurrent(j) ? ` <span class="tag-now">current</span>` : j.badge ? ` <span class="tag-now">${esc(j.badge)}</span>` : ""}</p>
-        <p class="job-meta">${esc(j.when)} · ${esc(j.where)} · ${plural(j.projects.length, "project")}</p>
+        <p class="job-meta">${[j.when, j.where].filter(Boolean).map(esc).join(" · ")} · ${plural(j.projects.length, "project")}</p>
       </header>
       ${j.projects.map(p => {
-        const open = first; first = false;
+        const open = firstOpen; firstOpen = false;
         return `
       <details class="proj glow reveal"${open ? " open" : ""}>
         <summary>
           <span class="proj-top"><span class="proj-name">${esc(p.name)}</span>${stateHTML(j, p)}</span>
-          <span class="proj-meta"><span class="domain">${esc(p.domain)}</span><span class="proj-icons">${p.stack.filter(s => window.SkillIcon.has(s)).slice(0, 6).map(s => icon(s, { strict: true }).replace("<img ", `<img title="${esc(s)}" `)).join("")}</span><span class="proj-more">${plural(p.items.length, "activity", "activities")}<span class="chev" aria-hidden="true"></span></span></span>
+          <span class="proj-meta">${p.domain ? `<span class="domain">${esc(p.domain)}</span>` : ""}<span class="proj-icons">${p.stack.filter(s => window.SkillIcon.has(s)).slice(0, 6).map(s => icon(s, { strict: true }).replace("<img ", `<img title="${esc(s)}" `)).join("")}</span><span class="proj-more">${plural(p.items.length, "activity", "activities")}<span class="chev" aria-hidden="true"></span></span></span>
         </summary>
         <div class="proj-body">
           <ul class="acts">${p.items.map(it => `<li><span class="act-tag ${tagClass(it.tag)}">${esc(it.tag)}</span><p>${inline(it.text)}</p></li>`).join("")}</ul>
-          <p class="stack-label">Tech stack · ${p.stack.length}</p>
-          <ul class="chips">${p.stack.map(chip).join("")}</ul>
+          ${p.stack.length ? `<p class="stack-label">Tech stack · ${p.stack.length}</p><ul class="chips">${p.stack.map(chip).join("")}</ul>` : ""}
         </div>
       </details>`; }).join("")}
     </article>`).join("");
 
-  /* ================= SKILLS ================= */
-  $("#stack-sub").textContent = `${allSkills.length} tools across ${plural(CONTENT.groups.length, "group")}.`;
+  /* ================= CERTIFICATIONS (certifications.md) ================= */
+  if (showCerts) {
+    $("#cert-list").innerHTML = certs.items.map(c => {
+      const m = c.meta, link = safe(m.link), logo = m.logo && /^(assets\/|https:\/\/)/.test(m.logo) ? m.logo : window.SkillIcon.src(m.issuer || "") || "";
+      const tag = link ? "a" : "div";
+      const dates = [m.issued && `Issued ${m.issued}`, m.expires && `Expires ${m.expires}`].filter(Boolean).map(esc).join(" · ");
+      return `<${tag} class="cert glow reveal"${link ? linkAttrs(link) : ""}>
+        <span class="cert-logo">${logo ? `<img src="${esc(logo)}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" /><path d="m9.2 9 1.9 1.9 3.7-3.8" /><path d="M8.6 13.4 7.3 21l4.7-2.4 4.7 2.4-1.3-7.6" /></svg>`}</span>
+        <span class="cert-body">
+          ${m.issuer ? `<span class="cert-issuer">${esc(m.issuer)}</span>` : ""}
+          <strong>${esc(c.name)}</strong>
+          ${dates ? `<span class="cert-dates">${dates}</span>` : ""}
+          ${m.id ? `<code class="cert-id">ID ${esc(m.id)}</code>` : ""}
+        </span>
+        ${link ? `<span class="cert-go">Verify <span aria-hidden="true">↗</span></span>` : ""}
+      </${tag}>`;
+    }).join("");
+  }
+
+  /* ================= SKILLS (stack.md) ================= */
   $("#skills").innerHTML = CONTENT.groups.map(g => `
     <article class="sk glow reveal${g.items.length > 12 ? " sk-wide" : ""}" style="--c:${esc(g.c)}">
       <header><span class="sk-dot" aria-hidden="true"></span><h3>${esc(g.name)}</h3><span class="sk-n">${g.items.length}</span></header>
       <ul>${g.items.map(s => `<li>${icon(s)}<span>${esc(s)}</span></li>`).join("")}</ul>
     </article>`).join("");
+
+  /* ================= FIELD NOTES (notes.md) ================= */
+  $("#note-list").innerHTML = notes.items.map(n => {
+    const m = n.meta, link = safe(m.link), wide = /^(yes|true)$/i.test(m.wide || "");
+    const host = link && isExternal(link) ? link.replace(/^https?:\/\//i, "").replace(/\/$/, "") : "";
+    const logo = m.logo && /^(assets\/|https:\/\/)/.test(m.logo) ? m.logo : window.SkillIcon.src(n.name) || "";
+    const tag = link ? "a" : "div";
+    return `<${tag} class="note${wide ? " note-wide" : ""} glow reveal"${link ? linkAttrs(link) : ""}>
+      ${logo ? `<span class="note-logo"><img src="${esc(logo)}" alt="" /></span>` : ""}
+      ${m.kind ? `<span class="note-kind">${esc(m.kind)}</span>` : ""}<strong>${esc(n.name)}</strong>${host ? `<code>${esc(host)}</code>` : ""}
+      ${m.description ? `<span class="note-desc">${inline(m.description)}</span>` : ""}${link ? `<span class="note-go" aria-hidden="true">↗</span>` : ""}
+    </${tag}>`;
+  }).join("");
+
+  /* ================= CONTACT (contact.md) ================= */
+  $("#links").innerHTML = contact.items.map(r => {
+    const m = r.meta, link = safe(m.link);
+    const inner = `<span class="lr-k">${esc(r.name)}</span><span class="lr-v">${esc(m.value || "")}</span>`;
+    return link ? `<a class="link-row glow"${linkAttrs(link)}>${inner}<span class="lr-go" aria-hidden="true">${isExternal(link) ? "↗" : "→"}</span></a>`
+      : `<div class="link-row">${inner}</div>`;
+  }).join("");
+  $("#contact-actions").innerHTML = [["primary", "btn btn-primary"], ["secondary", "btn btn-ghost"]].map(([k, cls]) => {
+    const b = pair(contact.meta[k]), link = b && safe(b.link);
+    return link ? `<a${linkAttrs(link)} class="${cls}">${esc(b.text)}${k === "primary" ? ' <span aria-hidden="true">→</span>' : ""}</a>` : "";
+  }).join("");
 
   /* ================= LIGHT / DARK ================= */
   const root = document.documentElement, darkQ = matchMedia("(prefers-color-scheme: dark)");
@@ -139,9 +246,9 @@
   /* ================= CLEAN URLS: /skills instead of /#stack ================= */
   // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
   // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
-  const PATHS = { home: "/", work: "/work-log", stack: "/skills", notes: "/notes", contact: "/contact" };
+  const PATHS = { home: "/", work: "/work-log", certs: "/certifications", stack: "/skills", notes: "/notes", contact: "/contact" };
   const ALIAS = { "": "home", home: "home", profile: "home", about: "home", cloudshell: "home", terminal: "home", shell: "home",
-    "work-log": "work", work: "work", worklog: "work", skills: "stack", stack: "stack",
+    "work-log": "work", work: "work", worklog: "work", certifications: "certs", certs: "certs", credentials: "certs", skills: "stack", stack: "stack",
     notes: "notes", "field-notes": "notes", "cheat-sheets": "notes", cheatsheets: "notes", contact: "contact" };
   const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
   let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL and the dock alone
@@ -153,7 +260,8 @@
     history[push ? "pushState" : "replaceState"](null, "", p);
   }
   function goTo(id, { push = true, smooth = true } = {}) {
-    const el = $("#" + id); if (!el) return;
+    let el = $("#" + id);
+    if (!el || el.hidden) { id = "home"; el = $("#home"); }
     el.scrollIntoView(smooth ? scrollOpts : { behavior: "auto", block: "start" });
     setPath(id, { push, force: true });
     mark(id);
