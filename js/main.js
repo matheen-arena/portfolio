@@ -175,7 +175,7 @@
     $("#cert-list").innerHTML = certs.items.map(c => {
       const m = c.meta, link = safe(m.link), logo = m.logo && /^(assets\/|https:\/\/)/.test(m.logo) ? m.logo : window.SkillIcon.src(m.issuer || "") || "";
       const tag = link ? "a" : "div";
-      const dates = [m.issued && `Issued ${m.issued}`, m.expires && `Expires ${m.expires}`].filter(Boolean).map(esc).join(" · ");
+      const dates = [m.issued && `Issued: ${m.issued}`, m.expires && `Expires: ${m.expires}`].filter(Boolean).map(esc).join(" · ");
       return `<${tag} class="cert glow reveal"${link ? linkAttrs(link) : ""}>
         <span class="cert-logo">${logo ? `<img src="${esc(logo)}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" /><path d="m9.2 9 1.9 1.9 3.7-3.8" /><path d="M8.6 13.4 7.3 21l4.7-2.4 4.7 2.4-1.3-7.6" /></svg>`}</span>
         <span class="cert-body">
