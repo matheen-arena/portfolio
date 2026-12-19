@@ -21,6 +21,6 @@
 ## Call-out
 - window: ~/lets-talk.sh
 - text: Want to build and maintain **secure cloud solutions** in the age of AI?
-- tags: AWS, Terraform, EKS, Observability, AI agents
+- tags: AWS, DevOps, Terraform, EKS, Observability, AI agents
 - button: Let's talk
 - link: mailto:matheenroy@gmail.com
