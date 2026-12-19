@@ -4,9 +4,10 @@ Personal site for **Abdul Matheen**, Cloud & Platform Engineer.
 
 Plain HTML, CSS and JavaScript with no build step and no frameworks. "Platform blueprint" theme: a blueprint grid, Space Grotesk / Inter / JetBrains Mono, light and dark.
 
-- **Dock**: a floating glass dock at the bottom (Home, Work log, Skills, Field notes, Contact, light/dark). It marks the section you're in.
+- **Dock**: a floating glass dock at the bottom (Home, Work log, Certifications, Skills, Field notes, Contact, light/dark). It marks the section you're in.
 - **Home**: name, role, summary, location and availability (Available, Onsite, Remote, Hybrid), the "secure cloud solutions" call-out styled as a terminal prompt, and a live **platform topology** (the main tools wired to a hub, with packets flowing along the edges).
 - **Work log**: a `git log --graph` style timeline. Each company is a branch with its role, dates and location; each project is a commit card with domain, status (Running / Completed), tech icons, and an expandable list of activities and the full tech stack.
+- **Certifications**: one card per certification (issuer, dates, credential ID, logo), each linking to its verification page.
 - **Skills**: one card per group from `content/stack.md`, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use brand marks (`assets/icons/`).
 - **Field notes**: cards linking to the cheat sheets (eks, docker, argocd and terraform .matheenaiops.com) and the daily news page (updates.matheenaiops.com).
 - **Contact**: email, phone, LinkedIn and GitHub.
@@ -17,7 +18,7 @@ The earlier cockpit theme is preserved on the `backup/cockpit-theme` branch; the
 
 AWS service icons are the AWS Architecture Icons; other logos come from Iconify, Devicon, LobeHub, thesvg, Simple Icons, Google Cloud's icon set and Grafana's own repositories. All marks belong to their owners.
 
-Sections have clean URLs with no `#`: `/work-log`, `/skills`, `/notes` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
+Sections have clean URLs with no `#`: `/work-log`, `/certifications`, `/skills`, `/notes` and `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
 
 ## Run locally
 
@@ -32,10 +33,18 @@ Double-click `preview.bat` (Windows) or run `./preview.sh` (macOS / Linux). Eith
 
 ## Editing content
 
-- **Work log** and **Skills** content lives in `content/worklog.md` and `content/stack.md`. See [`content/USAGE.md`](content/USAGE.md) for the format.
-- Other text (home, field notes, contact) is in `index.html`. The tools in the home topology are listed in `js/main.js` (search for `WANT`).
-- Skill icons are mapped in `js/icons.js`.
-- Colours and fonts are CSS variables at the top of `styles.css` (light and dark).
+All text on the site comes from the Markdown files in `content/`, so content changes never need code changes. See [`content/USAGE.md`](content/USAGE.md) for every field.
+
+| File | Section |
+| --- | --- |
+| `content/profile.md` | Home (name, tagline, summary, availability, buttons, topology tools, call-out) |
+| `content/worklog.md` | Work log (roles, projects, activities, tech stack) |
+| `content/certifications.md` | Certifications (hidden until it has entries) |
+| `content/stack.md` | Skills (groups, skills, optional per-skill icons) |
+| `content/notes.md` | Field notes cards |
+| `content/contact.md` | Contact (rows and buttons) |
+
+Only the page `<title>` and the link-preview description stay in `index.html`, because search engines and chat apps read them before any script runs. Colours and fonts are CSS variables at the top of `styles.css`.
 
 ## Deploying changes
 

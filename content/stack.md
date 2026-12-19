@@ -2,6 +2,12 @@
 
 <!-- Edit this file to update the Skills section. See content/USAGE.md for the format. -->
 <!-- Colours: orange, blue, green, amber, purple, pink, grey, cyan, lime, red. -->
+<!-- A skill can set its own icon: "- Name | path/to/icon.svg". Without one, a known icon or a lettered tile is used. -->
+
+<!-- Section header. {tools} and {groups} are replaced with the counts. -->
+- title: Skills
+- command: kubectl get tools -A
+- intro: {tools} tools across {groups}.
 
 ## Cloud Platform
 color: cyan

@@ -3,6 +3,11 @@
 <!-- Edit this file to update the Work log section. See content/USAGE.md for the format. -->
 <!-- Roles and projects appear on the site in the same order as in this file. -->
 
+<!-- Section header. {roles} and {projects} are replaced with the counts. -->
+- title: Work log
+- command: git log --graph
+- intro: {roles} · {projects}. Open a project to see what I did.
+
 ## Cloud and Platform Engineer | zeb
 - when: May 2026 – Present
 - where: Chennai, India

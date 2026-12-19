@@ -39,14 +39,21 @@
   const norm = name => name.toLowerCase().replace(/\(.*?\)/g, "").trim().replace(/^(amazon|aws)\s+(?=\S)/, "").replace(/[^a-z0-9]/g, "");
   const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // Icons set in content/stack.md ("- Name | path/to/icon.svg") take priority over the built-in map.
+  const EXTRA = {};
+  const lookup = name => EXTRA[norm(name)] || MAP[norm(name)];
+
   // HTML for one icon. `strict` = return "" when there is no real icon (used for tech-stack chips).
   function icon(name, { strict = false } = {}) {
-    const k = norm(name), src = MAP[k];
+    const k = norm(name), src = lookup(name);
     if (src) return `<img class="ico${src.startsWith(BRAND) ? " ico-brand" : ""}" src="${src}" alt="" loading="lazy" decoding="async" />`;
     if (strict) return "";
     const [txt, bg] = TILES[k] || [name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "?", "#545b64"];
     return `<span class="ico ico-tile" style="background:${bg}" aria-hidden="true">${esc(txt)}</span>`;
   }
 
-  window.SkillIcon = { icon, has: name => !!MAP[norm(name)], src: name => MAP[norm(name)] || null };
+  window.SkillIcon = {
+    icon, has: name => !!lookup(name), src: name => lookup(name) || null,
+    add: map => Object.entries(map || {}).forEach(([name, src]) => { if (/^(assets\/|https:\/\/)/.test(src)) EXTRA[norm(name)] = src; })
+  };
 })();
