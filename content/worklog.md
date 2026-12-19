@@ -77,7 +77,7 @@
 
 - [SCM] Analysed and migrated **2,100+ projects** from GitLab to GitHub and established standardized multi-environment deployment workflows across Development, QA, UAT, and Production, with approval gates and code quality controls.
 - [CI/CD & DEVSECOPS] Built centralized **GitHub Actions** pipelines integrating AWS and **ServiceNow**, embedding security and quality checks, automated deployment controls, and environment-specific release automation to streamline software delivery.
-- [AWS] Deployed and managed self-hosted **GitHub Actions Runner Controller (ARC)** on EKS with event-driven autoscaling, efficiently handling peak build workloads, reducing job wait times, and ensuring reliable CI/CD execution across multiple development teams.
+- [AWS] Deployed and managed self-hosted **GitHub Actions Runner Controller (ARC)** on EKS with autoscaling, efficiently handling peak build workloads, reducing job wait times, and ensuring reliable CI/CD execution across the enterprise.
 - [CI/CD]	Optimized CI/CD pipeline execution time from **15 to 3 mins** and while **owning CI/CD workflow onboarding, pipeline configuration, and end-to-end production deployment execution and support** to development teams, enabling standardized release processes, troubleshooting deployment issues, and improving deployment reliability across environments.
 - [COST] Reduced CI/CD runner infrastructure costs by **80%** by migrating from GitLab EC2 runners to self-hosted GitHub Actions Runner Controller (ARC) on Amazon EKS, while maintaining runner reliability, scalability, and production operations.
 
