@@ -49,10 +49,6 @@
 - GCP, Google Cloud: assets/icons/brand/googlecloud.svg
 - Cloud Run: assets/icons/brand/cloudrun.svg
 
-## Containers and Kubernetes
-- Docker: assets/icons/brand/docker.svg
-- Kubernetes: assets/icons/brand/kubernetes.svg
-
 ## Infrastructure as Code
 - Terraform: assets/icons/brand/terraform.svg
 
