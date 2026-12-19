@@ -35,7 +35,7 @@
     for (const line of lines(text)) {
       let m;
       if ((m = line.match(/^##\s+(.+?)\s*\|\s*(.+)$/)) && !line.startsWith("###")) {
-        job = { title: m[1], company: m[2], when: "", where: "", badge: "", projects: [] };
+        job = { title: m[1], company: m[2], when: "", where: "", badge: "", branch: "", projects: [] };
         jobs.push(job); project = null;
       } else if ((m = line.match(/^###\s+(.+)$/)) && job) {
         project = { name: m[1], domain: "", status: "", stack: [], items: [] };
@@ -48,7 +48,7 @@
         else if (project && k === "domain") project.domain = v;
         else if (project && k === "status") project.status = v;
         else if (project && k === "stack") project.stack = v.split(/\s*[,·]\s*/).filter(Boolean);
-        else if (!project && ["when", "where", "badge"].includes(k)) job[k] = v;
+        else if (!project && ["when", "where", "badge", "branch"].includes(k)) job[k] = v;
       }
     }
     return { meta, jobs };

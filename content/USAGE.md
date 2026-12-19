@@ -144,6 +144,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | `## Cloud and Platform Engineer \| zeb` | The company heading in the timeline (company, role, dates, location). The `\|` separates title from company. |
 | `- when: May 2026 – Present` | The company's dates, shown under its heading in the timeline |
 | `- where: Chennai, India` | The role's location, under its heading |
+| `- branch: avasoft` | Optional. The small git-branch label above the company name. Without it, the label is the company name in lower case with hyphens ("Stellar Innovations" → `stellar-innovations`). Orange for the current role, blue for the others. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
 | `### AWS Enterprise Grafana & OTEL Implementation` | One project card in the timeline, in file order. The first project opens by default. |
 | `- domain: Retail` | The domain pill on the project card |
@@ -232,11 +233,19 @@ color: blue
 
 | Line | Where it shows |
 | --- | --- |
-| `## Cloud Platform` | One skill card. Cards stack in columns; a card with more than 12 skills spans the full width. |
+| `## Cloud Platform` | One skill card (see *How the cards are arranged* below) |
 | `color: cyan` | The card's dot and hover border |
 | `### AWS` | A sub-group heading inside the card, with its own icon (looked up in `icons.md` by its name) and its own count |
 | `- EKS` | One skill (icon + name) |
 | `- Foo \| assets/icons/brand/foo.svg` | A skill with its own icon, without touching `icons.md` (see below) |
+
+### How the cards are arranged
+
+1. Cards with **more than 12 skills** span the full width, at the top (today: Cloud Platform).
+2. All other cards are placed **one by one, in the order of their `##` blocks**, each into **whichever column is shortest at that moment**. The height is measured for real, so a card with more skills counts as taller. This keeps the columns level however many cards you add.
+3. The number of columns follows the screen: **3** on desktop, **2** on mid-size screens, **1** on phones (each column at least 300 px wide). The layout is redone automatically when the window is resized and while someone searches, so search results also pack neatly.
+
+So a **new card added at the end of the file goes under the currently shortest column**, and its position among the others follows its place in the file: the first cards fill the top row left to right, later ones drop into the gaps.
 
 Order in the file = order on the site. Delete a line to remove a skill; delete a `##` block (up to the next `##`) to remove a card; delete a `###` line and its skills to remove a sub-group.
 
