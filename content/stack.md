@@ -2,15 +2,17 @@
 
 <!-- Edit this file to update the Skills section. See content/USAGE.md for the format. -->
 <!-- Colours: orange, blue, green, amber, purple, pink, grey, cyan, lime, red. -->
-<!-- A skill can set its own icon: "- Name | path/to/icon.svg". Without one, a known icon or a lettered tile is used. -->
+<!-- Icons come from content/icons.md. A skill can also set its own: "- Name | path/to/icon.svg". -->
+<!-- "### Sub-group" (optional) splits a group, e.g. by cloud provider. All counts are worked out automatically. -->
 
-<!-- Section header. {tools} and {groups} are replaced with the counts. -->
+<!-- Section header. The skills search box is shown under the title. -->
 - title: Skills
 - command: kubectl get tools -A
-- intro: {tools} tools across {groups}.
 
 ## Cloud Platform
 color: cyan
+
+### AWS
 - AWS
 - EKS
 - ECS
@@ -20,10 +22,6 @@ color: cyan
 - RDS
 - OpenSearch
 - Networking
-- Docker
-- Containers
-- GCP
-- Cloud Run
 - AWS Batch
 - Aurora
 - EFS
@@ -41,6 +39,14 @@ color: cyan
 - AWS Config
 - SCPs
 - AWS WAF
+
+### Google Cloud
+- GCP
+- Cloud Run
+
+### Containers
+- Docker
+- Containers
 
 ## Infrastructure as Code
 color: purple

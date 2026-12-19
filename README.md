@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript with no build step and no frameworks. "Platform b
 - **Home**: name, role, summary, location and availability (Available, Onsite, Remote, Hybrid), the "secure cloud solutions" call-out styled as a terminal prompt, and a live **platform topology** (the main tools wired to a hub, with packets flowing along the edges).
 - **Work log**: a `git log --graph` style timeline. Each company is a branch with its role, dates and location; each project is a commit card with domain, status (Running / Completed), tech icons, and an expandable list of activities and the full tech stack.
 - **Certifications**: one card per certification (issuer, dates, credential ID, logo), each linking to its verification page.
-- **Skills**: one card per group from `content/stack.md`, every skill with its icon. AWS services use the official AWS Architecture Icons; other tools use brand marks (`assets/icons/`).
+- **Skills**: a live search box, then one card per group from `content/stack.md` (Cloud Platform split by provider: AWS, Google Cloud, Containers), every skill with its icon. All counts are worked out from the files. AWS services use the official AWS Architecture Icons; other tools use brand marks (`assets/icons/`).
 - **Field notes**: cards linking to the cheat sheets (eks, docker, argocd and terraform .matheenaiops.com) and the daily news page (updates.matheenaiops.com).
 - **Contact**: email, phone, LinkedIn and GitHub.
 
@@ -40,7 +40,8 @@ All text on the site comes from the Markdown files in `content/`, so content cha
 | `content/profile.md` | Home (name, tagline, summary, availability, buttons, topology tools, call-out) |
 | `content/worklog.md` | Work log (roles, projects, activities, tech stack) |
 | `content/certifications.md` | Certifications (hidden until it has entries) |
-| `content/stack.md` | Skills (groups, skills, optional per-skill icons) |
+| `content/stack.md` | Skills (cards, provider sub-groups, skills) |
+| `content/icons.md` | Which icon every tool name shows |
 | `content/notes.md` | Field notes cards |
 | `content/contact.md` | Contact (rows and buttons) |
 
