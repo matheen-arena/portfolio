@@ -7,7 +7,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  window.SkillIcon.add(stack.icons);
+  window.SkillIcon.add(CONTENT.icons);   // content/icons.md
+  window.SkillIcon.add(stack.icons);     // "- Name | path" lines in content/stack.md win
   const icon = (name, o) => window.SkillIcon.icon(name, o);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollOpts = { behavior: reduceMotion ? "auto" : "smooth", block: "start" };
@@ -189,11 +190,56 @@
   }
 
   /* ================= SKILLS (stack.md) ================= */
-  $("#skills").innerHTML = CONTENT.groups.map(g => `
-    <article class="sk glow reveal${g.items.length > 12 ? " sk-wide" : ""}" style="--c:${esc(g.c)}">
+  // Every number here is counted from stack.md: skills per group, per sub-group and in total.
+  const skillLi = n => `<li data-skill="${esc(n.toLowerCase())}">${icon(n)}<span>${esc(n)}</span></li>`;
+  $("#skills").innerHTML = CONTENT.groups.map(g => {
+    const named = g.subs.some(x => x.name);
+    const body = named
+      ? g.subs.map(x => `<div class="sk-sub" data-sub="${esc((g.name + " " + x.name).toLowerCase())}">
+          <h4>${x.name ? icon(x.name, { strict: true }) : ""}<span>${esc(x.name || "Other")}</span><span class="sk-n">${x.items.length}</span></h4>
+          <ul>${x.items.map(skillLi).join("")}</ul></div>`).join("")
+      : `<ul>${g.items.map(skillLi).join("")}</ul>`;
+    return `
+    <article class="sk glow reveal${g.items.length > 12 ? " sk-wide" : ""}" style="--c:${esc(g.c)}" data-group="${esc(g.name.toLowerCase())}">
       <header><span class="sk-dot" aria-hidden="true"></span><h3>${esc(g.name)}</h3><span class="sk-n">${g.items.length}</span></header>
-      <ul>${g.items.map(s => `<li>${icon(s)}<span>${esc(s)}</span></li>`).join("")}</ul>
-    </article>`).join("");
+      ${body}
+    </article>`;
+  }).join("") + `<p class="sk-empty" id="skill-empty" hidden></p>`;
+
+  // Skills search: matches skill names, and group / sub-group names (e.g. "aws" or "observability").
+  if (allSkills.length) {
+    $('[data-head="stack"]').insertAdjacentHTML("beforeend", `
+      <label class="skill-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <input id="skill-q" type="search" placeholder="Search ${allSkills.length} skills…" aria-label="Search skills" autocomplete="off" spellcheck="false" />
+        <span class="skill-hits" id="skill-hits" aria-live="polite"></span><kbd aria-hidden="true">/</kbd>
+      </label>`);
+    const q = $("#skill-q");
+    q.addEventListener("input", () => {
+      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = hay => words.every(w => hay.includes(w));
+      let shown = 0;
+      $$("#skills .sk").forEach(card => {
+        let inCard = 0;
+        const blocks = $$(".sk-sub", card).length ? $$(".sk-sub", card) : [card];
+        blocks.forEach(bl => {
+          const ctx = (bl.dataset.sub || card.dataset.group) + " ";
+          let n = 0;
+          $$("li", bl).forEach(li => { const on = !words.length || hit(ctx + li.dataset.skill); li.hidden = !on; if (on) n++; });
+          if (bl !== card) bl.hidden = n === 0;
+          inCard += n;
+        });
+        card.hidden = inCard === 0; shown += inCard;
+      });
+      $("#skill-hits").textContent = words.length ? `${shown} of ${allSkills.length}` : "";
+      const empty = $("#skill-empty");
+      empty.hidden = shown > 0;
+      empty.textContent = shown ? "" : `No skills match “${q.value.trim()}”.`;
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); q.focus({ preventScroll: true }); $("#stack").scrollIntoView(scrollOpts); }
+    });
+  }
 
   /* ================= FIELD NOTES (notes.md) ================= */
   $("#note-list").innerHTML = notes.items.map(n => {

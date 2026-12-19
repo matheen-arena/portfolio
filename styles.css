@@ -33,6 +33,7 @@
 
 /* ================= BASE ================= */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
@@ -270,6 +271,21 @@ a.cert:hover .cert-go span { display: inline-block; transform: translate(2px, -2
 .sk li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; font-size: 14px; font-weight: 500; transition: background .15s; }
 .sk li:hover { background: var(--line-2); }
 
+.sk-sub + .sk-sub { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.sk-sub h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 600 14px/1.2 var(--mono); color: var(--fg); letter-spacing: .02em; }
+.sk-sub h4 .ico { width: 22px; height: 22px; }
+.sk-sub h4 .sk-n { margin-left: 6px; }
+.sk-empty { margin: 8px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); text-align: center; column-span: all; }
+.skill-search { display: flex; align-items: center; gap: 10px; max-width: 520px; height: 50px; margin-top: 22px; padding: 0 14px 0 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); cursor: text; transition: border-color .2s, box-shadow .2s; }
+.skill-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.skill-search svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.skill-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--fg); font: 500 16px var(--sans); }
+.skill-search input::placeholder { color: var(--faint); }
+.skill-hits { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.skill-search kbd { padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; font: 500 12px var(--mono); color: var(--faint); }
+.skill-search:focus-within kbd { display: none; }
+
 /* ================= FIELD NOTES ================= */
 .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .note { display: flex; flex-direction: column; gap: 6px; padding: 22px; min-height: 230px; border: 1px solid var(--line); border-radius: var(--r);
@@ -331,6 +347,7 @@ a.cert:hover .cert-go span { display: inline-block; transform: translate(2px, -2
   .proj-icons { display: none; }
   .acts li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .skills { columns: 1; }
+  .skill-search kbd { display: none; }
   .certs { grid-template-columns: minmax(0, 1fr); }
   .sk ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .notes { grid-template-columns: minmax(0, 1fr); }

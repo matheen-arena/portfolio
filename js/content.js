@@ -57,13 +57,17 @@
   /* ---------- stack.md ---------- */
   const COLORS = { orange: "#ff5b2e", cyan: "#4fd8ee", lime: "#c4f25a", red: "#ff3b4e", blue: "#8ab4ff", green: "#7cf7c1", amber: "#f5c542", purple: "#c79bff", pink: "#ff7ab6", grey: "#c9c4ba", gray: "#c9c4ba", bone: "#c9c4ba" };
 
+  // "## Group" starts a card; "### Sub-group" (optional) splits a card, e.g. by cloud provider.
+  // Skills: "- Name" or "- Name | path/to/icon.svg". Counts are always worked out from these lines.
   function parseStack(text) {
     const groups = [], meta = {}, icons = {};
-    let g = null;
+    let g = null, sub = null;
     for (const line of lines(text)) {
       let m;
-      if ((m = line.match(/^##\s+(.+)$/)) && !line.startsWith("###")) {
-        g = { name: m[1], c: COLORS.grey, items: [] };
+      if ((m = line.match(/^###\s+(.+)$/)) && g) {
+        sub = { name: m[1], items: [] }; g.subs.push(sub);
+      } else if ((m = line.match(/^##\s+(.+)$/))) {
+        g = { name: m[1], c: COLORS.grey, items: [], subs: [] }; sub = null;
         groups.push(g);
       } else if ((m = line.match(/^colou?r\s*:\s*(\S+)/i)) && g) {
         const v = m[1].toLowerCase();
@@ -71,13 +75,24 @@
       } else if (!g && (m = field(line))) {
         meta[m[0]] = m[1];
       } else if ((m = line.match(/^-\s+(.+)$/)) && g) {
-        // "- Name" or "- Name | path/to/icon.svg"
         const [name, src] = m[1].split(/\s*\|\s*/);
-        g.items.push(name);
+        if (!sub) { sub = { name: "", items: [] }; g.subs.push(sub); }
+        sub.items.push(name); g.items.push(name);
         if (src) icons[name] = src;
       }
     }
+    groups.forEach(x => { x.subs = x.subs.filter(s => s.items.length); });
     return { meta, groups: groups.filter(x => x.items.length), icons };
+  }
+
+  /* ---------- icons.md ----------  "- Name, Other name: path"  or  "- Name: tile Ab #0a8fdc" */
+  function parseIcons(text) {
+    const map = {};
+    for (const line of lines(text)) {
+      const m = line.match(/^-\s*(.+?)\s*:\s+(\S.*)$/);
+      if (m) map[m[1]] = m[2];
+    }
+    return map;
   }
 
   const get = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(url + " " + r.status); return r.text(); });
@@ -86,13 +101,15 @@
 
   // Resolves to everything the page needs. A file that fails to load gives empty data, so the rest still works.
   window.loadContent = () => Promise.all([
+    load("icons.md", parseIcons, {}),
     load("profile.md", parseDoc, EMPTY),
     load("worklog.md", parseWorklog, { meta: {}, jobs: [] }),
     load("certifications.md", parseDoc, EMPTY),
     load("stack.md", parseStack, { meta: {}, groups: [], icons: {} }),
     load("notes.md", parseDoc, EMPTY),
     load("contact.md", parseDoc, EMPTY)
-  ]).then(([profile, work, certs, stack, notes, contact]) => ({
+  ]).then(([icons, profile, work, certs, stack, notes, contact]) => ({
+    icons,
     profile, work, certs, stack, notes, contact,
     jobs: work.jobs, groups: stack.groups,
     inline, esc, list, pair

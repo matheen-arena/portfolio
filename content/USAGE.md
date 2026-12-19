@@ -7,7 +7,8 @@
 | `content/profile.md` | **Home**: name, tagline, summary, location, availability, email, main button, the tools in the topology, and the "Let's talk" call-out |
 | `content/worklog.md` | **Work log**: every role, project, activity and **tech stack** |
 | `content/certifications.md` | **Certifications**: one card per certification, each linking to its verification page. The section and its dock icon stay hidden while the file has none. |
-| `content/stack.md` | **Skills**: groups, skills and (optionally) each skill's icon |
+| `content/stack.md` | **Skills**: cards, optional sub-groups (e.g. per cloud provider) and skills |
+| `content/icons.md` | **Icons**: which picture each tool name shows, everywhere on the site |
 | `content/notes.md` | **Field notes**: the cheat-sheet and daily-news cards |
 | `content/contact.md` | **Contact**: heading, contact rows and the two buttons |
 
@@ -30,7 +31,7 @@ Sections are numbered automatically in page order (01, 02, …), skipping any th
 | --- | --- |
 | `- title: Work log` | The big section title (and the dock tooltip). In `contact.md`, `**bold**` words are shown in the accent colour. |
 | `- command: git log --graph` | The small terminal-style line above the title, after the section number |
-| `- intro: …` | The line under the title. Counts can be inserted: `{roles}`, `{projects}` in worklog; `{tools}`, `{groups}` in stack; `{count}` in certifications and notes. |
+| `- intro: …` | The line under the title. Counts can be inserted: `{roles}`, `{projects}` in worklog; `{tools}`, `{groups}` in stack; `{count}` in certifications and notes. In Skills the search box sits under the title, so no intro is needed. |
 
 ---
 
@@ -45,7 +46,7 @@ Sections are numbered automatically in page order (01, 02, …), skipping any th
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com        ← the second button
 - button: See the work | #work       ← the main (orange) button
-- topology: AWS, EKS, ECS, Terraform, …   ← tools around the hub, in order; each needs an icon (see stack.md)
+- topology: AWS, EKS, ECS, Terraform, …   ← tools around the hub, in order; each needs an icon in icons.md
 
 ## Call-out
 - window: ~/lets-talk.sh             ← the terminal window title
@@ -166,45 +167,118 @@ Order matters: things appear on the site in the same order as in the file (top t
 
 ---
 
-## `stack.md`
+## Skills and icons (`stack.md` + `icons.md`)
 
-### Pattern
+Two files work together:
+
+- **`stack.md`** says *which* skills you have and how they are grouped.
+- **`icons.md`** says *which picture* each tool name shows. It is used everywhere a tool appears: the Skills cards, the tech-stack chips and icons in the work log, the home-page topology, and the sub-group headings (e.g. "AWS").
+
+### `stack.md` pattern
 
 ```markdown
-## <Cluster name>
-color: <colour>                ← optional: the colour of the group's dot and hover border
-- <Skill>
-- <Skill>
+## Cloud Platform              ← a skill card (group)
+color: cyan                    ← optional accent colour: orange, blue, green, amber, purple, pink, grey, cyan, lime, red, or #hex
+
+### AWS                        ← optional sub-group inside the card (e.g. per cloud provider)
+- EKS                          ← one skill
+- Lambda
+
+### Google Cloud
+- GCP
+- Cloud Run
+
+## Project Management          ← a card with no sub-groups
+color: blue
+- Jira
+- Confluence
 ```
 
-### What each line becomes
-
-| Line in the file | Where it shows on the site |
+| Line | Where it shows |
 | --- | --- |
-| `## Observability` | One group card in the Skills section |
-| `color: green` | The group's accent colour (dot and hover border). Optional. |
-| `- Grafana Loki` | One skill tile (icon + name) in that group |
-| `- Jira \| assets/icons/brand/jira.svg` | A skill with its own icon |
+| `## Cloud Platform` | One skill card. Cards stack in columns; a card with more than 12 skills spans the full width. |
+| `color: cyan` | The card's dot and hover border |
+| `### AWS` | A sub-group heading inside the card, with its own icon (looked up in `icons.md` by its name) and its own count |
+| `- EKS` | One skill (icon + name) |
+| `- Foo \| assets/icons/brand/foo.svg` | A skill with its own icon, without touching `icons.md` (see below) |
 
-### Rules
+Order in the file = order on the site. Delete a line to remove a skill; delete a `##` block (up to the next `##`) to remove a card; delete a `###` line and its skills to remove a sub-group.
 
-- Groups appear in file order, and skills in file order inside each group. A group with more than 12 skills spans the full width.
-- **Icons are picked automatically from the skill name** (`js/icons.js`): AWS services use the official AWS Architecture Icons, other tools use their own logos. "Amazon EKS", "AWS EKS" and "EKS" all find the same icon. A skill with no known icon gets a lettered tile, so nothing breaks.
-- **To give a skill its own icon**, add the SVG under `assets/icons/` and write the skill as `- Name | path`, e.g. `- Jira | assets/icons/brand/jira.svg`. This also works for tools used only in a project's `stack:` or in the topology: list them here with an icon.
-- A group with no skills is skipped.
-
-### Common edits
-
-**Add a skill:** add a `- Skill` line under the right cluster. **Remove** one by deleting its line.
-
-**Add a group:**
+### `icons.md` pattern
 
 ```markdown
-## Messaging
-color: purple
-- Kafka
-- SQS
+- EKS: assets/icons/aws/eks.svg                       ← name: picture
+- Grafana Loki, Loki: assets/icons/brand/grafanaloki.svg   ← several names can share one picture
+- Logz.io: tile Lz #0a8fdc                            ← no logo? a lettered tile: letters (1–3), then a colour
 ```
+
+**How a name finds its icon.** The site compares names loosely: upper/lower case, spaces and punctuation are ignored, anything in `(brackets)` is ignored, and a leading `Amazon ` or `AWS ` is ignored. So `EKS`, `Amazon EKS`, `AWS EKS` and `eks` all use the `EKS` line, and `AWS IAM Identity Center` uses `IAM Identity Center`. If two places define the same name, a `- Name | path` line in `stack.md` wins over `icons.md`.
+
+**No icon? Nothing breaks.** A name with no line anywhere shows a grey tile with its initials (e.g. "Kafka" → `K`). In the work log's tech-stack chips, a tool without an icon simply shows its name.
+
+### Step by step: add a new skill with an icon
+
+Example: adding **Kafka** to a "Messaging" card.
+
+1. **Get the logo** as an SVG (PNG works too). Good official sources:
+   - AWS services: the AWS Architecture Icons package (aws.amazon.com/architecture/icons). Use the 48 px SVG from the `Arch_…` folder.
+   - Other tools: the vendor's own brand / press page, or Simple Icons (simpleicons.org) and Iconify (icon-sets.iconify.design, the "logos" set) for ready-made SVGs.
+2. **Save it** in the repo:
+   - AWS services → `assets/icons/aws/`
+   - everything else → `assets/icons/brand/`
+
+   Use a short lower-case file name, e.g. `assets/icons/brand/kafka.svg`.
+3. **Tell the site which name uses it.** Add one line to `content/icons.md`, under a fitting heading:
+
+   ```markdown
+   - Kafka, Apache Kafka: assets/icons/brand/kafka.svg
+   ```
+
+4. **Add the skill** to `content/stack.md`:
+
+   ```markdown
+   ## Messaging
+   color: purple
+   - Kafka
+   ```
+
+5. **Preview, then commit and push** (see *After editing* below).
+
+Shortcut for a one-off: skip step 3 and write the path next to the skill in `stack.md`: `- Kafka | assets/icons/brand/kafka.svg`. Use `icons.md` when the same tool also appears in a project's `stack:` line or the topology, so every place shows the same logo.
+
+**AWS icons vs. other logos.** Files under `assets/icons/aws/` are shown edge-to-edge (they already have their coloured square), and in the topology they fill the whole circle. All other logos sit on a light rounded tile so they stay readable in dark mode.
+
+### Use the same icons elsewhere
+
+- **Project tech stack** (`worklog.md`, `- stack: …`): each tool name is looked up in `icons.md`. Add a line there to give a stack item its logo.
+- **Home topology** (`profile.md`, `- topology: …`): only tools that have an icon are drawn, in the order listed.
+- **Cards** (`notes.md`, `certifications.md`): use their own `- logo:` field.
+
+---
+
+## Counts are automatic
+
+You never type a number. Every count is worked out from the files each time the page loads, so adding or removing a line updates it straight away:
+
+| Shown on the site | Counted from |
+| --- | --- |
+| "3 roles · 7 projects" (Work log intro) | `##` roles and `###` projects in `worklog.md` (the `{roles}` and `{projects}` placeholders) |
+| "3 projects" under a company | that role's `###` projects |
+| "6 activities" on a project | that project's `- [TAG] …` lines |
+| "Tech stack · 13" | the items on that project's `- stack:` line |
+| "Search 56 skills…" and "6 of 56" | every `- skill` line in `stack.md` |
+| The number on each skill card and sub-group | the skills under that `##` / `###` |
+| Section numbers 01, 02, … | the order of the sections, skipping hidden ones |
+| Certifications `{count}`, Field notes `{count}` | the `##` blocks in those files |
+
+---
+
+## How the site reads these files
+
+- `index.html` is only the layout. When a visitor opens the page, `js/content.js` downloads every file in this folder, `js/icons.js` loads `icons.md`, and `js/main.js` builds the sections from the data.
+- The files are fetched fresh on every visit, so a content change shows as soon as GitHub Pages has published it. No cache-tag bump is needed for content.
+- If a file has a mistake, only that part is affected: an unknown line is ignored, a missing icon becomes a lettered tile, and a missing file leaves its section empty instead of breaking the page.
+- Skills search matches skill names and also card / sub-group names, so searching "aws" lists every AWS service and "observability" lists that card.
 
 ---
 
