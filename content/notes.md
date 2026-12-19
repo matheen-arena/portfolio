@@ -35,5 +35,5 @@
 - kind: Daily news
 - link: https://updates.matheenaiops.com
 - logo: assets/icons/updates.svg
-- description: News, releases and blogs for AWS, Kubernetes, Argo CD, Grafana and Terraform
+- description: News, releases and blogs for AWS, Kubernetes, Argo CD, Grafana and Terraform, plus security news from The Hacker News
 - wide: yes
