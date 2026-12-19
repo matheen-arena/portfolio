@@ -259,10 +259,13 @@ a.cert:hover .cert-go span { display: inline-block; transform: translate(2px, -2
 
 /* ================= SKILLS ================= */
 /* masonry: cards keep their own height and stack in columns */
-.skills { columns: 3 300px; column-gap: 16px; }
-.sk { display: block; break-inside: avoid; margin-bottom: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); transition: border-color .2s, transform .25s; }
+/* skill cards: wide ones on top, the rest packed into the shortest column (see packSkills in main.js) */
+.skills { display: block; }
+.sk-cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; align-items: start; }
+.sk-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.sk { display: block; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); transition: border-color .2s, transform .25s; }
 .sk:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); transform: translateY(-3px); }
-.sk-wide { column-span: all; }
+.sk-wide { margin-bottom: 16px; }
 .sk header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .sk-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); box-shadow: 0 0 14px var(--c); }
 .sk h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
@@ -275,7 +278,7 @@ a.cert:hover .cert-go span { display: inline-block; transform: translate(2px, -2
 .sk-sub h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 600 14px/1.2 var(--mono); color: var(--fg); letter-spacing: .02em; }
 .sk-sub h4 .ico { width: 22px; height: 22px; }
 .sk-sub h4 .sk-n { margin-left: 6px; }
-.sk-empty { margin: 8px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); text-align: center; column-span: all; }
+.sk-empty { margin: 8px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); text-align: center;}
 .skill-search { display: flex; align-items: center; gap: 10px; max-width: 520px; height: 50px; margin-top: 22px; padding: 0 14px 0 16px;
   border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); cursor: text; transition: border-color .2s, box-shadow .2s; }
 .skill-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -346,7 +349,6 @@ a.cert:hover .cert-go span { display: inline-block; transform: translate(2px, -2
   .proj-body { padding: 4px 16px 18px; }
   .proj-icons { display: none; }
   .acts li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .skills { columns: 1; }
   .skill-search kbd { display: none; }
   .certs { grid-template-columns: minmax(0, 1fr); }
   .sk ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }

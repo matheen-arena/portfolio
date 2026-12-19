@@ -233,11 +233,19 @@ color: blue
 
 | Line | Where it shows |
 | --- | --- |
-| `## Cloud Platform` | One skill card. Cards stack in columns; a card with more than 12 skills spans the full width. |
+| `## Cloud Platform` | One skill card (see *How the cards are arranged* below) |
 | `color: cyan` | The card's dot and hover border |
 | `### AWS` | A sub-group heading inside the card, with its own icon (looked up in `icons.md` by its name) and its own count |
 | `- EKS` | One skill (icon + name) |
 | `- Foo \| assets/icons/brand/foo.svg` | A skill with its own icon, without touching `icons.md` (see below) |
+
+### How the cards are arranged
+
+1. Cards with **more than 12 skills** span the full width, at the top (today: Cloud Platform).
+2. All other cards are placed **one by one, in the order of their `##` blocks**, each into **whichever column is shortest at that moment**. The height is measured for real, so a card with more skills counts as taller. This keeps the columns level however many cards you add.
+3. The number of columns follows the screen: **3** on desktop, **2** on mid-size screens, **1** on phones (each column at least 300 px wide). The layout is redone automatically when the window is resized and while someone searches, so search results also pack neatly.
+
+So a **new card added at the end of the file goes under the currently shortest column**, and its position among the others follows its place in the file: the first cards fill the top row left to right, later ones drop into the gaps.
 
 Order in the file = order on the site. Delete a line to remove a skill; delete a `##` block (up to the next `##`) to remove a card; delete a `###` line and its skills to remove a sub-group.
 

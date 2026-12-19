@@ -218,7 +218,29 @@
       <header><span class="sk-dot" aria-hidden="true"></span><h3>${esc(g.name)}</h3><span class="sk-n">${g.items.length}</span></header>
       ${body}
     </article>`;
-  }).join("") + `<p class="sk-empty" id="skill-empty" hidden></p>`;
+  }).join("") + `<div class="sk-cols" id="sk-cols"></div><p class="sk-empty" id="skill-empty" hidden></p>`;
+
+  // Layout: cards with more than 12 skills span the full width at the top. The others are placed one by one,
+  // in stack.md order, into whichever column is currently shortest (by real height, so more skills = taller),
+  // which keeps the columns level however many cards there are. Re-run on resize, font load and search.
+  const packSkills = () => {
+    const wrap = $("#skills"), cols = $("#sk-cols");
+    const n = Math.max(1, Math.min(3, Math.floor((wrap.clientWidth + 16) / (300 + 16))));
+    cols.style.setProperty("--n", n);
+    const cards = $$("#skills .sk:not(.sk-wide)").sort((a, b) => a.dataset.i - b.dataset.i);
+    cols.innerHTML = "";
+    const columns = Array.from({ length: n }, () => cols.appendChild(Object.assign(document.createElement("div"), { className: "sk-col" })));
+    cards.forEach(c => {
+      if (c.hidden) { columns[0].appendChild(c); return; }
+      columns.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(c);
+    });
+    packSkills.n = n;
+  };
+  $$("#skills .sk").forEach((c, i) => { c.dataset.i = i; });
+  packSkills();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(packSkills);
+  let packTimer = 0;
+  new ResizeObserver(() => { clearTimeout(packTimer); packTimer = setTimeout(packSkills, 120); }).observe($("#skills"));
 
   // Skills search: matches skill names, and group / sub-group names (e.g. "aws" or "observability").
   if (allSkills.length) {
@@ -249,6 +271,7 @@
       const empty = $("#skill-empty");
       empty.hidden = shown > 0;
       empty.textContent = shown ? "" : `No skills match “${q.value.trim()}”.`;
+      packSkills();
     });
     document.addEventListener("keydown", e => {
       if (e.key === "/" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); q.focus({ preventScroll: true }); $("#stack").scrollIntoView(scrollOpts); }
