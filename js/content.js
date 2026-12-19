@@ -107,10 +107,11 @@
     load("certifications.md", parseDoc, EMPTY),
     load("stack.md", parseStack, { meta: {}, groups: [], icons: {} }),
     load("notes.md", parseDoc, EMPTY),
+    load("education.md", parseDoc, EMPTY),
     load("contact.md", parseDoc, EMPTY)
-  ]).then(([icons, profile, work, certs, stack, notes, contact]) => ({
+  ]).then(([icons, profile, work, certs, stack, notes, education, contact]) => ({
     icons,
-    profile, work, certs, stack, notes, contact,
+    profile, work, certs, stack, notes, education, contact,
     jobs: work.jobs, groups: stack.groups,
     inline, esc, list, pair
   }));

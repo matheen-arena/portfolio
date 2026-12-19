@@ -3,7 +3,7 @@
 
   // Every piece of text on the page comes from the Markdown files in content/ (see content/USAGE.md).
   const CONTENT = await window.loadContent();
-  const { inline, list, pair, profile, work, certs, stack, notes, contact } = CONTENT;
+  const { inline, list, pair, profile, work, certs, stack, notes, education, contact } = CONTENT;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -50,11 +50,15 @@
   const showCerts = certs.items.length > 0;
   $("#certs").hidden = !showCerts;
   $('.dock-item[data-sec="certs"]').hidden = !showCerts;
+  const showEdu = education.items.length > 0;
+  $("#edu").hidden = !showEdu;
+  $('.dock-item[data-sec="edu"]').hidden = !showEdu;
   const HEADS = {
     work: { meta: work.meta, title: "Work log", vars: { roles: plural(CONTENT.jobs.length, "role"), projects: plural(PROJECTS.length, "project") } },
     certs: { meta: certs.meta, title: "Certifications", vars: { count: plural(certs.items.length, "certification") } },
     stack: { meta: stack.meta, title: "Skills", vars: { tools: allSkills.length, groups: plural(CONTENT.groups.length, "group") } },
     notes: { meta: notes.meta, title: "Field notes", vars: { count: notes.items.length } },
+    edu: { meta: education.meta, title: "Education", vars: { count: education.items.length } },
     contact: { meta: contact.meta, title: "Contact", vars: {}, cls: "contact-title" }
   };
   let num = 0;
@@ -294,6 +298,26 @@
     </${tag}>`;
   }).join("");
 
+  /* ================= EDUCATION (education.md) ================= */
+  if (showEdu) {
+    $("#edu-list").innerHTML = education.items.map((e, i) => {
+      const m = e.meta, link = safe(m.link), logo = logoSrc(m.logo, m.institution);
+      const tag = link ? "a" : "div";
+      const meta = [m.institution, m.location].filter(Boolean).map(esc).join(" · ");
+      return `<${tag} class="edu-card glow reveal"${link ? linkAttrs(link) : ""}>
+        <span class="edu-mark">${logo ? `<img src="${esc(logo)}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z" /><path d="M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11" /><path d="M21.5 9v5.5" /></svg>`}</span>
+        <span class="edu-body">
+          ${m.years ? `<span class="edu-years">${esc(m.years)}</span>` : ""}
+          <strong>${esc(e.name)}</strong>
+          ${m.field ? `<span class="edu-field">${inline(m.field)}</span>` : ""}
+          ${meta ? `<span class="edu-meta">${meta}</span>` : ""}
+          ${m.grade ? `<span class="edu-grade">${esc(m.grade)}</span>` : ""}
+        </span>
+        ${link ? `<span class="edu-go" aria-hidden="true">↗</span>` : ""}
+      </${tag}>`;
+    }).join("");
+  }
+
   /* ================= CONTACT (contact.md) ================= */
   $("#links").innerHTML = contact.items.map(r => {
     const m = r.meta, link = safe(m.link);
@@ -332,10 +356,10 @@
   /* ================= CLEAN URLS: /skills instead of /#stack ================= */
   // Sections keep their ids; the address bar shows a readable path. Direct visits to a path are served
   // 404.html by GitHub Pages, which bounces to /?p=<path>; old #links keep working too.
-  const PATHS = { home: "/", work: "/work-log", certs: "/certifications", stack: "/skills", notes: "/notes", contact: "/contact" };
+  const PATHS = { home: "/", work: "/work-log", certs: "/certifications", stack: "/skills", notes: "/notes", edu: "/education", contact: "/contact" };
   const ALIAS = { "": "home", home: "home", profile: "home", about: "home", cloudshell: "home", terminal: "home", shell: "home",
     "work-log": "work", work: "work", worklog: "work", certifications: "certs", certs: "certs", credentials: "certs", skills: "stack", stack: "stack",
-    notes: "notes", "field-notes": "notes", "cheat-sheets": "notes", cheatsheets: "notes", contact: "contact" };
+    notes: "notes", "field-notes": "notes", "cheat-sheets": "notes", cheatsheets: "notes", education: "edu", edu: "edu", contact: "contact" };
   const idFor = p => ALIAS[String(p || "").replace(/^[/#]+|\/+$/g, "").toLowerCase()];
   let routedAt = 0;   // while a click-driven scroll runs, the scroll-spy leaves the URL and the dock alone
   const mark = id => $$(".dock-item[data-sec]").forEach(a => { const on = a.dataset.sec === id; a.classList.toggle("is-active", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
