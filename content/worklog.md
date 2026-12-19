@@ -57,7 +57,7 @@
 - [ENGINEERING] Engineered a cost-optimized AWS architecture to reduce **AWS data transfer costs** by keeping traffic from AWS to **Salesforce** within the AWS network, while maintaining customer data security and compliance requirements.
 - [COLLABORATION] Collaborated with data engineers and stakeholders to gather requirements and design Argo Cron Workflows for scheduled and automated ETL processing.
 - [CI/CD & DEVSECOPS] Implemented **GitHub Actions** workflows to securely build and publish Docker images to **Amazon ECR** with DevSecOps practices and to automate Argo Cron Workflow deployments, eliminating manual deployment steps and reducing click-ops.
-- [AWS LAMBDA] Modernized approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, validating runtime compatibility, updating configurations, and coordinating **production deployment support** to ensure consistent runtime versions and application reliability.
+- [AWS LAMBDA] Owned the **end-to-end modernization** of approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, covering runtime compatibility assessments, code and configuration updates, testing, deployment planning, and **production rollout**, ensuring consistent runtime standardization, application stability, and operational reliability across environments.
 - [DEVOPS SUPPORT] Supported multiple development teams by **handling DevOps tickets**, provisioning AWS infrastructure, troubleshooting deployment and environment issues, and resolving CI/CD pipeline blockers to maintain uninterrupted developer workflows.
 
 ### AWS Observability Migration & Standardization
@@ -78,7 +78,7 @@
 - [SCM] Analysed and migrated **2,100+ projects** from GitLab to GitHub and established standardized multi-environment deployment workflows across Development, QA, UAT, and Production, with approval gates and code quality controls.
 - [CI/CD & DEVSECOPS] Built centralized **GitHub Actions** pipelines integrating AWS and **ServiceNow**, embedding security and quality checks, automated deployment controls, and environment-specific release automation to streamline software delivery.
 - [AWS] Deployed and managed self-hosted **GitHub Actions Runner Controller (ARC)** on EKS with event-driven autoscaling, efficiently handling peak build workloads, reducing job wait times, and ensuring reliable CI/CD execution across multiple development teams.
-- [CI/CD]	Optimized CI/CD pipeline execution time from **15 to 3 mins** and provided **CI/CD pipeline onboarding, workflow configuration, and production deployment support** to development teams, enabling standardized release processes, troubleshooting deployment issues, and improving deployment reliability across environments.
+- [CI/CD]	Optimized CI/CD pipeline execution time from **15 to 3 mins** and while **owning CI/CD workflow onboarding, pipeline configuration, and end-to-end production deployment execution and support** to development teams, enabling standardized release processes, troubleshooting deployment issues, and improving deployment reliability across environments.
 - [COST] Reduced CI/CD runner infrastructure costs by **80%** by migrating from GitLab EC2 runners to self-hosted GitHub Actions Runner Controller (ARC) on Amazon EKS, while maintaining runner reliability, scalability, and production operations.
 
 ## Python Developer – Intern | Stellar Innovations
