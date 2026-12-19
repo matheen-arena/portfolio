@@ -34,7 +34,7 @@ Respects `prefers-reduced-motion` (animations off) and `prefers-color-scheme`, a
 | https://docker.matheenaiops.com | `matheen-arena/docker` | Docker cheat sheet |
 | https://argocd.matheenaiops.com | `matheen-arena/argocd` | Argo CD cheat sheet |
 | https://terraform.matheenaiops.com | `matheen-arena/terraform` | Terraform cheat sheet |
-| https://updates.matheenaiops.com | `matheen-arena/updates` | Cloud updates: AWS, Kubernetes, Argo CD, Grafana, Terraform and Hacker News, refreshed hourly |
+| https://updates.matheenaiops.com | `matheen-arena/updates` | Cloud updates: AWS, Kubernetes, Argo CD, Grafana, Terraform and The Hacker News (security), refreshed hourly |
 
 Each has its own README explaining how to maintain it. They are linked from **Field notes** (`content/notes.md`).
 
