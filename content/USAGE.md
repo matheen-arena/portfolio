@@ -147,7 +147,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
 | `### AWS Enterprise Grafana & OTEL Implementation` | One project card in the timeline, in file order. The first project opens by default. |
 | `- domain: Retail` | The domain pill on the project card |
-| `- status: completed` | Optional. Shows the project as **Completed** even while its role is current. Leave it out and a project follows its role (Running for the current role). |
+| `- status: running` | The project's state: `running` shows a green pulsing **Running**, `completed` shows **Completed**. Optional: without it, a project under the role with `- badge: current` shows Running and every other project shows Completed. |
 | `- stack: AWS, Amazon EKS, Terraform` | **The project's tech stack.** Shown as chips with icons inside the project card, and as up to six icons on the closed card. Separate with commas (or `·`). Add, remove or reorder tech here; leave the line out for no tech stack. |
 | `- [OBSERVABILITY] Designed and …` | One activity inside the project card. The word in `[ ]` is the small tag on the left. |
 | `**Grafana Alloy**` inside a bullet | Bold text |
@@ -160,6 +160,28 @@ Order matters: things appear on the site in the same order as in the file (top t
 - Tags are shown in capitals. Colours follow the tag: `SECURITY`, `WAFR`, `DEVSECOPS` red; `AI`, `AI AGENTS` purple; `COST`, `OBSERVABILITY`, `GRAFANA`, `PRODUCTION …` orange; `CI/CD`, `SCM`, `DEPLOY`, `ARGO` green; anything else blue.
 - Blank lines are optional. `<!-- comments -->` are ignored.
 
+### Project status (Running / Completed)
+
+Each project card shows a state in its top-right corner. You set it with one line under the project's `###` heading:
+
+```markdown
+### AWS Enterprise Grafana & OTEL Implementation
+- domain: Retail
+- status: running        ← green pulsing "Running"
+```
+
+```markdown
+### AWS Enterprise Cloud Modernization
+- domain: Finance
+- status: completed      ← grey "Completed"
+```
+
+- Accepted words: `running` (or `active`, `ongoing`, `in progress`) and `completed` (or `complete`, `done`, `finished`).
+- No `status:` line → the project follows its role: Running if the role has `- badge: current`, otherwise Completed.
+- **Starting a new project:** add its `###` block under your current role with `- status: running`.
+- **Finishing it:** change that line to `- status: completed`.
+- **Changing jobs:** move `- badge: current` to the new role. Projects of the old role without a status line switch to Completed by themselves.
+
 ### Common edits
 
 **Add a bullet:** add a `- [TAG] text` line under the project.
@@ -169,6 +191,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 ```markdown
 ### New Project Name
 - domain: Retail
+- status: running
 - stack: AWS, Terraform
 
 - [AWS] What you did.
