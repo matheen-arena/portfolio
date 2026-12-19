@@ -10,6 +10,7 @@
 | `content/stack.md` | **Skills**: cards, optional sub-groups (e.g. per cloud provider) and skills |
 | `content/icons.md` | **Icons**: which picture each tool name shows, everywhere on the site |
 | `content/notes.md` | **Field notes**: the cheat-sheet and daily-news cards |
+| `content/education.md` | **Education**: one card per qualification (degree, subjects, institution, years, location). The section and its dock icon stay hidden while the file has none. |
 | `content/contact.md` | **Contact**: heading, contact rows and the two buttons |
 
 Sections are numbered automatically in page order (01, 02, …), skipping any that are hidden.
@@ -47,6 +48,7 @@ Every change is just text in these files. Nothing has to be built, and no number
 | Remove a skill / card | `stack.md` | Delete its line / its `##` block |
 | Change a tool's icon everywhere | `icons.md` | Change the path on its line |
 | Add / remove a Field notes card | `notes.md` | Add / delete a `## Title` block |
+| Add / change a qualification | `education.md` | Add / edit a `## Degree` block (`field`, `institution`, `years`, `location`) |
 | Change phone, email or social links | `contact.md` | Edit the `- value:` and `- link:` of that row |
 | Change a section's title or intro | that section's file | Edit `- title:`, `- command:` or `- intro:` at the top |
 | Change colours or fonts | `styles.css` | Edit the variables at the top (`--accent`, `--bg`, …) |
@@ -57,20 +59,20 @@ Every change is just text in these files. Nothing has to be built, and no number
 - `**bold**` works in text fields (summaries, intros, descriptions, activities).
 - Lists are comma-separated: `- availability: Available, Onsite, Remote`.
 - Buttons are `text | link`: `- button: See the work | #work`.
-- Links can be `https://…`, `mailto:…`, `tel:…`, or a section on this page: `#home`, `#work`, `#certs`, `#stack`, `#notes`, `#contact`. Web links open in a new tab.
+- Links can be `https://…`, `mailto:…`, `tel:…`, or a section on this page: `#home`, `#work`, `#certs`, `#stack`, `#notes`, `#edu`, `#contact`. Web links open in a new tab.
 - Icons and logos are paths inside the repo (`assets/icons/…`) or an `https://` URL.
 - Everything before the first `##` in a file is about the file's section (its header); each `##` starts one item (a card, a row, a role).
 - `<!-- comments -->` are ignored, and so are blank lines. Use them for notes to yourself, or to switch something off without deleting it.
 - **Order matters:** things appear on the site in the same order as in the file, top to bottom.
 - A field line must start with `- ` (dash, space) and have `: ` (colon, space) after the key. A line without that pattern is simply ignored.
 
-### Section header (top of worklog, certifications, stack, notes and contact)
+### Section header (top of worklog, certifications, stack, notes, education and contact)
 
 | Field | Shows as |
 | --- | --- |
 | `- title: Work log` | The big section title (and the dock tooltip). In `contact.md`, `**bold**` words are shown in the accent colour. |
 | `- command: git log --graph` | The small terminal-style line above the title, after the section number |
-| `- intro: …` | The line under the title. Counts can be inserted: `{roles}`, `{projects}` in worklog; `{tools}`, `{groups}` in stack; `{count}` in certifications and notes. In Skills the search box sits under the title, so no intro is needed. |
+| `- intro: …` | The line under the title. Counts can be inserted: `{roles}`, `{projects}` in worklog; `{tools}`, `{groups}` in stack; `{count}` in certifications, notes and education. In Skills the search box sits under the title, so no intro is needed. |
 
 ---
 
@@ -154,6 +156,23 @@ Without a `logo:` line, the issuer name is looked up in `icons.md` (so `- issuer
 ```
 
 The file starts with the section header (`title`, `command`, `intro`). Cards appear in file order, four per row on desktop. Add a card by copying a `##` block; remove one by deleting it. Without `logo:`, the card title is looked up in `icons.md`.
+
+---
+
+## `education.md`
+
+```markdown
+## Bachelor of Engineering                    ← the qualification (required)
+- field: Computer Science & Mathematics       ← subjects / major (optional)
+- institution: Name of the college or school  ← optional
+- years: 2020 – 2024                          ← optional, small orange line above the name
+- location: India                             ← optional
+- grade: 8.5 CGPA                             ← optional
+- link: https://…                             ← optional: makes the card clickable
+- logo: assets/education/college.png          ← optional: image path, https:// image, or a name from icons.md
+```
+
+One `##` block per qualification, newest first; cards appear in file order, two or three per row. Without a `logo:` a graduation-cap mark is shown. The section header (`title`, `command`, `intro`) is at the top of the file. Delete every `##` block and the section and its dock icon hide themselves.
 
 ---
 
@@ -369,7 +388,7 @@ You never type a number. Every count is worked out from the files each time the 
 | The number on each skill card and sub-group | the skills under that `##` / `###` |
 | Section numbers 01, 02, … | the order of the sections, skipping hidden ones |
 | The year in the footer | today's date, when `profile.md` uses `{year}` |
-| Certifications `{count}`, Field notes `{count}` | the `##` blocks in those files |
+| Certifications, Field notes and Education `{count}` | the `##` blocks in those files |
 
 ---
 

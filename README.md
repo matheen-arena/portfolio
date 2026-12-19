@@ -14,13 +14,14 @@ Plain HTML, CSS and JavaScript: no build step, no framework, no server. **All co
 
 | Section | What it shows | Content file |
 | --- | --- | --- |
-| **Dock** | Floating navigation at the bottom: Home, Work log, Certifications, Skills, Field notes, Contact, light/dark. Marks the section you're in. | (section titles from each file) |
+| **Dock** | Floating navigation at the bottom: Home, Work log, Certifications, Skills, Field notes, Education, Contact, light/dark. Marks the section you're in. | (section titles from each file) |
 | **Home** | Name, tagline, summary, location and availability chips, buttons, the "Let's talk" terminal card, and a live **platform topology** (tools wired to a hub with packets flowing). | `profile.md` |
 | **01 Work log** | A `git log --graph` timeline: each company is a branch, each project an expandable card with status (Running / Completed), domain, activities and tech stack. | `worklog.md` |
 | **02 Certifications** | One card per certification with its badge, issue date and a *Verify* link. Hidden while the file has none. | `certifications.md` |
 | **03 Skills** | Live search, then skill cards (Cloud Platform split by provider), packed into the shortest column. | `stack.md` + `icons.md` |
 | **04 Field notes** | Cards linking to the cheat-sheet sites and the daily news page. | `notes.md` |
-| **05 Contact** | Big heading, email / phone / LinkedIn / GitHub rows, two buttons. | `contact.md` |
+| **05 Education** | One card per qualification (degree, subjects, location). Hidden while the file has none. | `education.md` |
+| **06 Contact** | Big heading, email / phone / LinkedIn / GitHub rows, two buttons. | `contact.md` |
 
 Section numbers, all counts (roles, projects, activities, tech-stack size, skills), and the footer year are worked out automatically from the files.
 
@@ -56,6 +57,7 @@ content/
   stack.md            skills
   icons.md            tool name → icon, used everywhere
   notes.md            field notes cards
+  education.md        education
   contact.md          contact
 assets/
   icons/aws/          official AWS Architecture Icons
@@ -104,7 +106,7 @@ Opening `index.html` directly won't work: browsers block reading the content fil
 
 ## Clean URLs
 
-Sections have addresses without `#`: `/work-log`, `/certifications`, `/skills`, `/notes`, `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. Old `/profile` and `/cloudshell` links open Home. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
+Sections have addresses without `#`: `/work-log`, `/certifications`, `/skills`, `/notes`, `/education`, `/contact`. The address bar follows the section you're reading, Back/Forward work, and old `#…` links still open the right section. Old `/profile` and `/cloudshell` links open Home. GitHub Pages serves `404.html` for these paths, which hands them back to the page.
 
 ## Hosting (already set up)
 
