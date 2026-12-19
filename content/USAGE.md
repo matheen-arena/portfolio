@@ -40,24 +40,28 @@ Sections are numbered automatically in page order (01, 02, …), skipping any th
 ```markdown
 - name: Abdul Matheen                ← first word on line 1, the rest in the gradient on line 2; also the footer and the top-right tag
 - monogram: a                        ← the letter in the dark tile (top right and the topology hub)
+- tagline prefix: //                 ← symbol before the tagline (empty = none)
 - tagline: Cloud & Platform Engineer · Chennai, India
 - summary: Cloud and Platform Engineer with expertise in …
 - location: Asia Pacific (Chennai)   ← the first chip, with the green pulse
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com        ← the second button
 - button: See the work | #work       ← the main (orange) button
+- button icon: →                     ← symbol after the button text (empty = none)
 - footer: © {year} {name}            ← footer text; {year} is filled in with the current year automatically, {name} with the name above. Write a fixed year instead (e.g. © 2026 {name}) if you prefer.
 - topology: AWS, EKS, ECS, Terraform, …   ← tools around the hub, in order; each needs an icon in icons.md
 
 ## Call-out
 - window: ~/lets-talk.sh             ← the terminal window title
+- prompt: $                          ← the prompt symbol before the question (empty = none)
 - text: Want to build and maintain **secure cloud solutions** in the age of AI?
 - tags: AWS, Terraform, EKS, Observability, AI agents
 - button: Let's talk
+- button icon: ↗                     ← symbol in the round button (empty = none)
 - link: mailto:matheenroy@gmail.com
 ```
 
-Delete the `## Call-out` block to hide the call-out.
+Delete the `## Call-out` block to hide the call-out. For the four symbol lines (`tagline prefix`, `button icon`, `prompt`, `button icon`): write any character or short text (e.g. `>`, `❯`, `→`, `↗`, `»`); leave the value empty (`- prompt:`) to hide the symbol; delete the line to use the default.
 
 ---
 

@@ -74,7 +74,10 @@
   const name = P.name || "";
   const [first, ...rest] = name.split(/\s+/);
   $("#home-h").innerHTML = rest.length ? `${esc(first)}<br /><span>${esc(rest.join(" "))}</span>` : esc(name);
-  $("#tagline").textContent = P.tagline ? `// ${P.tagline}` : "";
+  // Decorations: a line that is present but empty hides the symbol; a missing line uses the default.
+  const deco = (m, key, dflt) => (key in m ? m[key] : dflt);
+  const pre = deco(P, "tagline prefix", "//");
+  $("#tagline").textContent = P.tagline ? (pre ? `${pre} ` : "") + P.tagline : "";
   $("#brand-name").textContent = name.toLowerCase();
   $("#mono").textContent = P.monogram || (name[0] || "").toLowerCase();
   // Footer: profile.md "footer" with {year} (this year, automatically) and {name}.
@@ -84,7 +87,7 @@
     + list(P.availability).map(a => `<li>${esc(a)}</li>`).join("");
   {
     const b = pair(P.button), mail = P.email;
-    $("#hero-actions").innerHTML = (b && safe(b.link) ? `<a${linkAttrs(safe(b.link))} class="btn btn-primary">${esc(b.text)} <span aria-hidden="true">→</span></a>` : "")
+    $("#hero-actions").innerHTML = (b && safe(b.link) ? `<a${linkAttrs(safe(b.link))} class="btn btn-primary">${esc(b.text)}${deco(P, "button icon", "→") ? ` <span aria-hidden="true">${esc(deco(P, "button icon", "→"))}</span>` : ""}</a>` : "")
       + (mail ? `<a href="mailto:${esc(mail)}" class="btn btn-ghost">${esc(mail)}</a>` : "");
   }
   {
@@ -96,10 +99,10 @@
       const html = inline(c.text).replace(/(\S+)$/, '<span class="nowrap">$1<span class="caret" aria-hidden="true"></span></span>');
       a.innerHTML = `<span class="ask-in">
         <span class="ask-bar" aria-hidden="true"><i></i><i></i><i></i><code>${esc(c.window || "")}</code></span>
-        <span class="ask-q"><span class="ask-ps" aria-hidden="true">$</span><span>${html}</span></span>
+        <span class="ask-q">${deco(c, "prompt", "$") ? `<span class="ask-ps" aria-hidden="true">${esc(deco(c, "prompt", "$"))}</span>` : ""}<span>${html}</span></span>
         <span class="ask-foot">
           <span class="ask-tags">${list(c.tags).map(t => `<span>${esc(t)}</span>`).join("")}</span>
-          ${c.button ? `<span class="ask-cta">${esc(c.button)}<span class="ask-go" aria-hidden="true">↗</span></span>` : ""}
+          ${c.button ? `<span class="ask-cta">${esc(c.button)}${deco(c, "button icon", "↗") ? `<span class="ask-go" aria-hidden="true">${esc(deco(c, "button icon", "↗"))}</span>` : ""}</span>` : ""}
         </span></span>`;
       a.hidden = false;
     }
