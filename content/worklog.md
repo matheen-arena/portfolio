@@ -8,7 +8,7 @@
 - where: Chennai, India
 - badge: current
 
-### DevOps & Platform Engineering
+### AWS Enterprise Grafana & OTEL Implementation
 - domain: Retail
 - stack: AWS, Amazon EKS, Grafana OSS, Grafana Alloy, Grafana Loki, Grafana Mimir, Grafana Alloy Proxy, Terraform, YACE, Prometheus, DevOps, CI/CD, Reliability Operations
 
@@ -49,7 +49,7 @@
 - when: May 2025 – Apr 2026
 - where: Chennai, India
 
-### DevOps & Platform Engineering
+### AWS Enterprise & Platform Standardization
 - domain: Retail
 - stack: AWS, Amazon EKS, Lambda, Argo Cron Workflows, ETL, CI/CD, Container, Docker, DevOps, Terraform
 
@@ -60,7 +60,7 @@
 - [AWS LAMBDA] Modernized approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, validating runtime compatibility, updating configurations, and coordinating **production deployment support** to ensure consistent runtime versions and application reliability.
 - [DEVOPS SUPPORT] Supported multiple development teams by **handling DevOps tickets**, provisioning AWS infrastructure, troubleshooting deployment and environment issues, and resolving CI/CD pipeline blockers to maintain uninterrupted developer workflows.
 
-### DevOps & Platform Engineering
+### AWS Observability Migration & Standardization
 - domain: Retail
 - stack: AWS, Amazon EKS, Grafana OSS, AWS Elasticsearch, Amazon Kinesis, Logz.io, Kiro AI, GitSync, Terraform, DevOps, Cost Optimization, Automation, CI/CD
 
@@ -71,7 +71,7 @@
 - [COST] Implemented **AWS infrastructure cost optimization initiatives** by right-sizing underutilized instances, identifying and removing idle resources, optimizing EBS volume types and provisioned capacity based on workload utilization, and cleaning up unattached volumes to reduce unnecessary compute and storage expenditure.
 - [AUTOMATION] **Automated AWS cost optimization** through a scheduled Lambda-based cleanup solution using EventBridge and SNS to identify and delete outdated manual RDS and Aurora snapshots based on retention policies, reducing unnecessary backup storage costs and providing automated email notifications and deletion reports.
 
-### DevOps & Platform Engineering
+### AWS Enterprise SCM Migration & Standardization
 - domain: Retail
 - stack: GitLab, GitHub, GitHub Actions, Terraform, AWS, Amazon EKS, GitHub ARC, DevOps, CI/CD, ServiceNow
 

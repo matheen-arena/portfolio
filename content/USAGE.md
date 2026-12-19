@@ -37,7 +37,7 @@ Order matters: things appear on the site in the same order as in the file (top t
 | `- when: May 2026 – Present` | The company's dates, shown under its heading in the timeline |
 | `- where: Chennai, India` | "Where" in the project details. |
 | `- badge: current` | Green "current" pill, and the role's projects show as **Running**. Any other word (e.g. `intern`) shows a plain pill and **Completed**. Leave the line out for no pill. |
-| `### DevOps & Platform Engineering` | One project card in the timeline, in file order. The first project opens by default. |
+| `### AWS Enterprise Grafana & OTEL Implementation` | One project card in the timeline, in file order. The first project opens by default. |
 | `- domain: Retail` | The Domain column |
 | `- status: completed` | Optional. Shows the project as **Completed** even while its role is current. Leave it out and a project follows its role (Running for the current role). |
 | `- stack: AWS, Amazon EKS, Terraform` | The **Tech stack** list inside the project card (and up to six icons on the closed card), as chips with icons where one exists. Separate with commas (or `·`). |
