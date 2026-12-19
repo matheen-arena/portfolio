@@ -20,3 +20,11 @@
 - logo: assets/icons/aws/aws.svg
 
 -->
+
+## AWS Incident Response Demonstrated
+- link: https://www.credly.com/badges/b6efd652-1fc4-4fa5-b0e3-927a9604a6e3/public_url
+- logo: assets/icons/aws/aws.svg
+
+## AWS Serverless Demonstrated
+- link: https://www.credly.com/badges/2787efd7-621c-45b3-b643-ad6266873797/public_url
+- logo: assets/icons/aws/aws.svg
