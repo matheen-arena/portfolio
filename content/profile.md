@@ -12,6 +12,9 @@
 - email: matheenroy@gmail.com
 - button: See the work | #work
 
+<!-- Footer text. {year} = the current year, filled in automatically (or write a fixed year, e.g. © 2026 {name}). {name} = the name above. -->
+- footer: © {year} {name}
+
 <!-- Tools shown in the home-page topology, in order (each needs an icon: see stack.md). -->
 - topology: AWS, EKS, ECS, Terraform, Argo CD, Grafana OSS, OpenTelemetry, GitHub Actions, Docker, Lambda, Python
 
