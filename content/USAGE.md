@@ -31,7 +31,7 @@ Every change is just text in these files. Nothing has to be built, and no number
 | Add / remove an availability chip | `profile.md` | Edit the comma list in `- availability:` |
 | Change the tools around the home hub | `profile.md` | Edit `- topology:` (each needs an icon in `icons.md`) |
 | Change or hide the "Let's talk" card | `profile.md` | Edit the `## Call-out` block, or delete it to hide the card |
-| Update my résumé | `resume/` + `profile.md` | Upload the new PDF to `resume/` (same name: nothing else to do; new name: change the path in `- resume:`) |
+| Update my resume | `resume/` + `profile.md` | Upload the new PDF to `resume/` (same name: nothing else to do; new name: change the path in `- resume:`) |
 | Change a symbol (`//`, `→`, `$`, `↗`) | `profile.md` | Edit `tagline prefix`, `button icon` or `prompt`; empty value hides it |
 | Change the footer text / year | `profile.md` | Edit `- footer: © {year} {name}` |
 | Add a new job | `worklog.md` | Add a `## Title \| Company` block at the top; move `- badge: current` to it |
@@ -88,7 +88,7 @@ Every change is just text in these files. Nothing has to be built, and no number
 - location: Asia Pacific (Chennai)   ← the first chip, with the green pulse
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com        ← the second button
-- resume: Download résumé | resume/Abdul_Cloud_Resume.pdf   ← highlighted download button at the top right (icon only on phones); delete the line to hide it
+- resume: Download resume | resume/Abdul_Cloud_Resume.pdf   ← highlighted download button at the top right (icon only on phones); delete the line to hide it
 - button: See the work | #work       ← the main (orange) button
 - button icon: →                     ← symbol after the button text (empty = none)
 - footer: © {year} {name}            ← footer text; {year} is filled in with the current year automatically, {name} with the name above. Write a fixed year instead (e.g. © 2026 {name}) if you prefer.

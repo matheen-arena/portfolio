@@ -83,7 +83,7 @@
   const pre = deco(P, "tagline prefix", "//");
   $("#tagline").textContent = P.tagline ? (pre ? `${pre} ` : "") + P.tagline : "";
   $("#brand-name").textContent = name.toLowerCase();
-  // Résumé download (profile.md "resume: text | file"): a PDF in the repo (resume/…) or an https:// link.
+  // Resume download (profile.md "resume: text | file"): a PDF in the repo (resume/…) or an https:// link.
   {
     const r = pair(P.resume), href = r && (/^resume\/[\w.\- ]+\.pdf$/i.test(r.link) ? r.link : safe(r.link));
     if (href) {
