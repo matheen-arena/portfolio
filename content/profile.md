@@ -11,6 +11,9 @@
 - location: Asia Pacific (Chennai)
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com
+
+<!-- Top-right download button: text | file. Put the PDF in the resume/ folder (or use an https:// link). Delete the line to hide the button. -->
+- resume: Download résumé | resume/Abdul_Cloud_Resume.pdf
 - button: See the work | #work
 - button icon: →
 

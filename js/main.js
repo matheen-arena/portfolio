@@ -83,6 +83,19 @@
   const pre = deco(P, "tagline prefix", "//");
   $("#tagline").textContent = P.tagline ? (pre ? `${pre} ` : "") + P.tagline : "";
   $("#brand-name").textContent = name.toLowerCase();
+  // Résumé download (profile.md "resume: text | file"): a PDF in the repo (resume/…) or an https:// link.
+  {
+    const r = pair(P.resume), href = r && (/^resume\/[\w.\- ]+\.pdf$/i.test(r.link) ? r.link : safe(r.link));
+    if (href) {
+      const a = $("#resume");
+      a.href = href.startsWith("resume/") ? encodeURI(href) : href;
+      if (href.startsWith("resume/")) a.setAttribute("download", href.split("/").pop());
+      else { a.target = "_blank"; a.rel = "noopener"; }
+      $("#resume-text").textContent = r.text;
+      a.setAttribute("aria-label", r.text);
+      a.hidden = false;
+    }
+  }
   $("#mono").textContent = P.monogram || (name[0] || "").toLowerCase();
   // Footer: profile.md "footer" with {year} (this year, automatically) and {name}.
   $("#footer-text").textContent = fill(P.footer || "© {year} {name}", { year: new Date().getFullYear(), name });

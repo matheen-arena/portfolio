@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript: no build step, no framework, no server. **All co
 | Section | What it shows | Content file |
 | --- | --- | --- |
 | **Dock** | Floating navigation at the bottom: Home, Work log, Certifications, Skills, Field notes, Education, Contact, light/dark. Marks the section you're in. | (section titles from each file) |
-| **Home** | Name, tagline, summary, location and availability chips, buttons, the "Let's talk" terminal card, and a live **platform topology** (tools wired to a hub with packets flowing). | `profile.md` |
+| **Home** | Name, tagline, a highlighted **Download résumé** button (top right), summary, location and availability chips, buttons, the "Let's talk" terminal card, and a live **platform topology** (tools wired to a hub with packets flowing). | `profile.md` |
 | **01 Work log** | A `git log --graph` timeline: each company is a branch, each project an expandable card with status (Running / Completed), domain, activities and tech stack. | `worklog.md` |
 | **02 Certifications** | One card per certification with its badge, issue date and a *Verify* link. Hidden while the file has none. | `certifications.md` |
 | **03 Skills** | Live search, then skill cards (Cloud Platform split by provider), packed into the shortest column. | `stack.md` + `icons.md` |
@@ -59,6 +59,7 @@ content/
   notes.md            field notes cards
   education.md        education
   contact.md          contact
+resume/               the résumé PDF behind the Download résumé button
 assets/
   icons/aws/          official AWS Architecture Icons
   icons/brand/        other tool logos
