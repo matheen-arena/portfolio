@@ -110,6 +110,14 @@ ul { margin: 0; padding: 0; list-style: none; }
               radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%); filter: blur(10px); }
 .hero-top { position: absolute; top: 26px; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; flex: none; font: 600 14px/1 var(--mono); color: var(--muted); }
+.hero-right { display: flex; align-items: center; gap: 14px; flex: none; }
+.resume-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px; border-radius: 999px; white-space: nowrap;
+  background: var(--accent); color: var(--on-accent); font: 600 14px/1 var(--sans); box-shadow: 0 8px 22px -10px var(--accent);
+  transition: transform .2s, box-shadow .2s; }
+.resume-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px var(--accent); }
+.resume-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.resume-btn:hover svg { animation: nudge .6s ease-in-out; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
 .mono-a { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #0f141a; color: #ff9900;
   font: 700 25px/1 Arial, Helvetica, sans-serif; padding-bottom: 3px; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .6); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
@@ -354,6 +362,9 @@ a.edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
   .hero-top { top: 18px; }
   .hero-top .eyebrow { font-size: 12px; }
   .brand > span:first-child { display: none; }
+  .resume-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .resume-btn span { display: none; }
+  .hero-top .eyebrow { min-width: 0; }
   .hero { padding-top: 84px; }
   .sec { padding-top: 48px; }
   .timeline { padding-left: 30px; }
@@ -385,5 +396,6 @@ a.edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .pulse::after, .t-float, .ask, .caret { animation: none; }
-  .btn, .dock-item, .proj, .sk, .note, .link-row, .cert, .edu-card { transition: none; }
+  .btn, .dock-item, .proj, .sk, .note, .link-row, .cert, .edu-card, .resume-btn { transition: none; }
+  .resume-btn:hover svg { animation: none; }
 }

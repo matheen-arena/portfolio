@@ -18,7 +18,7 @@
     try { const m = localStorage.getItem("visual-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.theme = m; } catch (e) {}
     document.documentElement.classList.add("js");
   </script>
-  <link rel="stylesheet" href="styles.css?v=7703041" />
+  <link rel="stylesheet" href="styles.css?v=7884341" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,10 @@
     <section id="home" class="hero" aria-labelledby="home-h">
       <div class="hero-top wrap">
         <p class="eyebrow" id="tagline"></p>
-        <div class="brand"><span id="brand-name"></span><span class="mono-a" id="mono" aria-hidden="true"></span></div>
+        <div class="hero-right">
+          <a class="resume-btn" id="resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" /></svg><span id="resume-text"></span></a>
+          <div class="brand"><span id="brand-name"></span><span class="mono-a" id="mono" aria-hidden="true"></span></div>
+        </div>
       </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -116,8 +119,8 @@
     </footer>
   </main>
 
-  <script src="js/icons.js?v=7703041"></script>
-  <script src="js/content.js?v=7703041"></script>
-  <script src="js/main.js?v=7703041"></script>
+  <script src="js/icons.js?v=7884341"></script>
+  <script src="js/content.js?v=7884341"></script>
+  <script src="js/main.js?v=7884341"></script>
 </body>
 </html>
