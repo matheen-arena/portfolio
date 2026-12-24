@@ -31,6 +31,12 @@
 - logo: assets/icons/brand/terraform.svg
 - description: Terraform CLI commands and HCL snippets
 
+## Helm
+- kind: Cheat sheet
+- link: https://helm.matheenaiops.com
+- logo: assets/icons/brand/helm.svg
+- description: Helm 4 commands for charts, releases and OCI registries
+
 ## Cloud updates
 - kind: Daily news
 - link: https://updates.matheenaiops.com

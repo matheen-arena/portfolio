@@ -49,6 +49,9 @@
 - GCP, Google Cloud: assets/icons/brand/googlecloud.svg
 - Cloud Run: assets/icons/brand/cloudrun.svg
 
+## Kubernetes packaging
+- Helm: assets/icons/brand/helm.svg
+
 ## Infrastructure as Code
 - Terraform: assets/icons/brand/terraform.svg
 
