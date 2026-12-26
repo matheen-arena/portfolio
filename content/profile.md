@@ -13,7 +13,7 @@
 - email: matheenroy@gmail.com
 
 <!-- Top-right download button: text | file. Put the PDF in the resume/ folder (or use an https:// link). Delete the line to hide the button. -->
-- resume: Download resume | resume/Abdul_Cloud_Resume.pdf
+- resume: Download resume | resume/Abdul_DevOps_Resume.pdf
 - button: See the work | #work
 - button icon: →
 
