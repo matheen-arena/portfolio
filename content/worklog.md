@@ -55,7 +55,7 @@
 - domain: Retail
 - stack: AWS, Amazon EKS, Lambda, Amazon ECS, API Gateway, SQS, Argo Cron Workflows, GitHub Actions, ETL, CI/CD, Container, Docker, DevOps, Terraform
 
-- [ARGO] Architected, deployed, and maintained **Argo Cron Workflows on Amazon EKS** to eliminate always-on EC2 instances, enabling on-demand compute to run Argo Cron ETL jobs and reducing infrastructure costs.
+- [ARGO] Architected, deployed, and maintained **ArgoCD and Argo Cron Workflows on Amazon EKS**, eliminating always-on EC2 instances through on-demand compute for scheduled ETL jobs, reducing infrastructure costs, and **implementing GitOps practices from the ground up across the enterprise**.
 - [CI/CD] Implemented **CI/CD pipelines using GitHub Actions** to automate Git-based Argo Cron Workflow deployments on **Amazon EKS** and application deployments to **AWS Lambda and Amazon ECS**, reducing manual deployment steps and click-ops.
 - [AWS LAMBDA] Modernized approximately **600 AWS Lambda functions** from Node.js 20.x to 24.x, validating runtime compatibility, updating configurations, and coordinating **production deployments** to ensure consistent runtime versions and application reliability.
 - [DEVOPS SUPPORT] Supported multiple development teams by **handling DevOps tickets**, provisioning AWS infrastructure (ECS, Lambda, API Gateway, SQS, Networking), troubleshooting deployment and environment issues, and resolving CI/CD pipeline blockers to ensure smooth development and production deployments.
