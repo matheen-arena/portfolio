@@ -24,7 +24,7 @@
 
 - [OBSERVABILITY] Designed and deployed a centralized **OpenTelemetry observability architecture** using **Grafana Alloy** instances across existing workload AWS EKS clusters and an Alloy Proxy in a centralized AWS observability account to consolidate log ingestion from multiple AWS accounts.
 - [GRAFANA] Upgrade and maintain **Grafana Loki** and **Prometheus** for centralized log storage and metrics collection, and modernize **Grafana Mimir from Classic to Ingestion Storage architecture**, leveraging Confluent Kafka topics for scalable metric ingestion and storage, with **YACE** scraping AWS metrics.
-- [PRODUCTION SUPPORT] Created centralized **Grafana dashboards** to monitor and visualize AWS infrastructure metrics across Lambda, ECS, RDS, and API Gateway, supporting production operations through **GitSync-based GitOps**.
+- [PRODUCTION SUPPORT] Create centralized **Grafana dashboards** to monitor and visualize AWS infrastructure metrics across Lambda, ECS, RDS, and API Gateway, supporting production operations through **GitSync-based GitOps**.
 - [COLLABORATION] Collaborate with **cross-functional engineering teams on Grafana and OpenTelemetry adoption**, providing technical guidance and mentoring on observability architecture, configuration, and operational best practices.
 
 ### AWS Enterprise Cloud Modernization
