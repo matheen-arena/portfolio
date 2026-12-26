@@ -88,7 +88,7 @@ Every change is just text in these files. Nothing has to be built, and no number
 - location: Asia Pacific (Chennai)   ← the first chip, with the green pulse
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com        ← the second button
-- resume: Download resume | resume/Abdul_Cloud_Resume.pdf   ← highlighted download button at the top right (icon only on phones); delete the line to hide it
+- resume: Download resume | resume/Abdul_DevOps_Resume.pdf   ← highlighted download button at the top right (icon only on phones); delete the line to hide it
 - button: See the work | #work       ← the main (orange) button
 - button icon: →                     ← symbol after the button text (empty = none)
 - footer: © {year} {name}            ← footer text; {year} is filled in with the current year automatically, {name} with the name above. Write a fixed year instead (e.g. © 2026 {name}) if you prefer.
