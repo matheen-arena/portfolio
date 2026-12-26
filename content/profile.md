@@ -8,7 +8,7 @@
 - tagline prefix: //
 - tagline: Cloud & Platform Engineer · Chennai, India
 - summary: Cloud and Platform Engineer with expertise in Cloud, DevOps, Observability and AI automation.
-- location: Asia Pacific (Chennai)
+- location: Asia Pacific (India)
 - availability: Available, Onsite, Remote, Hybrid
 - email: matheenroy@gmail.com
 
@@ -27,7 +27,7 @@
 - window: ~/lets-talk.sh
 - prompt: $
 - text: Want to build and maintain **secure cloud solutions** in the age of AI?
-- tags: AWS, DevOps, Terraform, EKS, Observability, AI agents
+- tags: AWS, DevOps, Terraform, EKS, Observability, Platforms
 - button: Let's talk
 - button icon: ↗
 - link: mailto:matheenroy@gmail.com
